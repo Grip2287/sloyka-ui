@@ -1,6 +1,6 @@
 // Нативные компоненты: разметка из React-примеров на каждый компонент и скрипты поведения.
 // native/ собирается в global-setup (npm run build → scripts/gen-native.js).
-import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -207,5 +207,114 @@ describe('скрипты поведения', () => {
     expect(host.getAttribute('aria-describedby')).toBe(tip.id);
     key(document.body, 'Escape');
     expect(tip.hidden).toBe(true);
+  });
+});
+
+describe('скрипты поведения: компоненты 27–34', () => {
+  beforeAll(() => { for (const f of ['modal.js', 'tabs.js', 'breadcrumbs.js', 'date-picker.js', 'confirm.js', 'code.js']) run(f); });
+  beforeEach(() => { document.body.innerHTML = ''; });
+
+  it('tabs.js: щелчок и стрелки переключают вкладку и панель', () => {
+    mount(sample('tabs.html', 'Вкладки'));
+    const box = document.querySelector('.sl-tabs-box');
+    const tabs = [...box.querySelectorAll('.sl-tabs__tab')];
+    const panels = [...box.querySelectorAll('.sl-tabs__panel')];
+    let value = null;
+    box.addEventListener('change', (e) => { value = e.detail.value; });
+    tabs[2].click();
+    expect(tabs[2].getAttribute('aria-selected')).toBe('true');
+    expect(panels.map((p) => p.hidden)).toEqual([true, true, false, true]);
+    expect(value).toBe('events');
+    key(tabs[2], 'ArrowRight');
+    expect(document.activeElement).toBe(tabs[3]);
+    expect(value).toBe('access');
+    key(tabs[3], 'Home');
+    expect(panels[0].hidden).toBe(false);
+  });
+
+  it('breadcrumbs.js: «…» раскрывает путь', () => {
+    mount(sample('breadcrumbs.html', 'Хлебные крошки'));
+    document.querySelector('.sl-crumbs__more button').click();
+    expect(document.querySelector('.sl-crumbs').classList.contains('is-open')).toBe(true);
+  });
+
+  it('date-picker.js: период двумя щелчками и «Применить», Esc закрывает', () => {
+    mount(sample('date-picker.html', 'Выбор периода'));
+    const el = document.querySelector('.sl-date');
+    const pop = el.querySelector('.sl-date__pop');
+    let value = null;
+    el.addEventListener('change', (e) => { value = e.detail.value; });
+    el.querySelector('.sl-date__field').click();
+    expect(pop.hidden).toBe(false);
+    expect(el.querySelector('.sl-date__month').textContent).toBe('Ноябрь 2026');
+    el.querySelector('[data-date="2026-11-03"]').click();
+    el.querySelector('[data-date="2026-11-10"]').click();
+    expect(el.querySelector('[data-date="2026-11-05"]').classList.contains('sl-date__d--in')).toBe(true);
+    el.querySelector('.sl-date__apply').click();
+    expect(value).toEqual({ from: '2026-11-03', to: '2026-11-10' });
+    expect(pop.hidden).toBe(true);
+    expect(el.querySelector('.sl-date__value').textContent).toBe('3 – 10 ноября 2026');
+    expect([...el.querySelectorAll('input[type="hidden"]')].map((i) => i.value)).toEqual(['2026-11-03', '2026-11-10']);
+    el.querySelector('.sl-date__field').click();
+    el.querySelector('[data-preset="prev-month"]').click();
+    expect(el.querySelector('.sl-date__month').textContent).toBe('Октябрь 2026');
+    key(el.querySelector('[data-date="2026-10-31"]'), 'Escape');
+    expect(pop.hidden).toBe(true);
+    expect(value).toEqual({ from: '2026-11-03', to: '2026-11-10' });
+  });
+
+  it('date-picker.js: одна дата, листание и стрелки', () => {
+    mount(sample('date-picker.html', 'Выбор даты'));
+    const el = document.querySelector('.sl-date');
+    el.querySelector('.sl-date__field').click();
+    el.querySelector('[aria-label="Следующий месяц"]').click();
+    expect(el.querySelector('.sl-date__month').textContent).toBe('Декабрь 2026');
+    key(el.querySelector('[data-date="2026-12-31"]'), 'ArrowRight');
+    expect(el.querySelector('.sl-date__month').textContent).toBe('Январь 2027');
+    expect(document.activeElement.getAttribute('data-date')).toBe('2027-01-01');
+    document.activeElement.click();
+    expect(el.querySelector('.sl-date__value').textContent).toBe('1 января 2027');
+    expect(el.querySelector('input[name="date"]').value).toBe('2027-01-01');
+  });
+
+  it('confirm.js: ввод названия включает кнопку, подтверждение закрывает окно', () => {
+    mount(sample('confirm.html', 'Подтверждение удаления (кнопка + окно)'));
+    const d = document.getElementById('delete-confirm');
+    document.querySelector('[data-sl-open="delete-confirm"]').click();
+    expect(d.open).toBe(true);
+    const ok = d.querySelector('.sl-confirm__ok');
+    const input = d.querySelector('[data-sl-require]');
+    expect(ok.disabled).toBe(true);
+    input.value = 'КПП-1';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(ok.disabled).toBe(false);
+    let confirmed = false;
+    d.addEventListener('sl-confirm', () => { confirmed = true; });
+    ok.click();
+    expect(confirmed).toBe(true);
+    expect(d.open).toBe(false);
+    window.slModal.open('delete-confirm');
+    expect(input.value).toBe('');
+    expect(ok.disabled).toBe(true);
+  });
+
+  it('code.js: копирование и показ секрета', async () => {
+    const write = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: write }, configurable: true });
+    mount(sample('code-block.html', 'Блок кода') + sample('secret.html', 'Секрет'));
+    const copy = document.querySelector('.sl-code [data-sl-copy]');
+    copy.click();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(write).toHaveBeenLastCalledWith('# подключение камер КПП-1\nserver: "rtsp://10.0.4.12:554"\nretention_days: 30\nrecord: "motion"');
+    expect(copy.textContent).toBe('Скопировано');
+    const value = document.querySelector('.sl-secret__value');
+    expect(value.textContent).not.toContain('demo-key');
+    document.querySelector('[data-sl-reveal]').click();
+    expect(value.textContent).toBe('demo-key-7Hc2-Qx9L-m4Rt-8Wv1');
+    expect(document.querySelector('[data-sl-reveal]').getAttribute('aria-label')).toBe('Скрыть');
+    document.querySelector('.sl-secret [data-sl-copy]').click();
+    await Promise.resolve();
+    expect(write).toHaveBeenLastCalledWith('demo-key-7Hc2-Qx9L-m4Rt-8Wv1');
   });
 });

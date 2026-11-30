@@ -33,7 +33,7 @@
 
 | Проп | Тип | Значения | По умолчанию | Заметка |
 |---|---|---|---|---|
-| `name` * | enum | search · chevron-down · chevron-up · chevron-right · plus · minus · x · arrow-left · arrow-right · refresh · moon · sun · power · user · users · layers · map · panel · chat · edit · grid · filter · bell · shield · plug · server · journal · login · pulse · help · check · alert · info · upload · maximize · menu · key · target · wrench · camera · phone |  | Имя иконки из набора Sloyka |
+| `name` * | enum | search · chevron-down · chevron-up · chevron-right · plus · minus · x · arrow-left · arrow-right · refresh · moon · sun · power · user · users · layers · map · panel · chat · edit · grid · filter · bell · shield · plug · server · journal · login · pulse · help · check · alert · info · upload · maximize · menu · key · target · wrench · camera · phone · chevron-left · home · calendar · clock · copy · eye · eye-off · trash · file |  | Имя иконки из набора Sloyka |
 | `size` | enum | 16 · 20 | '16' |  |
 
 ### Image
@@ -840,6 +840,189 @@
 | `total` | number |  |  |  |
 | `unit` | string |  | '' |  |
 | `usedLabel` | string |  | 'занято' |  |
+
+## 27 · Вкладки
+
+### Tabs
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `aria-label` * | string |  |  |  |
+| `defaultValue` | string |  |  |  |
+| `items` * | { value: string; label: string; count?: number \| string; tone?: "default" \| "crit"; content?: ReactNode }[] |  |  |  |
+| `onChange` | function |  |  |  |
+| `value` | string |  |  |  |
+
+## 28 · Навигация по страницам
+
+### Breadcrumbs
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `items` * | { label: string; href?: string; icon?: IconName }[] |  |  |  |
+| `linkAs` | component |  |  |  |
+
+### Pagination
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `href` | (page: number) => string |  |  |  |
+| `linkAs` | component |  |  |  |
+| `onChange` | function |  |  |  |
+| `onPageSizeChange` | function |  |  |  |
+| `page` * | number |  |  |  |
+| `pageSize` | number |  |  |  |
+| `pageSizes` | number[] |  |  |  |
+| `pages` * | number |  |  |  |
+| `total` | number |  |  |  |
+
+## 29 · Загрузка
+
+### Skeleton
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `columns` | number |  | 3 |  |
+| `lines` | number |  |  |  |
+| `rows` | number |  | 3 |  |
+| `variant` | enum | text · card · table | 'text' |  |
+
+### Spinner
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `block` | boolean |  |  |  |
+| `label` | string |  | 'Загрузка' |  |
+| `size` | enum | sm · lg | 'sm' |  |
+
+## 30 · Выбор даты
+
+### DatePicker
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `defaultOpen` | boolean |  |  |  |
+| `defaultValue` | string \| { from: string; to: string } |  |  |  |
+| `label` * | string |  |  |  |
+| `mode` | enum | single · range | 'single' |  |
+| `name` | string |  |  |  |
+| `onChange` | function |  |  |  |
+| `placeholder` | string |  |  |  |
+| `presets` | boolean |  | true |  |
+| `today` | string |  |  |  |
+| `value` | string \| { from: string; to: string } |  |  |  |
+
+## 31 · Окно подтверждения
+
+### Confirm
+
+Внутрь: текст и любые компоненты Sloyka.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `cancelLabel` | string |  | 'Отменить' |  |
+| `confirmLabel` * | string |  |  |  |
+| `defaultOpen` | boolean |  |  |  |
+| `onConfirm` * | function |  |  |  |
+| `onOpenChange` | function |  |  |  |
+| `open` | boolean |  |  |  |
+| `requireText` | string |  |  |  |
+| `title` * | string |  |  |  |
+| `tone` | enum | crit · warn | 'crit' |  |
+
+## 32 · Код и секреты
+
+### CodeBlock
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `code` * | string |  |  |  |
+| `lineNumbers` | boolean |  | true |  |
+| `title` | string |  |  |  |
+
+### Command
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `command` * | string |  |  |  |
+
+### Secret
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `label` * | string |  |  |  |
+| `value` * | string |  |  |  |
+
+## 33 · Список файлов
+
+### FileList
+
+Внутрь: FileList.Item.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `action` | ReactNode |  |  |  |
+| `summary` | ReactNode |  |  |  |
+
+### FileList.Item
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `error` | string |  |  |  |
+| `name` * | string |  |  |  |
+| `note` | string |  |  |  |
+| `onCancel` | function |  |  |  |
+| `onRemove` | function |  |  |  |
+| `onRetry` | function |  |  |  |
+| `progress` | number |  |  |  |
+| `size` | string |  |  |  |
+| `status` | enum | queued · uploading · done · error | 'queued' |  |
+
+## 34 · Лента событий
+
+### Timeline
+
+Внутрь: Timeline.Day, Timeline.Event.
+
+Без настроек.
+
+### Timeline.Day
+
+Внутрь: ничего.
+
+Без настроек.
+
+### Timeline.Event
+
+Внутрь: текст и любые компоненты Sloyka.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `dateTime` | string |  |  |  |
+| `icon` | IconName |  |  |  |
+| `time` | string |  |  |  |
+| `title` * | ReactNode |  |  |  |
+| `tone` | enum | default · ok · warn · crit | 'default' |  |
 
 ## Хуки
 

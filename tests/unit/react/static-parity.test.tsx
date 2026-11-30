@@ -2,8 +2,8 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup, act } from '@testing-library/react';
 import { useEffect } from 'react';
-import { Modal, ToastProvider, useToast, Button, Field } from '../../../src/react';
-import { StaticModal, StaticToast } from '../../../.storybook/static';
+import { Modal, ToastProvider, useToast, Button, Field, Confirm } from '../../../src/react';
+import { StaticModal, StaticToast, StaticConfirm } from '../../../.storybook/static';
 
 afterEach(cleanup);
 
@@ -61,4 +61,18 @@ describe('StaticToast повторяет уведомление из useToast', 
     const { container } = render(<StaticToast kind="ok" title="Сохранено" />);
     expect(container.querySelector('.sl-toast')!.outerHTML).toBe(live.outerHTML);
   });
+});
+
+describe('StaticConfirm повторяет открытый Confirm', () => {
+  for (const tone of ['crit', 'warn'] as const) {
+    it(tone, () => {
+      render(<Confirm title="Удалить?" tone={tone} defaultOpen requireText={tone === 'crit' ? 'КПП-1' : undefined} confirmLabel="Удалить" onConfirm={() => {}}>Отменить нельзя.</Confirm>);
+      const live = document.querySelector('dialog.sl-confirm')!;
+      const { container } = render(<StaticConfirm title="Удалить?" tone={tone} requireText={tone === 'crit' ? 'КПП-1' : undefined} confirmLabel="Удалить">Отменить нельзя.</StaticConfirm>);
+      const still = container.querySelector('.sl-confirm')!;
+      expect(still.getAttribute('role')).toBe('alertdialog');
+      const clean = (s: string) => s.replace(/aria-describedby="[^"]*"/g, '').replace(/ value="[^"]*"/g, '');
+      expect(clean(norm(still))).toBe(clean(norm(live)));
+    });
+  }
 });

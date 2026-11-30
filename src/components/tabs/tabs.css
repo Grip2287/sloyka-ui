@@ -1,0 +1,23 @@
+/* Sloyka · 27 · вкладки. Широко — строка с полоской под выбранной; узко — плитки в несколько рядов, без прокрутки. */
+@layer sl.components {
+  .sl-tabs-box { container-type: inline-size; min-width: 0; }
+  .sl-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--sl-border); }
+  .sl-tabs__tab { position: relative; display: inline-flex; align-items: center; gap: 6px; height: var(--sl-h-md); padding: 0 12px; border: 0; border-radius: var(--sl-r-sm) var(--sl-r-sm) 0 0; background: none; color: var(--sl-text-2); font: 500 var(--sl-fs-body)/1 var(--sl-font); white-space: nowrap; cursor: pointer; transition: color var(--sl-dur), background var(--sl-dur); }
+  .sl-tabs__tab:hover { color: var(--sl-text); background: var(--sl-surface-hover); }
+  .sl-tabs__tab::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px 2px 0 0; background: var(--sl-text); scale: 0 1; transition: scale var(--sl-dur) var(--sl-ease); }
+  .sl-tabs__tab[aria-selected="true"] { color: var(--sl-text); font-weight: 600; }
+  .sl-tabs__tab[aria-selected="true"]::after { scale: 1 1; }
+  .sl-tabs__tab:focus-visible { outline: 2px solid var(--sl-focus); outline-offset: -2px; }
+  .sl-tabs__n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--sl-r-full); background: var(--sl-surface-hover); color: var(--sl-text-2); font-size: var(--sl-fs-caption); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sl-tabs__n--crit { background: var(--sl-crit-bg); color: var(--sl-crit); }
+  .sl-tabs__panel { padding-top: 14px; }
+  .sl-tabs__panel:focus-visible { outline: 2px solid var(--sl-focus); outline-offset: 2px; border-radius: var(--sl-r-xs); }
+  @container (max-width: 520px) {
+    .sl-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 2px; padding: 3px; border: 0; border-radius: var(--sl-r-sm); background: var(--sl-surface-hover); }
+    .sl-tabs__tab { justify-content: center; height: calc(var(--sl-h-md) - 6px); padding: 0 8px; border-radius: calc(var(--sl-r-sm) - 2px); font-size: var(--sl-fs-small); }
+    .sl-tabs__tab:hover { background: var(--sl-surface-2); }
+    .sl-tabs__tab::after { display: none; }
+    .sl-tabs__tab[aria-selected="true"] { background: var(--sl-surface); box-shadow: var(--sl-shadow-1), 0 0 0 1px var(--sl-border); }
+    .sl-tabs__n { background: var(--sl-surface); }
+  }
+}

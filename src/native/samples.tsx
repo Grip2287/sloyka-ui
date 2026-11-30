@@ -8,6 +8,7 @@ import {
   LinkCard, Steps, Banner, Stats, List, Row, Group, Disclosure, Table, Empty, Dropzone, PageHeader, Toolbar, Topbar,
   StatusBar, DockButton, Menu, Picker, Tile, Window, Modal, Tooltip, Login, Nav, Shell, ThemeProvider, ThemeToggle,
   LineChart, AreaChart, BarChart, TrendCard, DonutChart, ShareBar,
+  Tabs, Breadcrumbs, Pagination, Spinner, Skeleton, DatePicker, Confirm, CodeBlock, Secret, Command, FileList, Timeline,
 } from '../react';
 import { DAYS, NET, HOURS, CPU, EVENTS, DATES, DEVICES, STORAGE } from '../components/chart/demo';
 import { themeScriptSource } from '../react/components/theme/ThemeScript';
@@ -42,6 +43,18 @@ const hideTooltip = (html: string) => html
   .replace('<span class="sl-tooltip" role="tooltip"', '<span class="sl-tooltip" role="tooltip" hidden');
 const withTheme = (n: ReactNode) => <ThemeProvider>{n}</ThemeProvider>;
 
+/** Сегодняшний день для date-picker.js: в примере он задан, чтобы разметка не зависела от даты сборки. */
+const withToday = (html: string) => html.replace('<div class="sl-date', '<div data-today="2026-11-30" class="sl-date');
+/** Окно подтверждения закрыто: его открывает modal.js по кнопке, confirm.js следит за полем и главной кнопкой. */
+const confirmPost = (html: string, id: string, require?: string) => {
+  let out = html
+    .replace(/<button class="sl-btn([^"]*)">/, `<button class="sl-btn$1" type="button" data-sl-open="${id}">`)
+    .replace('<dialog class="sl-modal sl-confirm"', `<dialog class="sl-modal sl-confirm" id="${id}"`)
+    .replace('<button type="button" class="sl-btn sl-btn--ghost">', '<button type="button" class="sl-btn sl-btn--ghost" data-sl-close="">');
+  if (require) out = out.replace('<input class="sl-input"', `<input class="sl-input" data-sl-require="${require}"`);
+  return out;
+};
+
 const TOPBAR = <Topbar brand={{ mark: 'П', name: 'Пульт' }} title="Объекты"><ThemeToggle /></Topbar>;
 const NAV = (
   <Nav current="/">
@@ -64,6 +77,13 @@ export const SCRIPTS: Record<string, NativeScript> = {
   Segmented: { file: 'segmented.js', about: 'Выбор сегмента щелчком и стрелками. Событие `change` (`detail.value`) на `.sl-segmented`; значение — атрибут `value` кнопки.' },
   Compose: { file: 'compose.js', about: 'Enter или кнопка отправляют текст: событие `sl-send` (`detail.value`) на `.sl-compose`, поле очищается. Пустой текст не отправляется.' },
   Shell: { file: 'shell.js', about: 'Меню на телефоне: кнопка в верхней панели открывает и закрывает его, Esc, затемнение и выбор пункта закрывают. Без скрипта меню открывается ссылкой `#sl-nav`.' },
+  Tabs: { file: 'tabs.js', about: 'Щелчок и стрелки ← →, Home, End переключают вкладки и показывают нужную панель (у остальных `hidden`). Событие `change` (`detail.value`) на `.sl-tabs-box`; значение — атрибут `value` вкладки.' },
+  Breadcrumbs: { file: 'breadcrumbs.js', about: 'Кнопка «…» на узком месте раскрывает весь путь (класс `is-open` на `.sl-crumbs`).' },
+  DatePicker: { file: 'date-picker.js', about: 'Поле открывает календарь, Esc и щелчок снаружи закрывают. Листание месяцев, выбор дня стрелками, готовые периоды. Одна дата выбирается щелчком, период — двумя щелчками и «Применить». Сегодняшний день — атрибут `data-today` у `.sl-date` (без него — текущая дата). Событие `change` на `.sl-date`: `detail.value` — строка «ГГГГ-ММ-ДД» или `{ from, to }`; скрытые поля формы обновляются.' },
+  Confirm: { file: 'confirm.js', about: 'Работает вместе с `modal.js`: тот открывает окно кнопкой `data-sl-open` и закрывает. Поле с `data-sl-require` включает главную кнопку, когда введён нужный текст. Главная кнопка шлёт событие `sl-confirm` на `<dialog>` и закрывает окно.' },
+  CodeBlock: { file: 'code.js', about: 'Кнопка `data-sl-copy` копирует код, команду или секрет и на 1,5 с показывает «Скопировано». Кнопка `data-sl-reveal` показывает и прячет секрет (значение — в `data-value`).' },
+  Secret: { file: 'code.js', about: 'Кнопка «Показать» открывает и прячет значение (`data-value`), вторая кнопка копирует его. См. CodeBlock.' },
+  Command: { file: 'code.js', about: 'Кнопка копирует команду. См. CodeBlock.' },
   Window: { file: 'window.js', about: 'Кнопка «Закрыть» прячет окно (`hidden`) и шлёт событие `sl-close` на `.sl-window`.' },
 };
 
@@ -283,4 +303,92 @@ export const SAMPLES: Record<string, NativeSample[]> = {
   // 26 · Диаграммы
   DonutChart: [{ title: 'Кольцевая диаграмма', node: <DonutChart title="Устройства по состоянию" items={DEVICES} totalLabel="устройств" /> }],
   ShareBar: [{ title: 'Полоса долей', node: <ShareBar title="Хранилище" note="8 ТБ" total={8} unit=" ТБ" items={STORAGE} /> }],
+
+  // 27 · Вкладки
+  Tabs: [{ title: 'Вкладки', node: <Tabs aria-label="Разделы объекта" items={[
+    { value: 'overview', label: 'Обзор', content: <Text>Состояние объекта и последние события.</Text> },
+    { value: 'cams', label: 'Камеры', count: 4, content: <Text>Четыре камеры, все на связи.</Text> },
+    { value: 'events', label: 'События', count: 3, tone: 'crit', content: <Text>Три события требуют внимания.</Text> },
+    { value: 'access', label: 'Доступ', content: <Text>Кто может смотреть и управлять.</Text> },
+  ]} /> }],
+
+  // 28 · Навигация по страницам
+  Breadcrumbs: [
+    { title: 'Хлебные крошки', node: <Breadcrumbs items={[{ label: 'Объекты', href: '/', icon: 'home' }, { label: 'Москва', href: '/msk' }, { label: 'Север', href: '/msk/north' }, { label: 'КПП-1', href: '/kpp-1' }, { label: 'Камера 3' }]} /> },
+    { title: 'Короткий путь', node: <Breadcrumbs items={[{ label: 'Настройки', href: '/settings' }, { label: 'Пользователи и роли' }]} /> },
+  ],
+  Pagination: [
+    { title: 'Пагинация ссылками', node: <Pagination page={6} pages={16} total={312} pageSize={20} href={(p) => `?page=${p}`} /> },
+    { title: 'Пагинация с выбором «по 20»', node: <Pagination page={1} pages={16} total={312} pageSize={20} onChange={noop} onPageSizeChange={noop} /> },
+  ],
+
+  // 29 · Загрузка
+  Spinner: [
+    { title: 'Спиннер', node: <Spinner /> },
+    { title: 'Загрузка блока', node: <Spinner block label="Загружаем события…" /> },
+  ],
+  Skeleton: [
+    { title: 'Скелетон текста', node: <Skeleton lines={3} /> },
+    { title: 'Скелетон карточки', node: <Skeleton variant="card" /> },
+    { title: 'Скелетон таблицы', node: <Skeleton variant="table" rows={3} /> },
+  ],
+
+  // 30 · Выбор даты
+  DatePicker: [
+    { title: 'Выбор периода', node: <DatePicker label="Период" mode="range" today="2026-11-30" defaultValue={{ from: '2026-11-17', to: '2026-11-23' }} name="period" />, post: withToday },
+    { title: 'Выбор даты', node: <DatePicker label="Дата проверки" today="2026-11-30" name="date" />, post: withToday },
+  ],
+
+  // 31 · Окно подтверждения
+  Confirm: [{
+    title: 'Подтверждение удаления (кнопка + окно)',
+    node: (
+      <>
+        <Button variant="danger" icon="trash">Удалить объект</Button>
+        <Confirm title="Удалить объект «КПП-1»?" defaultOpen requireText="КПП-1" confirmLabel="Удалить" onConfirm={noop}>
+          Вместе с ним удалятся <b>4 камеры</b> и <b>1 280 событий</b>. Отменить это нельзя.
+        </Confirm>
+      </>
+    ),
+    post: (html) => confirmPost(html, 'delete-confirm', 'КПП-1'),
+  }, {
+    title: 'Подтверждение действия (кнопка + окно)',
+    node: (
+      <>
+        <Button icon="refresh">Перезагрузить</Button>
+        <Confirm title="Перезагрузить 3 устройства?" tone="warn" defaultOpen confirmLabel="Перезагрузить" onConfirm={noop}>Камеры будут недоступны около минуты.</Confirm>
+      </>
+    ),
+    post: (html) => confirmPost(html, 'reboot-confirm'),
+  }],
+
+  // 32 · Код и секреты
+  CodeBlock: [{ title: 'Блок кода', node: <CodeBlock title="config.yaml" code={'# подключение камер КПП-1\nserver: "rtsp://10.0.4.12:554"\nretention_days: 30\nrecord: "motion"'} /> }],
+  Secret: [{ title: 'Секрет', node: <Secret label="API-ключ" value="demo-key-7Hc2-Qx9L-m4Rt-8Wv1" /> }],
+  Command: [{ title: 'Команда', node: <Command command="npm install sloyka" /> }],
+
+  // 33 · Список файлов
+  FileList: [{ title: 'Список файлов', node: (
+    <FileList summary={<><b>4 файла</b> · 186 МБ</>} action={<Button variant="ghost" size="sm">Очистить готовые</Button>}>
+      <FileList.Item name="Акт приёмки КПП-1.pdf" size="2,4 МБ" status="done" onRemove={noop} />
+      <FileList.Item name="Запись камеры 3.mp4" size="162 МБ" status="uploading" progress={52} note="осталось ~20 с" onCancel={noop} />
+      <FileList.Item name="Список сотрудников.xlsx" status="error" error="Не загрузился: связь прервалась" onRetry={noop} onRemove={noop} />
+      <FileList.Item name="план-этажа.jpg" size="1,1 МБ" onRemove={noop} />
+    </FileList>
+  ) }],
+  'FileList.Item': [{ title: 'Файл загружается', node: <FileList><FileList.Item name="Запись камеры 3.mp4" size="162 МБ" status="uploading" progress={52} onCancel={noop} /></FileList> }],
+
+  // 34 · Лента событий
+  Timeline: [{ title: 'Лента событий', node: (
+    <Timeline>
+      <Timeline.Day>Сегодня</Timeline.Day>
+      <Timeline.Event title="Камера 3 не отвечает" time="14:32" dateTime="2026-11-30T14:32" tone="crit">Нет видео 12 минут. Уведомление отправлено дежурному.</Timeline.Event>
+      <Timeline.Event title={<><b>А. Смирнова</b> изменила расписание записи</>} time="11:05" icon="user">«Круглосуточно» → «По движению»</Timeline.Event>
+      <Timeline.Day>Вчера, 29 ноября</Timeline.Day>
+      <Timeline.Event title="Прошивка обновлена до 4.2.1" time="23:40" tone="ok">Все 4 камеры перезапущены без ошибок.</Timeline.Event>
+      <Timeline.Event title="Диск заполнен на 85 %" time="09:12" tone="warn" icon="clock"><Tag>Хранилище</Tag>Старые записи будут удаляться раньше срока.</Timeline.Event>
+    </Timeline>
+  ) }],
+  'Timeline.Day': [{ title: 'День', node: <Timeline><Timeline.Day>Сегодня</Timeline.Day></Timeline> }],
+  'Timeline.Event': [{ title: 'Событие', node: <Timeline><Timeline.Event title="Камера 3 не отвечает" time="14:32" tone="crit">Нет видео 12 минут.</Timeline.Event></Timeline> }],
 };

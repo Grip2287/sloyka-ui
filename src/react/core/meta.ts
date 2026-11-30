@@ -7,7 +7,7 @@ export interface PropSpec {
 }
 
 export interface SloykaMeta {
-  /** Номер компонента '00'–'26'. */
+  /** Номер компонента '00'–'34'. */
   n: string;
   /** Название группы (по-русски), как в Storybook 0.1.x. */
   group: string;
