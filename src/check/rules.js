@@ -24,8 +24,12 @@ export const RULE_DOCS = {
   'native-js-markup': 'Свой JS не создаёт и не меняет разметку Sloyka (классы sl-*). Он только обрабатывает события.',
 };
 
-/** style, который ставит сам компонент (данные, а не вид): шкала Metric и цвет цифры Stats. */
-export const NATIVE_STYLE_ALLOWED = /^style="(width:\d+(\.\d+)?%|--c:var\(--sl-(ok|warn|crit)\))"$/;
+/**
+ * style, который ставит сам компонент (данные, а не вид): шкала Metric, цвет цифры Stats,
+ * координаты и цвета серий графиков и диаграмм (--x, --y, --w, --cx, --v — числа; --c — токен цвета).
+ */
+const NATIVE_STYLE_DECL = String.raw`(?:width:\d+(?:\.\d+)?%|--c:var\(--sl-(?:ok|warn|crit|off|text-2|surface-hover|viz-[1-3])\)|--(?:x|y|w|cx|v):\d+(?:\.\d+)?)`;
+export const NATIVE_STYLE_ALLOWED = new RegExp(`^style="${NATIVE_STYLE_DECL}(?:;${NATIVE_STYLE_DECL})*"$`);
 
 let nativeCache;
 /** Классы из dist/styles.css и теги из нативных фрагментов (native/components.json) — то, из чего можно собирать страницу. */

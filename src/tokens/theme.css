@@ -23,6 +23,10 @@
   --sl-crit:          #bc352b;
   --sl-crit-bg:       #fbeae8;
   --sl-off:           #63686f;
+  /* серии графиков: порядок важен — соседние цвета различимы и при нарушениях цветового зрения */
+  --sl-viz-1:         #2a78d6;
+  --sl-viz-2:         #eb6834;
+  --sl-viz-3:         #1baf7a;
   --sl-shadow-1:      0 1px 2px rgba(20, 24, 30, .06);
   --sl-shadow-2:      0 6px 20px rgba(20, 24, 30, .12), 0 1px 3px rgba(20, 24, 30, .08);
   --sl-backdrop:      rgba(20, 24, 30, .45);
@@ -52,6 +56,9 @@
   --sl-crit:          #ec6a5f;
   --sl-crit-bg:       #2c1715;
   --sl-off:           #828891;
+  --sl-viz-1:         #3987e5;
+  --sl-viz-2:         #d95926;
+  --sl-viz-3:         #199e70;
   --sl-shadow-1:      0 1px 2px rgba(0, 0, 0, .3);
   --sl-shadow-2:      0 10px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
   --sl-backdrop:      rgba(0, 0, 0, .6);
@@ -82,6 +89,9 @@
     --sl-crit:          #ec6a5f;
     --sl-crit-bg:       #2c1715;
     --sl-off:           #828891;
+    --sl-viz-1:         #3987e5;
+    --sl-viz-2:         #d95926;
+    --sl-viz-3:         #199e70;
     --sl-shadow-1:      0 1px 2px rgba(0, 0, 0, .3);
     --sl-shadow-2:      0 10px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
     --sl-backdrop:      rgba(0, 0, 0, .6);

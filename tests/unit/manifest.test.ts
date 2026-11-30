@@ -21,10 +21,10 @@ it('components.json exists and carries package identity', () => {
   expect(m.version).toBe(pkg.version);
 });
 
-it('has 24 non-empty groups numbered 01-24 plus services under 00', () => {
+it('has 26 non-empty groups numbered 01-26 plus services under 00', () => {
   const m = load();
   const numbered = m.groups.filter(g => g.n !== '00');
-  expect(numbered.map(g => g.n)).toEqual(Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(2, '0')));
+  expect(numbered.map(g => g.n)).toEqual(Array.from({ length: 26 }, (_, i) => String(i + 1).padStart(2, '0')));
   for (const g of m.groups) expect(g.components.length, g.n).toBeGreaterThan(0);
   expect(m.groups[0].n).toBe('00');
 });
@@ -41,7 +41,7 @@ it('every component has name, n, props and allowed', () => {
   }
 });
 
-it('only service components use 00; everything else is numbered 01-24', () => {
+it('only service components use 00; everything else is numbered 01-26', () => {
   const m = load();
   for (const c of Object.values(m.components)) {
     const root = c.name.split('.')[0];
