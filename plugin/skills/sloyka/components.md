@@ -1,6 +1,6 @@
 # Компоненты Sloyka — справочник
 
-Сгенерировано `npm run gen:docs` из `components.json` (sloyka 0.1.0). Не править руками.
+Сгенерировано `npm run gen:docs` из `components.json` (sloyka 2.0.1). Не править руками.
 
 Импорт всех компонентов: `import { … } from 'sloyka'`. Стили один раз в корне: `import 'sloyka/styles.css'`.
 Другого API нет: ни `className`, ни `style`, ни своих тегов. Значения `enum` — только из списка.
@@ -597,7 +597,11 @@
 
 | Проп | Тип | Значения | По умолчанию | Заметка |
 |---|---|---|---|---|
+| `defaultOpen` | boolean |  |  |  |
 | `header` | { name, role? } |  |  |  |
+| `onOpenChange` | function |  |  |  |
+| `open` | boolean |  |  |  |
+| `trigger` | { label, initials? } |  |  | Кнопка, открывающая меню |
 
 ### Menu.Item
 
@@ -748,6 +752,94 @@
 | `navOpen` | boolean |  |  |  |
 | `onNavOpenChange` | function |  |  |  |
 | `topbar` * | ReactNode |  |  |  |
+
+## 25 · Графики
+
+### AreaChart
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `labels` * | string[] |  |  |  |
+| `max` | number |  |  |  |
+| `name` | string |  | 'Значение' |  |
+| `note` | string |  |  |  |
+| `threshold` | number |  |  |  |
+| `thresholdLabel` | string |  |  |  |
+| `title` * | string |  |  |  |
+| `unit` | string |  | '' |  |
+| `values` * | number[] |  |  |  |
+
+### BarChart
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `labels` * | string[] |  |  |  |
+| `max` | number |  |  |  |
+| `name` | string |  | 'Значение' |  |
+| `note` | string |  |  |  |
+| `title` * | string |  |  |  |
+| `unit` | string |  | '' |  |
+| `values` * | number[] |  |  |  |
+
+### LineChart
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `labels` * | string[] |  |  |  |
+| `max` | number |  |  |  |
+| `note` | string |  |  |  |
+| `series` * | { name, values: number[] }[] |  |  |  |
+| `title` * | string |  |  |  |
+| `unit` | string |  | '' |  |
+
+### TrendCard
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `delta` | string |  |  |  |
+| `deltaTone` | enum | none · ok · warn · crit | 'none' |  |
+| `label` * | string |  |  |  |
+| `note` | string |  |  |  |
+| `value` * | number \| string |  |  |  |
+| `values` * | number[] |  |  |  |
+
+## 26 · Диаграммы
+
+### DonutChart
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `items` * | { label, value, tone? }[] |  |  |  |
+| `name` | string |  | 'Количество' |  |
+| `note` | string |  |  |  |
+| `title` * | string |  |  |  |
+| `totalLabel` | string |  |  |  |
+| `unit` | string |  | '' |  |
+
+### ShareBar
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `items` * | { label, value }[] |  |  |  |
+| `name` | string |  | 'Объём' |  |
+| `note` | string |  |  |  |
+| `restLabel` | string |  | 'Свободно' |  |
+| `title` * | string |  |  |  |
+| `total` | number |  |  |  |
+| `unit` | string |  | '' |  |
+| `usedLabel` | string |  | 'занято' |  |
 
 ## Хуки
 

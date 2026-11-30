@@ -5,9 +5,10 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticToast } from '../../.storybook/static';
+import { NATIVE_STYLE_ALLOWED } from '../../src/check/rules.js';
 
 /** Те же исключения, что у правила native-no-inline-style в sloyka-check. */
-const NATIVE_STYLE = / style="(width:\d+(\.\d+)?%|--c:var\(--sl-(ok|warn|crit)\))"/g;
+const dropAllowedStyles = (h) => h.replace(/ (style="[^"]*")/g, (m, st) => (NATIVE_STYLE_ALLOWED.test(st) ? '' : m));
 const manifest = JSON.parse(readFileSync('components.json', 'utf8'));
 const native = JSON.parse(readFileSync('native/components.json', 'utf8'));
 const html = (file) => readFileSync(`native/${file}`, 'utf8');
@@ -35,8 +36,8 @@ describe('нативная разметка', () => {
   it('в разметке только классы из styles.css, без style и id из useId', () => {
     const css = readFileSync('dist/styles.css', 'utf8');
     for (const c of native.components) for (const s of c.samples) {
-      // style ставят только сами компоненты, и только данные: шкала Metric и цвет цифры Stats
-      expect(s.html.replace(NATIVE_STYLE, ''), `${c.name}: style`).not.toMatch(/\sstyle="/);
+      // style ставят только сами компоненты, и только данные: шкала Metric, цвет цифры Stats, координаты графиков
+      expect(dropAllowedStyles(s.html), `${c.name}: style`).not.toMatch(/\sstyle="/);
       expect(s.html, `${c.name}: useId`).not.toMatch(/="[^"]*(«|»|_R_)/);
       for (const cls of s.html.matchAll(/class="([^"]+)"/g)) for (const name of cls[1].split(/\s+/)) {
         if (name === 'is-open') continue;

@@ -10,7 +10,7 @@ export const COMPONENTS = {
   toggle: { label: '03 · Переключатели', selector: '.sl-segmented, .sl-switch, .sl-check' },
   tag: { label: '04 · Теги и счётчики', selector: '.sl-tag, .sl-chip' },
   status: { label: '05 · Статусы', selector: '.sl-status, .sl-pill' },
-  card: { label: '06 · Карточка объекта', selector: '.sl-card:not(.sl-link-card, .sl-step, :has(.sl-progress))' },
+  card: { label: '06 · Карточка объекта', selector: '.sl-card:not(.sl-link-card, .sl-step, .sl-chart, .sl-trend, :has(.sl-progress))' },
   metric: { label: '07 · Карточка показателя', selector: '.sl-card:has(.sl-progress)' },
   'link-card': { label: '08 · Карточки-ссылки и шаги', selector: '.sl-link-card, .sl-step' },
   banner: { label: '09 · Баннеры', selector: '.sl-banner' },
@@ -29,6 +29,8 @@ export const COMPONENTS = {
   toast: { label: '22 · Уведомления', selector: '.sl-toast, .sl-tooltip' },
   login: { label: '23 · Карточка входа', selector: '.sl-login' },
   nav: { label: '24 · Боковое меню', selector: '.sl-nav' },
+  chart: { label: '25 · Графики', selector: '.sl-chart:has(.sl-plot), .sl-trend' },
+  diagram: { label: '26 · Диаграммы', selector: '.sl-chart:has(.sl-donut-wrap, .sl-share__bar)' },
   shell: { label: 'Каркас · содержимое страницы', selector: '.sl-shell__main' },
 };
 

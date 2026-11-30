@@ -128,8 +128,12 @@ test('group collapses on click', async ({ page }) => {
 });
 
 test('toast: ok disappears after 5 s, crit stays', async ({ page }) => {
-  await page.clock.install();
+  // Часы стоят: время идёт только через runFor, иначе под нагрузкой
+  // таймер тоста успевает сработать раньше проверки «ещё виден на 4,9 с».
+  const start = new Date('2026-01-01T00:00:00');
+  await page.clock.install({ time: start });
   await page.goto(url(TOAST, 'light'));
+  await page.clock.pauseAt(new Date(start.getTime() + 60000));
   await page.getByRole('button', { name: 'Успех' }).click();
   const ok = page.locator('.sl-toast-region [role="status"]').filter({ hasText: 'Устройство добавлено' });
   await expect(ok).toBeVisible();

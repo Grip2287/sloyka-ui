@@ -7,7 +7,9 @@ import {
   Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Card, KeyValue, Metric,
   LinkCard, Steps, Banner, Stats, List, Row, Group, Disclosure, Table, Empty, Dropzone, PageHeader, Toolbar, Topbar,
   StatusBar, DockButton, Menu, Picker, Tile, Window, Modal, Tooltip, Login, Nav, Shell, ThemeProvider, ThemeToggle,
+  LineChart, AreaChart, BarChart, TrendCard, DonutChart, ShareBar,
 } from '../react';
+import { DAYS, NET, HOURS, CPU, EVENTS, DATES, DEVICES, STORAGE } from '../components/chart/demo';
 import { themeScriptSource } from '../react/components/theme/ThemeScript';
 
 /** Для генератора: иконки для скриптов (`__SL_ICON_<имя>__`) и текст theme-head.js. */
@@ -271,4 +273,14 @@ export const SAMPLES: Record<string, NativeSample[]> = {
   'Nav.Item': [{ title: 'Пункт меню', node: <Nav><Nav.Item href="/users" icon="users" count="2">Пользователи</Nav.Item></Nav> }],
   'Nav.Section': [{ title: 'Заголовок раздела меню', node: <Nav><Nav.Section title="Настройки" /></Nav> }],
   Shell: [{ title: 'Каркас админки', node: withTheme(<Shell topbar={TOPBAR} nav={NAV}><PageHeader title="Объекты" /></Shell>) }],
+
+  // 25 · Графики (подсказки при наведении — на CSS, скрипт не нужен)
+  LineChart: [{ title: 'Линейный график', node: <LineChart title="Трафик сети" note="За 7 дней, Гбит/с" labels={DAYS} series={NET} unit=" Гбит/с" /> }],
+  AreaChart: [{ title: 'График с областью и порогом', node: <AreaChart title="Загрузка процессора" note="За 24 ч, %" labels={HOURS} values={CPU} name="Загрузка" unit=" %" threshold={80} thresholdLabel="порог 80 %" /> }],
+  BarChart: [{ title: 'Столбчатый график', node: <BarChart title="События" note="За 14 дней" labels={DATES} values={EVENTS} name="Событий" /> }],
+  TrendCard: [{ title: 'Плитка со спарклайном', node: <TrendCard label="Камер в сети" value={128} delta="+4" deltaTone="ok" note="за неделю" values={[120, 122, 121, 124, 125, 124, 126, 127, 126, 128, 127, 128]} /> }],
+
+  // 26 · Диаграммы
+  DonutChart: [{ title: 'Кольцевая диаграмма', node: <DonutChart title="Устройства по состоянию" items={DEVICES} totalLabel="устройств" /> }],
+  ShareBar: [{ title: 'Полоса долей', node: <ShareBar title="Хранилище" note="8 ТБ" total={8} unit=" ТБ" items={STORAGE} /> }],
 };
