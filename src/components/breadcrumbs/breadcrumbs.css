@@ -1,0 +1,18 @@
+/* Sloyka · 28 · хлебные крошки. На узком месте середина пути прячется за «…». */
+@layer sl.components {
+  .sl-crumbs { container-type: inline-size; min-width: 0; }
+  .sl-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .sl-crumbs li { display: flex; align-items: center; gap: 2px; min-width: 0; }
+  .sl-crumbs li + li::before { content: ""; flex: none; width: 16px; height: 16px; background: var(--sl-text-3); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 4l4 4-4 4'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .sl-crumbs a, .sl-crumbs button { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 6px; border: 0; border-radius: var(--sl-r-xs); background: none; color: var(--sl-text-2); font: 500 var(--sl-fs-small)/1 var(--sl-font); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background var(--sl-dur), color var(--sl-dur); }
+  .sl-crumbs a:hover, .sl-crumbs button:hover { background: var(--sl-surface-hover); color: var(--sl-text); }
+  .sl-crumbs a:focus-visible, .sl-crumbs button:focus-visible { outline: 2px solid var(--sl-focus); outline-offset: 1px; }
+  .sl-crumbs li > span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 0 6px; color: var(--sl-text-2); font-size: var(--sl-fs-small); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sl-crumbs [aria-current="page"] { color: var(--sl-text); font-weight: 600; }
+  .sl-crumbs .sl-ic { width: 14px; height: 14px; }
+  .sl-crumbs__more { display: none !important; }
+  @container (max-width: 520px) {
+    .sl-crumbs:not(.is-open) .sl-crumbs__mid { display: none; }
+    .sl-crumbs:not(.is-open) .sl-crumbs__more { display: flex !important; }
+  }
+}

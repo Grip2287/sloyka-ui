@@ -22,6 +22,7 @@
   --sl-warn-bg:       #fbf1e2;
   --sl-crit:          #bc352b;
   --sl-crit-bg:       #fbeae8;
+  --sl-on-crit:       #ffffff;
   --sl-off:           #63686f;
   /* серии графиков: порядок важен — соседние цвета различимы и при нарушениях цветового зрения */
   --sl-viz-1:         #2a78d6;
@@ -55,6 +56,7 @@
   --sl-warn-bg:       #2a2214;
   --sl-crit:          #ec6a5f;
   --sl-crit-bg:       #2c1715;
+  --sl-on-crit:       #0c0e11;
   --sl-off:           #828891;
   --sl-viz-1:         #3987e5;
   --sl-viz-2:         #d95926;
@@ -88,6 +90,7 @@
     --sl-warn-bg:       #2a2214;
     --sl-crit:          #ec6a5f;
     --sl-crit-bg:       #2c1715;
+    --sl-on-crit:       #0c0e11;
     --sl-off:           #828891;
     --sl-viz-1:         #3987e5;
     --sl-viz-2:         #d95926;

@@ -44,3 +44,37 @@ export function StaticModal({ title, width = 420, footer, children }: { title: s
     </div>
   );
 }
+
+/**
+ * Окно подтверждения на затемнении в потоке страницы. Разметка — как у открытого <Confirm>
+ * (вместо <dialog> — <div role="alertdialog">); живое окно — в истории «Открыть по кнопке».
+ */
+export function StaticConfirm({ title, tone = 'crit', confirmLabel, cancelLabel = 'Отменить', requireText, typed = '', children }: {
+  title: string; tone?: 'crit' | 'warn'; confirmLabel: string; cancelLabel?: string; requireText?: string; typed?: string; children?: ReactNode;
+}) {
+  const id = useId();
+  const locked = requireText !== undefined && typed.trim() !== requireText;
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,420px)', justifyContent: 'center', padding: 28, borderRadius: 'var(--sl-r-lg)', background: 'var(--sl-backdrop)' }}>
+      <div className="sl-modal sl-confirm" role="alertdialog" aria-labelledby={`${id}t`} aria-describedby={`${id}d`}>
+        <div className="sl-modal__body">
+          <span className={`sl-confirm__icon sl-confirm__icon--${tone}`}><Icon name={tone === 'crit' ? 'trash' : 'alert'} /></span>
+          <div className="sl-confirm__main">
+            <p className="sl-confirm__title" id={`${id}t`}>{title}</p>
+            <div className="sl-confirm__text" id={`${id}d`}>{children}</div>
+          </div>
+          {requireText !== undefined && (
+            <label className="sl-field sl-confirm__type">
+              <span className="sl-label">Введите {requireText}, чтобы подтвердить</span>
+              <input className="sl-input" autoComplete="off" spellCheck={false} defaultValue={typed} />
+            </label>
+          )}
+        </div>
+        <div className="sl-modal__foot">
+          <button type="button" className="sl-btn sl-btn--ghost">{cancelLabel}</button>
+          <button type="button" className={`sl-btn sl-btn--primary sl-confirm__ok${tone === 'crit' ? ' sl-confirm__ok--crit' : ''}`} disabled={locked}>{confirmLabel}</button>
+        </div>
+      </div>
+    </div>
+  );
+}

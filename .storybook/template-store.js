@@ -31,6 +31,15 @@ export const COMPONENTS = {
   nav: { label: '24 · Боковое меню', selector: '.sl-nav' },
   chart: { label: '25 · Графики', selector: '.sl-chart:has(.sl-plot), .sl-trend' },
   diagram: { label: '26 · Диаграммы', selector: '.sl-chart:has(.sl-donut-wrap, .sl-share__bar)' },
+  tabs: { label: '27 · Вкладки', selector: '.sl-tabs' },
+  breadcrumbs: { label: '28 · Навигация по страницам', selector: '.sl-crumbs, .sl-pager__btn' },
+  pagination: { label: '28 · Навигация по страницам', selector: '.sl-pager__btn' },
+  loading: { label: '29 · Загрузка', selector: '.sl-skel, .sl-loading' },
+  'date-picker': { label: '30 · Выбор даты', selector: '.sl-date__field, .sl-date__pop' },
+  confirm: { label: '31 · Окно подтверждения', selector: '.sl-confirm' },
+  code: { label: '32 · Код и секреты', selector: '.sl-code, .sl-secret, .sl-cmd' },
+  'file-list': { label: '33 · Список файлов', selector: '.sl-files' },
+  timeline: { label: '34 · Лента событий', selector: '.sl-timeline' },
   shell: { label: 'Каркас · содержимое страницы', selector: '.sl-shell__main' },
 };
 

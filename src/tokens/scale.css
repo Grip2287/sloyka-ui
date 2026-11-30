@@ -2,6 +2,7 @@
 @layer sl.tokens {
 :root {
   --sl-font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --sl-font-mono: ui-monospace, "Cascadia Mono", Consolas, "JetBrains Mono", monospace;
   /* размеры: панель плотная, но не мельче 11px */
   --sl-fs-caption: 11px;   /* подписи капсом */
   --sl-fs-small:   12px;

@@ -1,0 +1,20 @@
+/* Sloyka · 31 · окно подтверждения: вопрос, что случится, при удалении — ввод названия. Каркас — .sl-modal. */
+@layer sl.components {
+  .sl-confirm .sl-modal__body { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 14px; padding-top: 20px; }
+  .sl-confirm__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; }
+  .sl-confirm__icon .sl-ic { width: 18px; height: 18px; }
+  .sl-confirm__icon--crit { background: var(--sl-crit-bg); color: var(--sl-crit); }
+  .sl-confirm__icon--warn { background: var(--sl-warn-bg); color: var(--sl-warn); }
+  .sl-confirm__main { min-width: 0; }
+  .sl-confirm__title { margin: 6px 0; font-size: var(--sl-fs-strong); font-weight: 600; }
+  .sl-confirm__text { color: var(--sl-text-2); line-height: 1.5; }
+  .sl-confirm__text:empty { display: none; }
+  .sl-confirm__text b, .sl-confirm__text strong { color: var(--sl-text); }
+  .sl-confirm__type { grid-column: 2; }
+  .sl-confirm__ok--crit, .sl-confirm__ok--crit:hover { border-color: var(--sl-crit); background: var(--sl-crit); color: var(--sl-on-crit); }
+  .sl-confirm__ok[disabled] { opacity: .45; cursor: not-allowed; }
+  @media (max-width: 480px) {
+    .sl-confirm .sl-modal__body { grid-template-columns: minmax(0, 1fr); }
+    .sl-confirm__type { grid-column: 1; }
+  }
+}

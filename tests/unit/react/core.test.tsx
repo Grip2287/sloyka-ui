@@ -4,7 +4,8 @@ import { Fragment } from 'react';
 import { defineMeta, pick, checkChildren, cx, resetWarnings } from '../../../src/react/core';
 import { Icon } from '../../../src/react/icons';
 
-const SL_ICON_NAMES = ['search', 'chevron-down', 'chevron-up', 'chevron-right', 'plus', 'minus', 'x', 'arrow-left', 'arrow-right', 'refresh', 'moon', 'sun', 'power', 'user', 'users', 'layers', 'map', 'panel', 'chat', 'edit', 'grid', 'filter', 'bell', 'shield', 'plug', 'server', 'journal', 'login', 'pulse', 'help', 'check', 'alert', 'info', 'upload', 'maximize', 'menu', 'key', 'target', 'wrench', 'camera', 'phone'];
+const SL_ICON_NAMES = ['search', 'chevron-down', 'chevron-up', 'chevron-right', 'plus', 'minus', 'x', 'arrow-left', 'arrow-right', 'refresh', 'moon', 'sun', 'power', 'user', 'users', 'layers', 'map', 'panel', 'chat', 'edit', 'grid', 'filter', 'bell', 'shield', 'plug', 'server', 'journal', 'login', 'pulse', 'help', 'check', 'alert', 'info', 'upload', 'maximize', 'menu', 'key', 'target', 'wrench', 'camera', 'phone',
+  'chevron-left', 'home', 'calendar', 'clock', 'copy', 'eye', 'eye-off', 'trash', 'file'];
 
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => { resetWarnings(); warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); });
