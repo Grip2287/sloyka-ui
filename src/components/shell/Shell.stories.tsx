@@ -10,7 +10,7 @@ type Args = Record<string, any>;
 const one = (label: string) => [{ value: label, label }];
 
 export default {
-  title: 'Каркас/Админка',
+  title: 'Каркас/Админка альтернативная (старая)',
   tags: ['progressive', 'ref-base'],
   parameters: {
     layout: 'fullscreen', pair: false, progressiveText: ['Устройства', 'Журнал изменений'],

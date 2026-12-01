@@ -54,7 +54,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "node scripts/build-css.js && vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/gen-manifest.ts && node scripts/build-check.js && node scripts/gen-components-md.js agents/components.md && node scripts/gen-native.js",
+    "build": "node scripts/build-css.js && vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/gen-manifest.ts && node scripts/build-check.js && node scripts/gen-components-md.js agents/components.md && node scripts/gen-native.js && node scripts/gen-templates.js",
     "test": "vitest run",
     "new:component": "node scripts/new-component.js",
     "storybook": "storybook dev -p 6006 --no-open",

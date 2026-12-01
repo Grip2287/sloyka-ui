@@ -176,6 +176,13 @@ export default function Page() {
 
 ---
 
+## Готовый шаблон: админка магазина
+
+Нужна панель администрирования — начни с шаблона, а не с нуля: вход, обзор, списки с поиском и фильтрами, карточка, формы с проверкой, удаление с подтверждением.
+- React: скопируй `node_modules/sloyka/templates/admin/react/*` в `src/` (точка входа `main.tsx`). Данные и сохранение — в `AdminApp.tsx`.
+- HTML + CSS: страницы `node_modules/sloyka/native/templates/admin/*.html`, поправь пути к `styles.css` и скриптам.
+Подробности — `node_modules/sloyka/templates/admin/README.md`.
+
 ## Шаблон темы
 
 «Сделай по шаблону N» → подключи `sloyka/templates/template-N.css` **после** стилей Sloyka: в React — `import 'sloyka/templates/template-N.css'`, в нативной вёрстке — `<link rel="stylesheet" href="…/sloyka/templates/template-N.css">`. Нет файла — спроси пользователя. Поверх шаблона ничего не переопределяй. Свои цвета — только через токены `--sl-*` в CSS сайта (без селекторов `.sl-*`).
