@@ -318,3 +318,24 @@ describe('скрипты поведения: компоненты 27–34', () =
     expect(write).toHaveBeenLastCalledWith('demo-key-7Hc2-Qx9L-m4Rt-8Wv1');
   });
 });
+
+describe('скрипты поведения: шапка', () => {
+  beforeAll(() => run('header.js'));
+  beforeEach(() => { document.body.innerHTML = ''; });
+
+  it('header.js: кнопка открывает меню, Esc и переход по разделу закрывают', () => {
+    mount(sample('header.html', 'Шапка сайта'));
+    const h = document.querySelector('.sl-header');
+    const b = h.querySelector('.sl-header__toggle');
+    b.click();
+    expect(h.hasAttribute('data-open')).toBe(true);
+    expect(b.getAttribute('aria-expanded')).toBe('true');
+    key(document.body, 'Escape');
+    expect(h.hasAttribute('data-open')).toBe(false);
+    expect(document.activeElement).toBe(b);
+    b.click();
+    h.querySelector('.sl-header__nav a').click();
+    expect(h.hasAttribute('data-open')).toBe(false);
+    expect(b.getAttribute('aria-expanded')).toBe('false');
+  });
+});

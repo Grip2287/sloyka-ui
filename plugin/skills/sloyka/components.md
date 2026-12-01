@@ -33,7 +33,7 @@
 
 | Проп | Тип | Значения | По умолчанию | Заметка |
 |---|---|---|---|---|
-| `name` * | enum | search · chevron-down · chevron-up · chevron-right · plus · minus · x · arrow-left · arrow-right · refresh · moon · sun · power · user · users · layers · map · panel · chat · edit · grid · filter · bell · shield · plug · server · journal · login · pulse · help · check · alert · info · upload · maximize · menu · key · target · wrench · camera · phone · chevron-left · home · calendar · clock · copy · eye · eye-off · trash · file |  | Имя иконки из набора Sloyka |
+| `name` * | enum | search · chevron-down · chevron-up · chevron-right · plus · minus · x · arrow-left · arrow-right · refresh · moon · sun · power · user · users · layers · map · panel · chat · edit · grid · filter · bell · shield · plug · server · journal · login · pulse · help · check · alert · info · upload · maximize · menu · key · target · wrench · camera · phone · chevron-left · home · calendar · clock · copy · eye · eye-off · trash · file · download · save · share · send · printer · undo · link · external-link · logout · more · more-vertical · arrow-up · arrow-down · sort · list · settings · sliders · lock · unlock · check-circle · x-circle · star · bookmark · tag · folder · image · mail · chart · database · cloud · play · pause · stop · video-off · mic · volume · volume-off · monitor · mobile · cpu · wifi · wifi-off · battery · zap · thermometer · pin · globe · building · door · car |  | Имя иконки из набора Sloyka |
 | `size` | enum | 16 · 20 | '16' |  |
 
 ### Image
@@ -748,6 +748,7 @@
 | Проп | Тип | Значения | По умолчанию | Заметка |
 |---|---|---|---|---|
 | `defaultNavOpen` | boolean |  |  |  |
+| `footer` | ReactNode |  |  |  |
 | `nav` * | ReactNode |  |  |  |
 | `navOpen` | boolean |  |  |  |
 | `onNavOpenChange` | function |  |  |  |
@@ -1023,6 +1024,29 @@
 | `time` | string |  |  |  |
 | `title` * | ReactNode |  |  |  |
 | `tone` | enum | default · ok · warn · crit | 'default' |  |
+
+## 35 · Шапка и подвал
+
+### Footer
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `linkAs` | LinkLike |  |  |  |
+| `links` | { label, href }[] |  |  |  |
+| `text` * | ReactNode |  |  |  |
+
+### Header
+
+Внутрь: Button, ButtonGroup, ThemeToggle, Menu.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `brand` * | { mark, name } |  |  |  |
+| `brandHref` | string |  | '/' |  |
+| `linkAs` | LinkLike |  |  |  |
+| `links` | { label, href, current? }[] |  |  |  |
 
 ## Хуки
 

@@ -58,7 +58,7 @@ export function App() {
 
 | Вход | Что это |
 |---|---|
-| `sloyka` | компоненты 01–34, `useToast`, `useTheme` |
+| `sloyka` | компоненты 01–35, `useToast`, `useTheme` |
 | `sloyka/styles.css` | все стили (один файл) |
 | `sloyka/templates/*` | шаблоны темы |
 | `sloyka/native/*` | нативные компоненты: фрагменты `*.html`, скрипты поведения `*.js`, `components.json` |

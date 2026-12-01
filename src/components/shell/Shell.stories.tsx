@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import {
   Shell, Topbar, Button, ThemeProvider, ThemeToggle, PageHeader, Toolbar, Search, Select, Banner, Grid, Card, KeyValue,
-  Status, Tag, Text, Table, type TableColumn,
+  Status, Tag, Text, Table, Footer, type TableColumn,
 } from '../../react';
 import { DemoNav } from '../../../.storybook/nav-data';
 
@@ -51,7 +51,7 @@ const DEVICES = (
   </>
 );
 
-function Admin({ brand = 'SLOYKA', title = 'Устройства', banner, cards = DEVICES }: { brand?: string; title?: string; banner?: ReactNode; cards?: ReactNode }) {
+function Admin({ brand = 'SLOYKA', title = 'Устройства', banner, cards = DEVICES, footer }: { brand?: string; title?: string; banner?: ReactNode; cards?: ReactNode; footer?: ReactNode }) {
   return (
     <ThemeProvider defaultTheme={document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'} storageKey="sb-shell-theme">
       <Shell
@@ -64,6 +64,7 @@ function Admin({ brand = 'SLOYKA', title = 'Устройства', banner, cards
           </Topbar>
         }
         nav={<DemoNav />}
+        footer={footer}
       >
         <PageHeader title={title} />
         <Toolbar>
@@ -85,6 +86,14 @@ export const Default = {
   name: 'Устройства',
   render: () => (
     <Admin banner={<Banner tone="warn" icon="alert" title="2 устройства не размещены на карте">Разместите их в разделе «Карты», иначе зоны не построятся.</Banner>} />
+  ),
+};
+
+export const WithFooter = {
+  name: 'С подвалом',
+  parameters: { docs: { description: { story: 'Шапка, боковое меню, рабочая область и подвал. Подвал стоит под рабочей областью и прижат к низу окна, даже если на странице мало содержимого.' } } },
+  render: () => (
+    <Admin footer={<Footer text="© 2026 SLOYKA · версия 4.2.0" links={[{ label: 'Помощь', href: '#help' }, { label: 'Сообщить об ошибке', href: '#report' }]} />} />
   ),
 };
 

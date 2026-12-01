@@ -6,6 +6,10 @@
   .sl-shell__nav { position: sticky; top: 56px; height: calc(100dvh - 56px); overflow-y: auto; border-right: 1px solid var(--sl-border-soft); }
   .sl-shell__main { min-width: 0; padding: var(--sl-6); display: grid; gap: 18px; align-content: start; }
   .sl-shell__toggle, .sl-shell__backdrop { display: none; }
+  /* Подвал (необязательный): под рабочей областью, справа от меню; третий ряд прижимает его к низу окна. */
+  .sl-shell:has(> .sl-footer) { grid-template-rows: 56px 1fr auto; }
+  .sl-shell:has(> .sl-footer) > .sl-shell__nav { grid-row: 2 / 4; }
+  .sl-shell > .sl-footer { grid-column: -2; }
 
   @media (min-width: 768px) and (max-width: 1199px) {
     .sl-shell__nav { width: 100px; padding: 10px 8px; }
