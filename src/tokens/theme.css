@@ -12,6 +12,7 @@
   --sl-text-3:        #596069;
   --sl-border:        #d7dbe0;
   --sl-border-soft:   #e6e8eb;
+  --sl-edge:          #c3c9d0;  /* внешняя рамка карточек и панелей: видна на фоне --sl-bg */
   --sl-border-strong: #878e98;
   --sl-inverse:       #16181c;
   --sl-on-inverse:    #ffffff;
@@ -46,6 +47,7 @@
   --sl-text-3:        #8d949e;
   --sl-border:        #2a2e35;
   --sl-border-soft:   #20242a;
+  --sl-edge:          #20242a;
   --sl-border-strong: #6a717c;
   --sl-inverse:       #eef0f2;
   --sl-on-inverse:    #0c0e11;
@@ -80,6 +82,7 @@
     --sl-text-3:        #8d949e;
     --sl-border:        #2a2e35;
     --sl-border-soft:   #20242a;
+    --sl-edge:          #20242a;
     --sl-border-strong: #6a717c;
     --sl-inverse:       #eef0f2;
     --sl-on-inverse:    #0c0e11;

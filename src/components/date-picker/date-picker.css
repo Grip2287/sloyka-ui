@@ -9,7 +9,7 @@
   .sl-date--range .sl-date__value { font-variant-numeric: tabular-nums; }
   .sl-date__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sl-date__value--empty { color: var(--sl-text-3); }
-  .sl-date__pop { display: flex; width: max-content; max-width: 100%; border: 1px solid var(--sl-border-soft); border-radius: var(--sl-r-md); background: var(--sl-surface); box-shadow: var(--sl-shadow-2); overflow: hidden; }
+  .sl-date__pop { display: flex; width: max-content; max-width: 100%; border: 1px solid var(--sl-edge); border-radius: var(--sl-r-md); background: var(--sl-surface); box-shadow: var(--sl-shadow-2); overflow: hidden; }
   .sl-date__pop[hidden] { display: none; }
   .sl-date__presets { display: grid; align-content: start; gap: 2px; padding: 8px; border-right: 1px solid var(--sl-border-soft); background: var(--sl-surface-2); }
   .sl-date__presets button { height: var(--sl-h-sm); padding: 0 10px; border: 0; border-radius: var(--sl-r-xs); background: none; color: var(--sl-text-2); font: 500 var(--sl-fs-small)/1 var(--sl-font); text-align: left; white-space: nowrap; cursor: pointer; }

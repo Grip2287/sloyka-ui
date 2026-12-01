@@ -10,3 +10,7 @@
 - Готовые шаблоны в Storybook: «Каркас/Сайт» и «Каркас/Админка → С подвалом».
 
 **50 новых иконок** (всего 100): `download`, `save`, `share`, `send`, `printer`, `undo`, `link`, `external-link`, `logout`, `more`, `more-vertical`, `arrow-up`, `arrow-down`, `sort`, `list`, `settings`, `sliders`, `lock`, `unlock`, `check-circle`, `x-circle`, `star`, `bookmark`, `tag`, `folder`, `image`, `mail`, `chart`, `database`, `cloud`, `play`, `pause`, `stop`, `video-off`, `mic`, `volume`, `volume-off`, `monitor`, `mobile`, `cpu`, `wifi`, `wifi-off`, `battery`, `zap`, `thermometer`, `pin`, `globe`, `building`, `door`, `car`. Витрина всех иконок с поиском — Storybook, «Основа/Иконки».
+
+**Светлая тема: видимая рамка компонентов.** Новый токен `--sl-edge` — внешняя рамка карточек, таблиц, панелей, меню, окон, шапки и подвала. В светлой теме она заметна на фоне страницы (раньше рамка почти сливалась с фоном); в тёмной теме вид не изменился.
+
+**Боковое меню:** полоса прокрутки тонкая и видна только при наведении или фокусе в меню; прокрутка меню не уводит страницу.

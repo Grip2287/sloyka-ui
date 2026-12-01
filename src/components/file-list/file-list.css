@@ -1,6 +1,6 @@
 /* Sloyka · 33 · список загруженных файлов: в очереди, загружается, загружен, ошибка. */
 @layer sl.components {
-  .sl-files { min-width: 0; border: 1px solid var(--sl-border-soft); border-radius: var(--sl-r-md); background: var(--sl-surface); overflow: hidden; }
+  .sl-files { min-width: 0; border: 1px solid var(--sl-edge); border-radius: var(--sl-r-md); background: var(--sl-surface); overflow: hidden; }
   .sl-files__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 4px 8px 4px 14px; border-bottom: 1px solid var(--sl-border-soft); background: var(--sl-surface-2); color: var(--sl-text-2); font-size: var(--sl-fs-small); }
   .sl-files__head b { color: var(--sl-text); }
   .sl-files__list { margin: 0; padding: 0; list-style: none; }

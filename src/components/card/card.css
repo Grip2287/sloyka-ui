@@ -1,6 +1,6 @@
 /* Sloyka · card */
 @layer sl.components {
-  .sl-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 18px; border: 1px solid var(--sl-border-soft); border-radius: var(--sl-r-md); background: var(--sl-surface); box-shadow: var(--sl-shadow-1); overflow: hidden; }
+  .sl-card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 18px; border: 1px solid var(--sl-edge); border-radius: var(--sl-r-md); background: var(--sl-surface); box-shadow: var(--sl-shadow-1); overflow: hidden; }
   .sl-card[data-accent]::before { content: ""; position: absolute; inset: 8px auto 8px 0; width: 3px; border-radius: 0 3px 3px 0; background: var(--a); }
   .sl-card[data-accent="ok"] { --a: var(--sl-ok); }
   .sl-card[data-accent="warn"] { --a: var(--sl-warn); }

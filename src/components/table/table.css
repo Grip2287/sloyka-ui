@@ -1,6 +1,6 @@
 /* Sloyka · table */
 @layer sl.components {
-  .sl-table-wrap { border: 1px solid var(--sl-border-soft); border-radius: var(--sl-r-md); background: var(--sl-surface); overflow: auto; box-shadow: var(--sl-shadow-1); }
+  .sl-table-wrap { border: 1px solid var(--sl-edge); border-radius: var(--sl-r-md); background: var(--sl-surface); overflow: auto; box-shadow: var(--sl-shadow-1); }
   .sl-table { width: 100%; border-collapse: collapse; font-size: var(--sl-fs-body); }
   .sl-table th { position: sticky; top: 0; padding: 12px 16px; text-align: left; background: var(--sl-surface-2); border-bottom: 1px solid var(--sl-border-soft); font-size: var(--sl-fs-caption); font-weight: 600; letter-spacing: var(--sl-track-caps); text-transform: uppercase; color: var(--sl-text-3); white-space: nowrap; }
   .sl-table td { padding: 11px 16px; border-bottom: 1px solid var(--sl-border-soft); vertical-align: middle; }

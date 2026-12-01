@@ -3,7 +3,9 @@
 @layer sl.components {
   .sl-shell { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; min-height: 100dvh; background: var(--sl-bg); }
   .sl-shell > .sl-topbar { grid-column: 1 / -1; position: sticky; top: 0; z-index: 5; }
-  .sl-shell__nav { position: sticky; top: 56px; height: calc(100dvh - 56px); overflow-y: auto; border-right: 1px solid var(--sl-border-soft); }
+  .sl-shell__nav { position: sticky; top: 56px; height: calc(100dvh - 56px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: transparent transparent; border-right: 1px solid var(--sl-edge); }
+  /* Полоса прокрутки меню — тонкая и видна, только когда мышь или фокус в меню. */
+  .sl-shell__nav:hover, .sl-shell__nav:focus-within { scrollbar-color: var(--sl-border-strong) transparent; }
   .sl-shell__main { min-width: 0; padding: var(--sl-6); display: grid; gap: 18px; align-content: start; }
   .sl-shell__toggle, .sl-shell__backdrop { display: none; }
   /* Подвал (необязательный): под рабочей областью, справа от меню; третий ряд прижимает его к низу окна. */

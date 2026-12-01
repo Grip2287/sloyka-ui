@@ -1,6 +1,6 @@
 /* Sloyka · footer — подвал в одну строку: текст слева, ссылки справа. Для сайта и для каркаса админки. */
 @layer sl.components {
-  .sl-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 14px 24px; background: var(--sl-surface); border-top: 1px solid var(--sl-border-soft); color: var(--sl-text-3); font-size: var(--sl-fs-small); }
+  .sl-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 14px 24px; background: var(--sl-surface); border-top: 1px solid var(--sl-edge); color: var(--sl-text-3); font-size: var(--sl-fs-small); }
   .sl-footer__text { min-width: 0; }
   .sl-footer__links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .sl-footer__link { color: var(--sl-text-2); text-decoration: none; }
