@@ -157,6 +157,28 @@ describe('30 · DatePicker', () => {
     expect(onChange).toHaveBeenLastCalledWith('2026-12-05');
     expect(container.querySelector('.sl-date__field')!.textContent).toBe('5 декабря 2026');
   });
+
+  it('error и hint — как у Field: текст под полем, aria-invalid и aria-describedby', () => {
+    const { container, getByText } = render(<DatePicker label="Дата доставки" hint="Привезём с 9 до 18" error="Обязательное поле" today="2026-11-30" />);
+    const field = container.querySelector('.sl-date__field')!;
+    const hint = getByText('Привезём с 9 до 18');
+    const error = getByText('Обязательное поле');
+    expect(hint.className).toBe('sl-hint');
+    expect(error.className).toBe('sl-error');
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+    expect(field.getAttribute('aria-describedby')).toBe(`${hint.id} ${error.id}`);
+    // текст ошибки сразу под полем, до календаря
+    expect(field.nextElementSibling).toBe(hint);
+    expect(hint.nextElementSibling).toBe(error);
+  });
+
+  it('без error — нет aria-invalid и текста ошибки', () => {
+    const { container } = render(<DatePicker label="Дата" today="2026-11-30" />);
+    const field = container.querySelector('.sl-date__field')!;
+    expect(field.hasAttribute('aria-invalid')).toBe(false);
+    expect(field.hasAttribute('aria-describedby')).toBe(false);
+    expect(container.querySelector('.sl-error, .sl-hint')).toBeNull();
+  });
 });
 
 describe('31 · Confirm', () => {

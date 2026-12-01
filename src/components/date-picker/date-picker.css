@@ -6,6 +6,7 @@
   .sl-date__field:hover { border-color: var(--sl-border-strong); }
   .sl-date__field:focus-visible, .sl-date__field[aria-expanded="true"] { border-color: var(--sl-border-strong); outline: 2px solid var(--sl-focus); outline-offset: 1px; }
   .sl-date__field .sl-ic { color: var(--sl-text-3); }
+  .sl-date__field[aria-invalid="true"], .sl-date__field[aria-invalid="true"]:hover { border-color: var(--sl-crit); }
   .sl-date--range .sl-date__value { font-variant-numeric: tabular-nums; }
   .sl-date__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sl-date__value--empty { color: var(--sl-text-3); }
