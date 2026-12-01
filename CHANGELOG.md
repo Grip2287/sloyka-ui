@@ -1,5 +1,105 @@
 # sloyka
 
+## 3.0.0
+
+### Major Changes
+
+- 19f281e: **Шаблон «Админка магазина»** — готовая панель администрирования из компонентов Sloyka, без ra-core и библиотеки маршрутизации, в двух вариантах:
+  
+  - **React** — `sloyka/templates/admin/react/`: страницы разбиты на компоненты (`AdminLayout`, `LoginPage`, `DashboardPage`, `OrdersPage`, `OrderFormPage`, `CustomersPage`, `CustomerPage`, `CustomerFormPage`, `ProductsPage`, `ProductFormPage`), плюс поиск, фильтры, сортировка и страницы (`list.ts`), проверка форм (`form.ts`) и адреса (`routes.ts`). `main.tsx` запускает `<AdminTemplate />`.
+  - **HTML + CSS** — `sloyka/native/templates/admin/`: 12 страниц, сгенерированных из React-шаблона, переходы ссылками; меню, тема, календарь и окно «Удалить?» работают на скриптах Sloyka.
+  - Storybook: «Шаблоны/Админка магазина» — приложение целиком (вход admin / admin) и каждая страница.
+  
+  **Переименовано:** прежний пример каркаса в Storybook теперь «Каркас/Админка альтернативная (старая)».
+  
+  **Исправлено:** `Field`, `Select`, `Textarea` в одной строке сетки с более высоким соседом (например, с подсказкой под полем) больше не растягиваются — поле прижато к верху.
+
+### Minor Changes
+
+- ff0f034: Графики и диаграммы — две новые группы, в React и в нативной вёрстке (HTML + CSS):
+  
+  - **25 · Графики:** `LineChart` (линии до трёх серий, значение на конце), `AreaChart` (одна величина с заливкой, линия порога и подписанный пик), `BarChart` (столбики, подписан самый высокий), `TrendCard` (плитка с числом, изменением и спарклайном).
+  - **26 · Диаграммы:** `DonutChart` (кольцо с итогом в центре и легендой, цвета состояний через `tone`) и `ShareBar` (полоса долей целого с остатком «Свободно»).
+  
+  При наведении и касании показывается подсказка с точными числами. Работает без скрипта, на CSS, поэтому нативная разметка из `native/*.html` ведёт себя так же, как React. На узкой карточке график становится ниже, а подписи по оси реже. Для скринридера данные дублируются текстом.
+  
+  Новые токены цветов серий: `--sl-viz-1`, `--sl-viz-2`, `--sl-viz-3`, в светлой и тёмной теме. `sloyka-check` разрешает в нативной вёрстке `style` с координатами и цветами графиков, которые ставят сами компоненты.
+- dd8061d: Девять новых компонентов, в React и в нативной вёрстке (HTML + CSS):
+  
+  - **27 · Вкладки:** `Tabs` — разделы одной страницы, число в разделе, красное — есть проблемы. На узком месте вкладки встают плитками в несколько рядов, без прокрутки.
+  - **28 · Навигация по страницам:** `Breadcrumbs` (путь до страницы, середина сворачивается в «…») и `Pagination` (кнопками или ссылками, «Показано 101–120 из 312», выбор «по 20»).
+  - **29 · Загрузка:** `Spinner` и `Skeleton` (текст, карточка, таблица).
+  - **30 · Выбор даты:** `DatePicker` — одна дата или период, готовые периоды («7 дней», «Этот месяц»), выбор стрелками, скрытые поля для формы.
+  - **31 · Окно подтверждения:** `Confirm` — красное для удаления (с вводом названия), жёлтое для обратимых действий.
+  - **32 · Код и секреты:** `CodeBlock`, `Secret`, `Command` — с кнопкой «Копировать».
+  - **33 · Список файлов:** `FileList` — в очереди, загружается, загружен, ошибка.
+  - **34 · Лента событий:** `Timeline` — история объекта по дням.
+  
+  Скрипты для нативной вёрстки: `tabs.js`, `breadcrumbs.js`, `date-picker.js`, `confirm.js` (вместе с `modal.js`), `code.js`.
+  Новые иконки: `chevron-left`, `home`, `calendar`, `clock`, `copy`, `eye`, `eye-off`, `trash`, `file`. Новые токены: `--sl-font-mono` и `--sl-on-crit` (текст на красной кнопке).
+- 8a8e6f1: `DatePicker`: пропы `error` и `hint`, как у `Field`. Ошибка — красный текст под полем и красная рамка, поле получает `aria-invalid`, текст связан с ним через `aria-describedby`. Теперь у обязательной пустой даты видно, какое поле виновато:
+  
+  ```tsx
+  <DatePicker label="Дата доставки" error="Обязательное поле" />
+  ```
+- cbda18b: **35 · Шапка и подвал** — в React и в нативной вёрстке (HTML + CSS):
+  
+  - `Header` — шапка сайта: знак, разделы и действия справа. На телефоне разделы прячутся под кнопку «Меню» (скрипт `header.js` для нативной вёрстки).
+  - `Footer` — подвал в одну строку: текст слева, ссылки справа.
+  - `Shell` принимает `footer`: подвал встаёт под рабочей областью, справа от бокового меню, и прижат к низу окна. Без `footer` каркас выглядит как раньше.
+  - Готовые шаблоны в Storybook: «Каркас/Сайт» и «Каркас/Админка → С подвалом».
+  
+  **50 новых иконок** (всего 100): `download`, `save`, `share`, `send`, `printer`, `undo`, `link`, `external-link`, `logout`, `more`, `more-vertical`, `arrow-up`, `arrow-down`, `sort`, `list`, `settings`, `sliders`, `lock`, `unlock`, `check-circle`, `x-circle`, `star`, `bookmark`, `tag`, `folder`, `image`, `mail`, `chart`, `database`, `cloud`, `play`, `pause`, `stop`, `video-off`, `mic`, `volume`, `volume-off`, `monitor`, `mobile`, `cpu`, `wifi`, `wifi-off`, `battery`, `zap`, `thermometer`, `pin`, `globe`, `building`, `door`, `car`. Витрина всех иконок с поиском — Storybook, «Основа/Иконки».
+
+### Patch Changes
+
+- eeafaff: Инструкция для агентов (`agents/sloyka.md`): в нативной вёрстке разрешён `style` с координатами и цветами графиков и диаграмм (`--x`, `--y`, `--c`…). Его ставят сами компоненты 25 и 26, копируется он из `native/*.html` вместе с разметкой.
+
+<!-- release-notes:start -->
+
+### Что нового и где лежит
+
+#### Добавлено
+
+- **AreaChart** (25 · Графики) — `import { AreaChart } from 'sloyka'` · `src/react/components/chart/AreaChart.tsx` · Storybook: `компоненты-25-·-графики--default`
+- **BarChart** (25 · Графики) — `import { BarChart } from 'sloyka'` · `src/react/components/chart/BarChart.tsx` · Storybook: `компоненты-25-·-графики--default`
+- **LineChart** (25 · Графики) — `import { LineChart } from 'sloyka'` · `src/react/components/chart/LineChart.tsx` · Storybook: `компоненты-25-·-графики--default`
+- **TrendCard** (25 · Графики) — `import { TrendCard } from 'sloyka'` · `src/react/components/chart/TrendCard.tsx` · Storybook: `компоненты-25-·-графики--default`
+- **DonutChart** (26 · Диаграммы) — `import { DonutChart } from 'sloyka'` · `src/react/components/chart/DonutChart.tsx` · Storybook: `компоненты-26-·-диаграммы--default`
+- **ShareBar** (26 · Диаграммы) — `import { ShareBar } from 'sloyka'` · `src/react/components/chart/ShareBar.tsx` · Storybook: `компоненты-26-·-диаграммы--default`
+- **Tabs** (27 · Вкладки) — `import { Tabs } from 'sloyka'` · `src/react/components/tabs/Tabs.tsx` · Storybook: `компоненты-27-·-вкладки--default`
+- **Breadcrumbs** (28 · Навигация по страницам) — `import { Breadcrumbs } from 'sloyka'` · `src/react/components/breadcrumbs/Breadcrumbs.tsx` · Storybook: `компоненты-28-·-навигация-по-страницам--default`
+- **Pagination** (28 · Навигация по страницам) — `import { Pagination } from 'sloyka'` · `src/react/components/pagination/Pagination.tsx` · Storybook: `компоненты-28-·-навигация-по-страницам--default`
+- **Skeleton** (29 · Загрузка) — `import { Skeleton } from 'sloyka'` · `src/react/components/loading/Loading.tsx` · Storybook: `компоненты-29-·-загрузка--default`
+- **Spinner** (29 · Загрузка) — `import { Spinner } from 'sloyka'` · `src/react/components/loading/Loading.tsx` · Storybook: `компоненты-29-·-загрузка--default`
+- **DatePicker** (30 · Выбор даты) — `import { DatePicker } from 'sloyka'` · `src/react/components/date-picker/DatePicker.tsx` · Storybook: `компоненты-30-·-выбор-даты--default`
+- **Confirm** (31 · Окно подтверждения) — `import { Confirm } from 'sloyka'` · `src/react/components/confirm/Confirm.tsx` · Storybook: `компоненты-31-·-окно-подтверждения--default`
+- **CodeBlock** (32 · Код и секреты) — `import { CodeBlock } from 'sloyka'` · `src/react/components/code/Code.tsx` · Storybook: `компоненты-32-·-код-и-секреты--default`
+- **Command** (32 · Код и секреты) — `import { Command } from 'sloyka'` · `src/react/components/code/Code.tsx` · Storybook: `компоненты-32-·-код-и-секреты--default`
+- **Secret** (32 · Код и секреты) — `import { Secret } from 'sloyka'` · `src/react/components/code/Code.tsx` · Storybook: `компоненты-32-·-код-и-секреты--default`
+- **FileList** (33 · Список файлов) — `import { FileList } from 'sloyka'` · `src/react/components/file-list/FileList.tsx` · Storybook: `компоненты-33-·-список-файлов--default`
+- **FileList.Item** (33 · Список файлов) — `import { FileList } from 'sloyka'` · `src/react/components/file-list/FileList.tsx` · Storybook: `компоненты-33-·-список-файлов--default`
+- **Timeline** (34 · Лента событий) — `import { Timeline } from 'sloyka'` · `src/react/components/timeline/Timeline.tsx` · Storybook: `компоненты-34-·-лента-событий--default`
+- **Timeline.Day** (34 · Лента событий) — `import { Timeline } from 'sloyka'` · `src/react/components/timeline/Timeline.tsx` · Storybook: `компоненты-34-·-лента-событий--default`
+- **Timeline.Event** (34 · Лента событий) — `import { Timeline } from 'sloyka'` · `src/react/components/timeline/Timeline.tsx` · Storybook: `компоненты-34-·-лента-событий--default`
+- **Footer** (35 · Шапка и подвал) — `import { Footer } from 'sloyka'` · `src/react/components/footer/Footer.tsx` · Storybook: `компоненты-35-·-шапка-и-подвал--default`
+- **Header** (35 · Шапка и подвал) — `import { Header } from 'sloyka'` · `src/react/components/header/Header.tsx` · Storybook: `компоненты-35-·-шапка-и-подвал--default`
+
+#### Изменено
+
+- **Icon** (00): `name` — новые значения `chevron-left`, `home`, `calendar`, `clock`, `copy`, `eye`, `eye-off`, `trash`, `file`, `download`, `save`, `share`, `send`, `printer`, `undo`, `link`, `external-link`, `logout`, `more`, `more-vertical`, `arrow-up`, `arrow-down`, `sort`, `list`, `settings`, `sliders`, `lock`, `unlock`, `check-circle`, `x-circle`, `star`, `bookmark`, `tag`, `folder`, `image`, `mail`, `chart`, `database`, `cloud`, `play`, `pause`, `stop`, `video-off`, `mic`, `volume`, `volume-off`, `monitor`, `mobile`, `cpu`, `wifi`, `wifi-off`, `battery`, `zap`, `thermometer`, `pin`, `globe`, `building`, `door`, `car`
+- **Shell** (24): новый проп `footer`
+
+#### Удалено
+
+Ничего.
+
+#### Нужно поправить в сайтах
+
+Ничего: обновление без правок. После обновления запустите `npx sloyka-check src`.
+
+<!-- release-notes:end -->
+
 ## 2.0.1
 
 ### Patch Changes
