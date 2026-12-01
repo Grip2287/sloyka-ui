@@ -27,6 +27,10 @@ export interface DatePickerProps {
   today?: string;
   placeholder?: string;
   defaultOpen?: boolean;
+  /** Пояснение под полем. */
+  hint?: string;
+  /** Текст ошибки под полем: ставит aria-invalid и связывается с полем, как у Field. */
+  error?: string;
 }
 
 type Draft = { from: string; to: string } | null;
@@ -125,10 +129,13 @@ export const DatePicker = defineMeta(function DatePicker(p: DatePickerProps) {
       onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.preventDefault(); close(); } }}>
       <span className="sl-label" id={`${id}l`}>{p.label}</span>
       <button type="button" className="sl-date__field" ref={field} aria-haspopup="dialog" aria-expanded={open}
-        aria-labelledby={`${id}l ${id}v`} onClick={() => show(!open)}>
+        aria-labelledby={`${id}l ${id}v`} aria-describedby={[p.hint && `${id}h`, p.error && `${id}e`].filter(Boolean).join(' ') || undefined}
+        aria-invalid={p.error ? true : undefined} onClick={() => show(!open)}>
         <Icon name="calendar" />
         <span className={cx('sl-date__value', !value && 'sl-date__value--empty')} id={`${id}v`}>{text}</span>
       </button>
+      {p.hint && <span className="sl-hint" id={`${id}h`}>{p.hint}</span>}
+      {p.error && <span className="sl-error" id={`${id}e`}>{p.error}</span>}
       {p.name && (range
         ? <><input type="hidden" name={`${p.name}_from`} value={value?.from ?? ''} /><input type="hidden" name={`${p.name}_to`} value={value?.to ?? ''} /></>
         : <input type="hidden" name={p.name} value={value?.from ?? ''} />)}
@@ -184,5 +191,6 @@ export const DatePicker = defineMeta(function DatePicker(p: DatePickerProps) {
     value: { type: 'string | { from: string; to: string }' }, defaultValue: { type: 'string | { from: string; to: string }' },
     onChange: { type: 'function' }, presets: { type: 'boolean', default: true }, name: { type: 'string' }, today: { type: 'string' },
     placeholder: { type: 'string' }, defaultOpen: { type: 'boolean' },
+    hint: { type: 'string' }, error: { type: 'string' },
   },
 });

@@ -344,6 +344,7 @@ export const SAMPLES: Record<string, NativeSample[]> = {
   DatePicker: [
     { title: 'Выбор периода', node: <DatePicker label="Период" mode="range" today="2026-11-30" defaultValue={{ from: '2026-11-17', to: '2026-11-23' }} name="period" />, post: withToday },
     { title: 'Выбор даты', node: <DatePicker label="Дата проверки" today="2026-11-30" name="date" />, post: withToday },
+    { title: 'Обязательная дата с ошибкой', node: <DatePicker label="Дата доставки" hint="Привезём с 9 до 18" error="Обязательное поле" today="2026-11-30" name="delivery" />, post: withToday },
   ],
 
   // 31 · Окно подтверждения

@@ -916,6 +916,8 @@
 |---|---|---|---|---|
 | `defaultOpen` | boolean |  |  |  |
 | `defaultValue` | string \| { from: string; to: string } |  |  |  |
+| `error` | string |  |  |  |
+| `hint` | string |  |  |  |
 | `label` * | string |  |  |  |
 | `mode` | enum | single · range | 'single' |  |
 | `name` | string |  |  |  |
