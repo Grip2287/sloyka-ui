@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { url } from './stories.js';
 
-const SHELL = 'каркас-админка--default';
+const SHELL = 'каркас-админка-альтернативная-старая--default';
 const MODAL = 'компоненты-21-·-модальное-окно--live';
 const TOAST = 'компоненты-22-·-уведомления-и-подсказка--live';
 const TOOLTIP = 'компоненты-22-·-уведомления-и-подсказка--default';

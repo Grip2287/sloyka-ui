@@ -12,5 +12,5 @@
     "allowJs": true,
     "checkJs": false
   },
-  "include": ["src/react", "src/**/*.stories.tsx", ".storybook/*.tsx", ".storybook/*.ts", "tests/fixtures/*.tsx", "tests/unit/react/elements.test.tsx", "tests/unit/react/data.test.tsx"]
+  "include": ["src/react", "src/templates", "tests/unit/template-admin.test.tsx", "src/**/*.stories.tsx", ".storybook/*.tsx", ".storybook/*.ts", "tests/fixtures/*.tsx", "tests/unit/react/elements.test.tsx", "tests/unit/react/data.test.tsx"]
 }

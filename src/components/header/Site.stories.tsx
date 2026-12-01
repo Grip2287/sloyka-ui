@@ -6,7 +6,7 @@ export default {
   title: 'Каркас/Сайт',
   parameters: {
     layout: 'fullscreen', pair: false,
-    docs: { description: { component: 'Шаблон страницы сайта из Header, Page и Footer. Для админки — «Каркас/Админка»: Shell с боковым меню и подвалом.' } },
+    docs: { description: { component: 'Шаблон страницы сайта из Header, Page и Footer. Для админки — «Шаблоны/Админка магазина»: Shell с боковым меню и подвалом.' } },
   },
 };
 
