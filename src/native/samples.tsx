@@ -9,6 +9,8 @@ import {
   StatusBar, DockButton, Menu, Picker, Tile, Window, Modal, Tooltip, Login, Nav, Shell, ThemeProvider, ThemeToggle,
   LineChart, AreaChart, BarChart, TrendCard, DonutChart, ShareBar,
   Tabs, Breadcrumbs, Pagination, Spinner, Skeleton, DatePicker, Confirm, CodeBlock, Secret, Command, FileList, Timeline,
+  Header,
+  Footer,
 } from '../react';
 import { DAYS, NET, HOURS, CPU, EVENTS, DATES, DEVICES, STORAGE } from '../components/chart/demo';
 import { themeScriptSource } from '../react/components/theme/ThemeScript';
@@ -56,6 +58,7 @@ const confirmPost = (html: string, id: string, require?: string) => {
 };
 
 const TOPBAR = <Topbar brand={{ mark: 'П', name: 'Пульт' }} title="Объекты"><ThemeToggle /></Topbar>;
+const SITE_LINKS = [{ label: 'Главная', href: '/', current: true }, { label: 'Возможности', href: '/features' }, { label: 'Цены', href: '/prices' }, { label: 'Контакты', href: '/contacts' }];
 const NAV = (
   <Nav current="/">
     <Nav.Section title="Мониторинг" />
@@ -78,6 +81,7 @@ export const SCRIPTS: Record<string, NativeScript> = {
   Compose: { file: 'compose.js', about: 'Enter или кнопка отправляют текст: событие `sl-send` (`detail.value`) на `.sl-compose`, поле очищается. Пустой текст не отправляется.' },
   Shell: { file: 'shell.js', about: 'Меню на телефоне: кнопка в верхней панели открывает и закрывает его, Esc, затемнение и выбор пункта закрывают. Без скрипта меню открывается ссылкой `#sl-nav`.' },
   Tabs: { file: 'tabs.js', about: 'Щелчок и стрелки ← →, Home, End переключают вкладки и показывают нужную панель (у остальных `hidden`). Событие `change` (`detail.value`) на `.sl-tabs-box`; значение — атрибут `value` вкладки.' },
+  Header: { file: 'header.js', about: 'Кнопка «Меню» на телефоне показывает и прячет разделы шапки (атрибут `data-open` на `.sl-header`, `aria-expanded` на кнопке). Esc и переход по разделу закрывают меню.' },
   Breadcrumbs: { file: 'breadcrumbs.js', about: 'Кнопка «…» на узком месте раскрывает весь путь (класс `is-open` на `.sl-crumbs`).' },
   DatePicker: { file: 'date-picker.js', about: 'Поле открывает календарь, Esc и щелчок снаружи закрывают. Листание месяцев, выбор дня стрелками, готовые периоды. Одна дата выбирается щелчком, период — двумя щелчками и «Применить». Сегодняшний день — атрибут `data-today` у `.sl-date` (без него — текущая дата). Событие `change` на `.sl-date`: `detail.value` — строка «ГГГГ-ММ-ДД» или `{ from, to }`; скрытые поля формы обновляются.' },
   Confirm: { file: 'confirm.js', about: 'Работает вместе с `modal.js`: тот открывает окно кнопкой `data-sl-open` и закрывает. Поле с `data-sl-require` включает главную кнопку, когда введён нужный текст. Главная кнопка шлёт событие `sl-confirm` на `<dialog>` и закрывает окно.' },
@@ -292,7 +296,10 @@ export const SAMPLES: Record<string, NativeSample[]> = {
   Nav: [{ title: 'Боковое меню', node: NAV }, { title: 'Рейл', node: <Nav rail current="/"><Nav.Item href="/" icon="grid">Объекты</Nav.Item></Nav> }],
   'Nav.Item': [{ title: 'Пункт меню', node: <Nav><Nav.Item href="/users" icon="users" count="2">Пользователи</Nav.Item></Nav> }],
   'Nav.Section': [{ title: 'Заголовок раздела меню', node: <Nav><Nav.Section title="Настройки" /></Nav> }],
-  Shell: [{ title: 'Каркас админки', node: withTheme(<Shell topbar={TOPBAR} nav={NAV}><PageHeader title="Объекты" /></Shell>) }],
+  Shell: [
+    { title: 'Каркас админки', node: withTheme(<Shell topbar={TOPBAR} nav={NAV}><PageHeader title="Объекты" /></Shell>) },
+    { title: 'Каркас с подвалом', node: withTheme(<Shell topbar={TOPBAR} nav={NAV} footer={<Footer text="© 2026 «Пульт» · версия 4.2.0" links={[{ label: 'Помощь', href: '/help' }]} />}><PageHeader title="Объекты" /></Shell>) },
+  ],
 
   // 25 · Графики (подсказки при наведении — на CSS, скрипт не нужен)
   LineChart: [{ title: 'Линейный график', node: <LineChart title="Трафик сети" note="За 7 дней, Гбит/с" labels={DAYS} series={NET} unit=" Гбит/с" /> }],
@@ -391,4 +398,13 @@ export const SAMPLES: Record<string, NativeSample[]> = {
   ) }],
   'Timeline.Day': [{ title: 'День', node: <Timeline><Timeline.Day>Сегодня</Timeline.Day></Timeline> }],
   'Timeline.Event': [{ title: 'Событие', node: <Timeline><Timeline.Event title="Камера 3 не отвечает" time="14:32" tone="crit">Нет видео 12 минут.</Timeline.Event></Timeline> }],
+  // 35 · Шапка и подвал (меню шапки на телефоне — header.js)
+  Header: [
+    { title: 'Шапка сайта', node: withTheme(<Header brand={{ mark: 'П', name: 'Пульт' }} links={SITE_LINKS}><ThemeToggle /><Button size="sm" variant="primary" href="/try">Попробовать</Button></Header>) },
+    { title: 'Без разделов', node: <Header brand={{ mark: 'П', name: 'Пульт' }}><Button size="sm" href="/login">Войти</Button></Header> },
+  ],
+  Footer: [
+    { title: 'Подвал', node: <Footer text="© 2026 «Пульт» · версия 4.2.0" links={[{ label: 'Помощь', href: '/help' }, { label: 'Сообщить об ошибке', href: '/report' }]} /> },
+    { title: 'Только текст', node: <Footer text="© 2026 «Пульт»" /> },
+  ],
 };

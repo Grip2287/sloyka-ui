@@ -5,7 +5,9 @@ import { defineMeta, pick, checkChildren, cx, resetWarnings } from '../../../src
 import { Icon } from '../../../src/react/icons';
 
 const SL_ICON_NAMES = ['search', 'chevron-down', 'chevron-up', 'chevron-right', 'plus', 'minus', 'x', 'arrow-left', 'arrow-right', 'refresh', 'moon', 'sun', 'power', 'user', 'users', 'layers', 'map', 'panel', 'chat', 'edit', 'grid', 'filter', 'bell', 'shield', 'plug', 'server', 'journal', 'login', 'pulse', 'help', 'check', 'alert', 'info', 'upload', 'maximize', 'menu', 'key', 'target', 'wrench', 'camera', 'phone',
-  'chevron-left', 'home', 'calendar', 'clock', 'copy', 'eye', 'eye-off', 'trash', 'file'];
+  'chevron-left', 'home', 'calendar', 'clock', 'copy', 'eye', 'eye-off', 'trash', 'file',
+  // 2.x: 50 новых
+  'download', 'save', 'share', 'send', 'printer', 'undo', 'link', 'external-link', 'logout', 'more', 'more-vertical', 'arrow-up', 'arrow-down', 'sort', 'list', 'settings', 'sliders', 'lock', 'unlock', 'check-circle', 'x-circle', 'star', 'bookmark', 'tag', 'folder', 'image', 'mail', 'chart', 'database', 'cloud', 'play', 'pause', 'stop', 'video-off', 'mic', 'volume', 'volume-off', 'monitor', 'mobile', 'cpu', 'wifi', 'wifi-off', 'battery', 'zap', 'thermometer', 'pin', 'globe', 'building', 'door', 'car'];
 
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => { resetWarnings(); warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); });
@@ -100,7 +102,7 @@ describe('Icon', () => {
     expect(container.querySelector('svg')!.getAttribute('width')).toBe('20');
   });
   // Пути сверены с 0.1.x (src/icons.js) до удаления слоя 0.1; здесь стережём состав набора.
-  it('набор иконок — те же 41 имя, что в 0.1.x', async () => {
+  it('набор иконок — 41 имя из 0.1.x и новые 2.x', async () => {
     const mod = await import('../../../src/react/icons');
     expect(Object.keys(mod.ICON_PATHS).sort()).toEqual(SL_ICON_NAMES.slice().sort());
   });

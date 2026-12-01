@@ -40,6 +40,8 @@ export const COMPONENTS = {
   code: { label: '32 · Код и секреты', selector: '.sl-code, .sl-secret, .sl-cmd' },
   'file-list': { label: '33 · Список файлов', selector: '.sl-files' },
   timeline: { label: '34 · Лента событий', selector: '.sl-timeline' },
+  header: { label: '35 · Шапка сайта', selector: '.sl-header' },
+  footer: { label: '35 · Подвал', selector: '.sl-footer' },
   shell: { label: 'Каркас · содержимое страницы', selector: '.sl-shell__main' },
 };
 
