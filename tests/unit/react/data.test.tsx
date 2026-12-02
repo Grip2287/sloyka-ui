@@ -4,9 +4,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import {
   Icon, Button, Tag, Status, Text, Field, Card, KeyValue, Metric, LinkCard, Steps, Banner, Stats,
   List, Group, Row, Disclosure, Table, Empty, Dropzone,
-} from '../../../src/react';
-import { resetWarnings } from '../../../src/react/core';
-import { IconSvg } from '../../../src/react/icons';
+} from '../../../index';
+import { resetWarnings } from '../../../src/core';
+import { IconSvg } from '../../../components/icon/Icon';
 
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => { resetWarnings(); warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); });

@@ -1,5 +1,5 @@
 // «Обзор»: цифры, выручка по месяцам, заказы по статусам, последние заказы.
-import { Banner, BarChart, Button, DonutChart, Grid, Link, PageHeader, Stack, Stats, Table, Text } from '../../react';
+import { Banner, BarChart, Button, DonutChart, Grid, Link, PageHeader, Stack, Stats, Table, Text } from '../../../index';
 import { YEAR, money, date, orderStatus, type AdminData } from './data';
 import { OrderStatus } from './parts';
 import { go, to } from './routes';

@@ -1,0 +1,144 @@
+/* Sloyka · 25 · Графики и 26 · Диаграммы — общие стили React- и нативного варианта.
+   Данные приходят в style переменными: --x, --y (0–100, ось Y снизу вверх), --w, --cx, --v — числа; --c — цвет.
+   Подсказки показываются при наведении и касании без скрипта. */
+@import "../../index.css";
+@layer sl.components {
+  .sl-chart { container-type: inline-size; }
+  .sl-chart__titles { min-width: 0; }
+
+  /* легенда */
+  .sl-chart__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: var(--sl-fs-small); color: var(--sl-text-2); }
+  .sl-chart__legend-item { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+  .sl-chart__legend--list { display: grid; gap: 8px; }
+  .sl-chart__legend--list .sl-chart__legend-item { justify-content: space-between; gap: 12px; }
+  .sl-chart__legend-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sl-chart__legend-value { color: var(--sl-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sl-chart__key { flex: none; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+  .sl-chart__key--line { width: 12px; height: 2px; border-radius: 1px; }
+  .sl-chart__key--rest { background: var(--sl-surface-hover); box-shadow: inset 0 0 0 1px var(--sl-border); }
+
+  /* подсказка */
+  .sl-chart__tip { position: absolute; z-index: 2; display: none; min-width: 120px; padding: 8px 10px; border: 1px solid var(--sl-border); border-radius: var(--sl-r-sm); background: var(--sl-surface); box-shadow: var(--sl-shadow-2); color: var(--sl-text); font-size: var(--sl-fs-small); white-space: nowrap; pointer-events: none; }
+  .sl-chart__tip-title { margin-bottom: 4px; color: var(--sl-text-3); }
+  .sl-chart__tip-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .sl-chart__tip-name { display: flex; align-items: center; gap: 6px; color: var(--sl-text-2); }
+  .sl-chart__tip-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* данные для скринридера */
+  /* во всю карточку, но обрезан до нуля: текст переносится и не вылезает за край, скринридер его читает */
+  .sl-chart__sr { position: absolute; inset: 0; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+  .sl-chart__sr-item { list-style: none; }
+
+  /* поле графика: отступы под шкалу слева и подписи снизу */
+  .sl-plot { --pl: 36px; --pr: 12px; --pt: 10px; --pb: 24px; position: relative; height: 200px; font-size: var(--sl-fs-caption); line-height: 1; color: var(--sl-text-3); font-variant-numeric: tabular-nums; }
+  .sl-plot--end { --pr: 40px; }
+  .sl-plot__svg { position: absolute; top: var(--pt); left: var(--pl); width: calc(100% - var(--pl) - var(--pr)); height: calc(100% - var(--pt) - var(--pb)); overflow: visible; }
+  /* точка (--x, --y) внутри поля */
+  .sl-plot__gl, .sl-plot__yl, .sl-plot__rule, .sl-plot__rule-label, .sl-plot__dot, .sl-plot__val, .sl-plot__x { position: absolute; }
+  .sl-plot__gl, .sl-plot__yl, .sl-plot__rule, .sl-plot__rule-label, .sl-plot__dot, .sl-plot__val { top: calc(var(--pt) + (100% - var(--pt) - var(--pb)) * (100 - var(--y)) / 100); }
+  .sl-plot__dot, .sl-plot__val, .sl-plot__x { left: calc(var(--pl) + (100% - var(--pl) - var(--pr)) * var(--x) / 100); }
+  .sl-plot__gl, .sl-plot__rule { left: var(--pl); right: var(--pr); border-top: 1px solid var(--sl-border-soft); }
+  .sl-plot__gl--base { border-top-color: var(--sl-border); }
+  .sl-plot__rule { border-top-color: var(--sl-warn); }
+  .sl-plot__rule-label { right: var(--pr); transform: translateY(calc(-100% - 4px)); }
+  .sl-plot__yl { left: 0; width: calc(var(--pl) - 8px); text-align: right; transform: translateY(-50%); }
+  .sl-plot__x { top: calc(100% - var(--pb) + 8px); white-space: nowrap; transform: translateX(-50%); }
+  .sl-plot__x--start { transform: none; }
+  .sl-plot__x--end { transform: translateX(-100%); }
+  .sl-plot__line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .sl-plot__area { fill: var(--c); fill-opacity: .1; stroke: none; }
+  .sl-plot__dot, .sl-plot__hdot { box-sizing: content-box; width: 8px; height: 8px; border: 2px solid var(--sl-surface); border-radius: 50%; background: var(--c); transform: translate(-50%, -50%); }
+  .sl-plot__val { color: var(--sl-text); font-weight: 600; white-space: nowrap; transform: translate(10px, -50%); }
+  .sl-plot__val--top { transform: translate(-50%, calc(-100% - 8px)); }
+
+  /* наведение на точку: вертикаль, точки серий и подсказка */
+  .sl-plot__hit { position: absolute; top: var(--pt); bottom: var(--pb); left: calc(var(--pl) + (100% - var(--pl) - var(--pr)) * var(--x) / 100); width: calc((100% - var(--pl) - var(--pr)) * var(--w) / 100); cursor: crosshair; }
+  .sl-plot__cross { position: absolute; top: 0; bottom: 0; left: calc(var(--cx) * 1%); display: none; border-left: 1px solid var(--sl-border-strong); }
+  .sl-plot__hdot { position: absolute; left: calc(var(--cx) * 1%); top: calc((100 - var(--y)) * 1%); display: none; }
+  .sl-plot__hit:hover .sl-plot__cross, .sl-plot__hit:hover .sl-plot__hdot, .sl-plot__hit:hover .sl-chart__tip { display: block; }
+  .sl-plot__hit .sl-chart__tip--right { top: 0; left: calc(var(--cx) * 1% + 10px); }
+  .sl-plot__hit .sl-chart__tip--left { top: 0; right: calc((100 - var(--cx)) * 1% + 10px); }
+
+  /* столбики: подсвечивается только колонка под курсором */
+  .sl-bars { position: absolute; top: var(--pt); bottom: var(--pb); left: var(--pl); right: var(--pr); display: flex; }
+  .sl-bars__col { --cx: 50; position: relative; flex: 1 1 0; min-width: 0; border-radius: 4px; transition: background-color var(--sl-dur); }
+  .sl-bars__bar { position: absolute; bottom: 0; left: 50%; width: min(24px, 68%); height: calc(var(--y) * 1%); border-radius: 4px 4px 0 0; background: var(--sl-text-2); transform: translateX(-50%); transition: background-color var(--sl-dur); }
+  .sl-bars__col:hover { background: var(--sl-surface-hover); }
+  .sl-bars__col:hover .sl-bars__bar { background: var(--sl-text); }
+  .sl-bars__col:hover .sl-chart__tip { display: block; }
+  .sl-bars__col .sl-chart__tip--right { top: 0; left: calc(50% + 10px); }
+  .sl-bars__col .sl-chart__tip--left { top: 0; right: calc(50% + 10px); }
+
+  /* узкий график: ниже и с подписями реже */
+  @container (max-width: 420px) {
+    .sl-plot { height: 170px; }
+    .sl-plot__x--minor { display: none; }
+  }
+
+  /* плитка со спарклайном */
+  .sl-trend { gap: 6px; }
+  .sl-trend__label { font-size: var(--sl-fs-small); color: var(--sl-text-3); overflow-wrap: anywhere; }
+  .sl-trend__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .sl-trend__nums { min-width: 0; }
+  .sl-trend__value { font-size: 22px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .sl-trend__delta { font-size: var(--sl-fs-small); color: var(--sl-text-3); }
+  .sl-trend__delta-num { font-weight: 600; color: var(--sl-text-2); }
+  .sl-trend__delta-num--ok { color: var(--sl-ok); }
+  .sl-trend__delta-num--warn { color: var(--sl-warn); }
+  .sl-trend__delta-num--crit { color: var(--sl-crit); }
+  .sl-trend__spark { position: relative; flex: none; width: 96px; height: 32px; }
+  .sl-trend__svg { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); overflow: visible; }
+  .sl-trend__line { fill: none; stroke: var(--sl-text-3); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .sl-trend__dot { position: absolute; left: calc(4px + (100% - 8px) * var(--x) / 100); top: calc(4px + (100% - 8px) * (100 - var(--y)) / 100); box-sizing: content-box; width: 6px; height: 6px; border: 2px solid var(--sl-surface); border-radius: 50%; background: var(--sl-text); transform: translate(-50%, -50%); }
+
+  /* кольцевая диаграмма */
+  .sl-donut-wrap { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 20px; }
+  .sl-donut { position: relative; width: 160px; height: 160px; }
+  .sl-donut__svg { display: block; width: 160px; height: 160px; }
+  .sl-donut__seg { fill: var(--c); transition: opacity var(--sl-dur); }
+  .sl-donut__svg:has(.sl-donut__seg:hover) .sl-donut__seg:not(:hover) { opacity: .45; }
+  .sl-donut__center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+  .sl-donut__total { font-size: 24px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .sl-donut__label { font-size: var(--sl-fs-caption); color: var(--sl-text-3); }
+  .sl-donut__tips { position: absolute; inset: 0; pointer-events: none; }
+  .sl-donut__tip { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
+  .sl-chart__tip--donut { left: 8px; top: 0; transform: translateY(-50%); }
+  .sl-donut:has(.sl-donut__seg:nth-of-type(1):hover) .sl-donut__tip:nth-of-type(1) .sl-chart__tip,
+  .sl-donut:has(.sl-donut__seg:nth-of-type(2):hover) .sl-donut__tip:nth-of-type(2) .sl-chart__tip,
+  .sl-donut:has(.sl-donut__seg:nth-of-type(3):hover) .sl-donut__tip:nth-of-type(3) .sl-chart__tip,
+  .sl-donut:has(.sl-donut__seg:nth-of-type(4):hover) .sl-donut__tip:nth-of-type(4) .sl-chart__tip,
+  .sl-donut:has(.sl-donut__seg:nth-of-type(5):hover) .sl-donut__tip:nth-of-type(5) .sl-chart__tip,
+  .sl-donut:has(.sl-donut__seg:nth-of-type(6):hover) .sl-donut__tip:nth-of-type(6) .sl-chart__tip,
+  .sl-donut:has(.sl-donut__seg:nth-of-type(7):hover) .sl-donut__tip:nth-of-type(7) .sl-chart__tip,
+  .sl-donut:has(.sl-donut__seg:nth-of-type(8):hover) .sl-donut__tip:nth-of-type(8) .sl-chart__tip { display: block; }
+  @container (max-width: 400px) {
+    .sl-donut-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; }
+    .sl-donut-wrap .sl-chart__legend { width: 100%; }
+  }
+
+  /* полоса долей */
+  .sl-share__used { margin: 0; white-space: nowrap; }
+  .sl-share__used-num { color: var(--sl-text); font-weight: 600; }
+  .sl-share__bar { display: flex; gap: 2px; height: 12px; }
+  .sl-share__seg { position: relative; flex: var(--v) 1 0; min-width: 2px; background: var(--c); transition: opacity var(--sl-dur); }
+  .sl-share__seg::before { content: ""; position: absolute; inset: -8px 0; } /* зона наведения выше и ниже тонкой полосы */
+  .sl-share__seg:first-child { border-radius: 4px 0 0 4px; }
+  .sl-share__seg:last-child { border-radius: 0 4px 4px 0; }
+  .sl-share__seg:only-child { border-radius: 4px; }
+  .sl-share__seg--rest { background: var(--sl-surface-hover); }
+  .sl-share__bar:hover .sl-share__seg:not(:hover) { opacity: .45; }
+  .sl-share__seg:hover .sl-chart__tip { display: block; top: calc(100% + 10px); }
+  .sl-share__seg .sl-chart__tip--start { left: 0; }
+  .sl-share__seg .sl-chart__tip--end { right: 0; }
+  .sl-share__seg .sl-chart__tip--mid { left: 50%; transform: translateX(-50%); }
+  .sl-share__legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 12px; margin: 0; }
+  .sl-share__legend-item { display: grid; gap: 2px; min-width: 0; }
+  .sl-share__legend-label { display: flex; align-items: center; gap: 6px; font-size: var(--sl-fs-small); color: var(--sl-text-3); overflow-wrap: anywhere; }
+  .sl-share__legend-value { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sl-share__legend-pct { margin-left: 4px; color: var(--sl-text-3); font-weight: 400; }
+
+  /* касание: на сенсорных экранах подсказка открывается тапом */
+  @media (hover: none) {
+    .sl-plot__hit, .sl-bars__col, .sl-donut__seg, .sl-share__seg { cursor: pointer; }
+  }
+}

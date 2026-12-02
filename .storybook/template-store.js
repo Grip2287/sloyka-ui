@@ -3,7 +3,7 @@
 
 export const DRAFT_KEY = 'sloyka-template-draft';
 
-/** Компонент → внешние элементы, к которым применяются размер и скругление. Ключ = папка в src/components. */
+/** Компонент → внешние элементы, к которым применяются размер и скругление. Ключ = папка в components/ (та, где лежит <папка>.css). */
 export const COMPONENTS = {
   button: { label: '01 · Кнопки', selector: '.sl-btn, .sl-btn-group' },
   field: { label: '02 · Поля ввода', selector: '.sl-field, .sl-compose, .sl-toolbar .sl-search, .sl-toolbar .sl-select' },

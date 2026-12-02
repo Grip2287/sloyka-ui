@@ -1,11 +1,10 @@
-import '../src/index.css';
+import '../src/styles.css';
 import './preview.css';
-import { useEffect, useRef, createElement, type ReactNode } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { addons } from 'storybook/preview-api';
 import { snippetFromDom, scriptsFor } from '../src/native/format.js';
 import type { Decorator, Preview } from '@storybook/react-vite';
-import { ToastProvider, useToast, Icon, type IconName } from '../src/react';
+import { ToastProvider, useToast } from '../index';
 import { COMPONENTS as COMPONENT_MAP, componentFromTitle, componentCSS, addComponent, addTheme } from './template-store.js';
 
 // Стили референсов: src/references/<slug>/ref.css, всё внутри [data-ref="<slug>"]
@@ -41,11 +40,11 @@ function TemplateBar({ title, args }: { title: string; args: Args }) {
 }
 
 // Панель «Код» (manager.tsx): разметка примера как нативный фрагмент и скрипты компонентов.
-const SCRIPT_SOURCES = import.meta.glob('../src/native/scripts/*.js', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const scriptSource = (file: string) => (SCRIPT_SOURCES[`../src/native/scripts/${file}`] ?? '')
-  .replace(/__SL_ICON_([a-z-]+)__/g, (_, n: string) => renderToStaticMarkup(createElement(Icon, { name: n as IconName })));
+// Скрипты нативных компонентов лежат в их папках: components/<папка>/<имя>.js.
+const SCRIPT_SOURCES = import.meta.glob('../components/*/*.js', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const scriptSource = (file: string) => Object.entries(SCRIPT_SOURCES).find(([k]) => k.endsWith(`/${file}`))?.[1] ?? '';
 
-const STORY_SOURCES = import.meta.glob('../src/**/*.stories.tsx', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const STORY_SOURCES = import.meta.glob(['../components/**/*.stories.tsx', '../src/**/*.stories.tsx'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 /** React-код примера: импорты файла, сам пример и функции файла, на которые он ссылается. */
 function storySource(fileName: string | undefined, storyName: string): string {
@@ -56,7 +55,7 @@ function storySource(fileName: string | undefined, storyName: string): string {
   const label = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2');
   const found = blocks.find((b) => b[0].includes(`name: '${storyName}'`) || b[0].includes(`name: "${storyName}"`) || label(b[1]) === storyName);
   if (!found) return '';
-  const imports = (src.match(/^import [^;]+;$/gm) ?? []).filter((l) => !l.includes('.storybook/')).map((l) => l.replace(/from '(\.\.\/)+react'/, "from 'sloyka'"));
+  const imports = (src.match(/^import [^;]+;$/gm) ?? []).filter((l) => !l.includes('.storybook/')).map((l) => l.replace(/from '(\.\.\/)+(react|index)'/, "from 'sloyka'"));
   const helpers = [...src.matchAll(/^(?:export )?function (\w+)[\s\S]*?^\}/gm)].filter((f) => found[0].includes(`<${f[1]}`) || found[0].includes(`${f[1]}(`)).map((f) => f[0]);
   return [...imports, '', ...helpers, ...(helpers.length ? [''] : []), found[0]].join('\n');
 }

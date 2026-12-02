@@ -3,7 +3,7 @@ import { Button } from 'sloyka';
 import 'sloyka/styles.css';
 import tokens from 'sloyka/components.json';
 import { Icon } from 'sloyka/dist/index.js';
-import { core } from 'sloyka/src/react/core';
+import { core } from 'sloyka/src/core';
 export * from '@grip2287/sloyka/dist/chunk.js';
 const legacy = require('sloyka/dist/legacy.cjs');
 const lazy = () => import('sloyka/src/lazy');

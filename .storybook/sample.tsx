@@ -2,7 +2,7 @@
 import {
   Topbar, Button, PageHeader, Toolbar, Search, Select, Segmented, Switch, Tag, Chip, Banner, Stats, Card, KeyValue,
   Metric, List, Row, Status, Table, Text, Menu,
-} from '../src/react';
+} from '../index';
 import { StaticToast } from './static';
 
 const LOG = [{ id: 1, time: '26.11.2026, 11:04', user: 'ivanov' }];

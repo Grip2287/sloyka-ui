@@ -1,0 +1,555 @@
+<!-- Sloyka · AreaChart, BarChart, LineChart, TrendCard, DonutChart, ShareBar. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="chart.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css"> -->
+
+<!-- AreaChart · График с областью и порогом -->
+<div class="sl-card sl-chart" role="figure" aria-label="Загрузка процессора">
+  <div class="sl-card__head">
+    <div class="sl-chart__titles">
+      <div class="sl-card__title">Загрузка процессора</div>
+      <div class="sl-card__sub">За 24 ч, %</div>
+    </div>
+  </div>
+  <div class="sl-plot" aria-hidden="true">
+    <span class="sl-plot__gl sl-plot__gl--base" style="--y:0"></span><span class="sl-plot__gl" style="--y:25"></span><span class="sl-plot__gl" style="--y:50"></span><span class="sl-plot__gl" style="--y:75"></span><span class="sl-plot__gl" style="--y:100"></span><span class="sl-plot__yl" style="--y:0">0</span><span class="sl-plot__yl" style="--y:25">25</span><span class="sl-plot__yl" style="--y:50">50</span><span class="sl-plot__yl" style="--y:75">75</span><span class="sl-plot__yl" style="--y:100">100</span><span class="sl-plot__x sl-plot__x--start" style="--x:0">00:00</span><span class="sl-plot__x sl-plot__x--minor" style="--x:16.67">04:00</span><span class="sl-plot__x" style="--x:33.33">08:00</span><span class="sl-plot__x sl-plot__x--minor" style="--x:50">12:00</span><span class="sl-plot__x" style="--x:66.67">16:00</span><span class="sl-plot__x sl-plot__x--minor" style="--x:83.33">20:00</span><span class="sl-plot__x sl-plot__x--end" style="--x:100">24:00</span><svg class="sl-plot__svg" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path class="sl-plot__area" style="--c:var(--sl-text-2)" d="M0 78L4.17 80L8.33 82L12.5 83L16.67 84L20.83 82L25 76L29.17 65L33.33 52L37.5 44L41.67 39L45.83 42L50 36L54.17 30L58.33 14L62.5 18L66.67 34L70.83 41L75 48L79.17 53L83.33 60L87.5 66L91.67 72L95.83 75L100 77L100 100L0 100Z"></path><path class="sl-plot__line" style="--c:var(--sl-text-2)" d="M0 78L4.17 80L8.33 82L12.5 83L16.67 84L20.83 82L25 76L29.17 65L33.33 52L37.5 44L41.67 39L45.83 42L50 36L54.17 30L58.33 14L62.5 18L66.67 34L70.83 41L75 48L79.17 53L83.33 60L87.5 66L91.67 72L95.83 75L100 77"></path></svg><span class="sl-plot__rule" style="--y:80"></span><span class="sl-plot__rule-label" style="--y:80">порог 80 %</span><span class="sl-plot__dot" style="--x:58.33;--y:86;--c:var(--sl-warn)"></span><span class="sl-plot__val sl-plot__val--top" style="--x:58.33;--y:86">86 %</span>
+    <div class="sl-plot__hit" style="--x:0;--w:2.08;--cx:0">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:22;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">00:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">22 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:2.08;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:20;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">01:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">20 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:6.25;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:18;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">02:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">18 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:10.42;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:17;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">03:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">17 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:14.58;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:16;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">04:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">16 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:18.75;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:18;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">05:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">18 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:22.92;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:24;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">06:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">24 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:27.08;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:35;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">07:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">35 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:31.25;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:48;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">08:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">48 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:35.42;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:56;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">09:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">56 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:39.58;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:61;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">10:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">61 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:43.75;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:58;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">11:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">58 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:47.92;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:64;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">12:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">64 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:52.08;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:70;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">13:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">70 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:56.25;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:86;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">14:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">86 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:60.42;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:82;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">15:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">82 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:64.58;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:66;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">16:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">66 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:68.75;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:59;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">17:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">59 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:72.92;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:52;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">18:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">52 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:77.08;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:47;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">19:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">47 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:81.25;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:40;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">20:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">40 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:85.42;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:34;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">21:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">34 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:89.58;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:28;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">22:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">28 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:93.75;--w:4.17;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:25;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">23:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">25 %</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:97.92;--w:2.08;--cx:100">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:23;--c:var(--sl-text-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">24:00</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-text-2)"></span>Загрузка</span><b class="sl-chart__tip-value">23 %</b></div>
+      </div>
+    </div>
+  </div>
+  <ul class="sl-chart__sr">
+    <li class="sl-chart__sr-item">00:00: 22 %</li>
+    <li class="sl-chart__sr-item">01:00: 20 %</li>
+    <li class="sl-chart__sr-item">02:00: 18 %</li>
+    <li class="sl-chart__sr-item">03:00: 17 %</li>
+    <li class="sl-chart__sr-item">04:00: 16 %</li>
+    <li class="sl-chart__sr-item">05:00: 18 %</li>
+    <li class="sl-chart__sr-item">06:00: 24 %</li>
+    <li class="sl-chart__sr-item">07:00: 35 %</li>
+    <li class="sl-chart__sr-item">08:00: 48 %</li>
+    <li class="sl-chart__sr-item">09:00: 56 %</li>
+    <li class="sl-chart__sr-item">10:00: 61 %</li>
+    <li class="sl-chart__sr-item">11:00: 58 %</li>
+    <li class="sl-chart__sr-item">12:00: 64 %</li>
+    <li class="sl-chart__sr-item">13:00: 70 %</li>
+    <li class="sl-chart__sr-item">14:00: 86 %</li>
+    <li class="sl-chart__sr-item">15:00: 82 %</li>
+    <li class="sl-chart__sr-item">16:00: 66 %</li>
+    <li class="sl-chart__sr-item">17:00: 59 %</li>
+    <li class="sl-chart__sr-item">18:00: 52 %</li>
+    <li class="sl-chart__sr-item">19:00: 47 %</li>
+    <li class="sl-chart__sr-item">20:00: 40 %</li>
+    <li class="sl-chart__sr-item">21:00: 34 %</li>
+    <li class="sl-chart__sr-item">22:00: 28 %</li>
+    <li class="sl-chart__sr-item">23:00: 25 %</li>
+    <li class="sl-chart__sr-item">24:00: 23 %</li>
+  </ul>
+</div>
+
+<!-- BarChart · Столбчатый график -->
+<div class="sl-card sl-chart" role="figure" aria-label="События">
+  <div class="sl-card__head">
+    <div class="sl-chart__titles">
+      <div class="sl-card__title">События</div>
+      <div class="sl-card__sub">За 14 дней</div>
+    </div>
+  </div>
+  <div class="sl-plot" aria-hidden="true">
+    <span class="sl-plot__gl sl-plot__gl--base" style="--y:0"></span><span class="sl-plot__gl" style="--y:25"></span><span class="sl-plot__gl" style="--y:50"></span><span class="sl-plot__gl" style="--y:75"></span><span class="sl-plot__gl" style="--y:100"></span><span class="sl-plot__yl" style="--y:0">0</span><span class="sl-plot__yl" style="--y:25">100</span><span class="sl-plot__yl" style="--y:50">200</span><span class="sl-plot__yl" style="--y:75">300</span><span class="sl-plot__yl" style="--y:100">400</span><span class="sl-plot__x" style="--x:3.57">17.11</span><span class="sl-plot__x sl-plot__x--minor" style="--x:17.86">19.11</span><span class="sl-plot__x" style="--x:32.14">21.11</span><span class="sl-plot__x sl-plot__x--minor" style="--x:46.43">23.11</span><span class="sl-plot__x" style="--x:60.71">25.11</span><span class="sl-plot__x sl-plot__x--minor" style="--x:75">27.11</span><span class="sl-plot__x" style="--x:89.29">29.11</span>
+    <div class="sl-bars">
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:53"></span>
+        <div class="sl-chart__tip sl-chart__tip--right">
+          <div class="sl-chart__tip-title">17.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">212</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:62"></span>
+        <div class="sl-chart__tip sl-chart__tip--right">
+          <div class="sl-chart__tip-title">18.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">248</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:57.75"></span>
+        <div class="sl-chart__tip sl-chart__tip--right">
+          <div class="sl-chart__tip-title">19.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">231</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:72.5"></span>
+        <div class="sl-chart__tip sl-chart__tip--right">
+          <div class="sl-chart__tip-title">20.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">290</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:66"></span>
+        <div class="sl-chart__tip sl-chart__tip--right">
+          <div class="sl-chart__tip-title">21.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">264</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:45"></span>
+        <div class="sl-chart__tip sl-chart__tip--right">
+          <div class="sl-chart__tip-title">22.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">180</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:38"></span>
+        <div class="sl-chart__tip sl-chart__tip--right">
+          <div class="sl-chart__tip-title">23.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">152</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:59"></span>
+        <div class="sl-chart__tip sl-chart__tip--left">
+          <div class="sl-chart__tip-title">24.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">236</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:67.5"></span>
+        <div class="sl-chart__tip sl-chart__tip--left">
+          <div class="sl-chart__tip-title">25.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">270</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:75.25"></span>
+        <div class="sl-chart__tip sl-chart__tip--left">
+          <div class="sl-chart__tip-title">26.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">301</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:63.75"></span>
+        <div class="sl-chart__tip sl-chart__tip--left">
+          <div class="sl-chart__tip-title">27.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">255</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:85.5"></span>
+        <div class="sl-chart__tip sl-chart__tip--left">
+          <div class="sl-chart__tip-title">28.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">342</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:49.5"></span>
+        <div class="sl-chart__tip sl-chart__tip--left">
+          <div class="sl-chart__tip-title">29.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">198</b></div>
+        </div>
+      </div>
+      <div class="sl-bars__col">
+        <span class="sl-bars__bar" style="--y:44"></span>
+        <div class="sl-chart__tip sl-chart__tip--left">
+          <div class="sl-chart__tip-title">30.11</div>
+          <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-text-2)"></span>Событий</span><b class="sl-chart__tip-value">176</b></div>
+        </div>
+      </div>
+    </div>
+    <span class="sl-plot__val sl-plot__val--top" style="--x:82.14;--y:85.5">342</span>
+  </div>
+  <ul class="sl-chart__sr">
+    <li class="sl-chart__sr-item">17.11: 212</li>
+    <li class="sl-chart__sr-item">18.11: 248</li>
+    <li class="sl-chart__sr-item">19.11: 231</li>
+    <li class="sl-chart__sr-item">20.11: 290</li>
+    <li class="sl-chart__sr-item">21.11: 264</li>
+    <li class="sl-chart__sr-item">22.11: 180</li>
+    <li class="sl-chart__sr-item">23.11: 152</li>
+    <li class="sl-chart__sr-item">24.11: 236</li>
+    <li class="sl-chart__sr-item">25.11: 270</li>
+    <li class="sl-chart__sr-item">26.11: 301</li>
+    <li class="sl-chart__sr-item">27.11: 255</li>
+    <li class="sl-chart__sr-item">28.11: 342</li>
+    <li class="sl-chart__sr-item">29.11: 198</li>
+    <li class="sl-chart__sr-item">30.11: 176</li>
+  </ul>
+</div>
+
+<!-- LineChart · Линейный график -->
+<div class="sl-card sl-chart" role="figure" aria-label="Трафик сети">
+  <div class="sl-card__head">
+    <div class="sl-chart__titles">
+      <div class="sl-card__title">Трафик сети</div>
+      <div class="sl-card__sub">За 7 дней, Гбит/с</div>
+    </div>
+    <ul class="sl-chart__legend">
+      <li class="sl-chart__legend-item"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-1)"></span>Входящий</li>
+      <li class="sl-chart__legend-item"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-2)"></span>Исходящий</li>
+    </ul>
+  </div>
+  <div class="sl-plot sl-plot--end" aria-hidden="true">
+    <span class="sl-plot__gl sl-plot__gl--base" style="--y:0"></span><span class="sl-plot__gl" style="--y:25"></span><span class="sl-plot__gl" style="--y:50"></span><span class="sl-plot__gl" style="--y:75"></span><span class="sl-plot__gl" style="--y:100"></span><span class="sl-plot__yl" style="--y:0">0</span><span class="sl-plot__yl" style="--y:25">2</span><span class="sl-plot__yl" style="--y:50">4</span><span class="sl-plot__yl" style="--y:75">6</span><span class="sl-plot__yl" style="--y:100">8</span><span class="sl-plot__x sl-plot__x--start" style="--x:0">Пн</span><span class="sl-plot__x sl-plot__x--minor" style="--x:16.67">Вт</span><span class="sl-plot__x" style="--x:33.33">Ср</span><span class="sl-plot__x sl-plot__x--minor" style="--x:50">Чт</span><span class="sl-plot__x" style="--x:66.67">Пт</span><span class="sl-plot__x sl-plot__x--minor" style="--x:83.33">Сб</span><span class="sl-plot__x sl-plot__x--end" style="--x:100">Вс</span><svg class="sl-plot__svg" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path class="sl-plot__line" style="--c:var(--sl-viz-1)" d="M0 47.5L16.67 36.25L33.33 40L50 21.25L66.67 11.25L83.33 35L100 42.5"></path><path class="sl-plot__line" style="--c:var(--sl-viz-2)" d="M0 77.5L16.67 70L33.33 73.75L50 63.75L66.67 57.5L83.33 72.5L100 76.25"></path></svg><span class="sl-plot__dot" style="--x:100;--y:57.5;--c:var(--sl-viz-1)"></span><span class="sl-plot__val" style="--x:100;--y:57.5">4,6</span><span class="sl-plot__dot" style="--x:100;--y:23.75;--c:var(--sl-viz-2)"></span><span class="sl-plot__val" style="--x:100;--y:23.75">1,9</span>
+    <div class="sl-plot__hit" style="--x:0;--w:8.33;--cx:0">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:52.5;--c:var(--sl-viz-1)"></span><span class="sl-plot__hdot" style="--y:22.5;--c:var(--sl-viz-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">Пн</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-1)"></span>Входящий</span><b class="sl-chart__tip-value">4,2 Гбит/с</b></div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-2)"></span>Исходящий</span><b class="sl-chart__tip-value">1,8 Гбит/с</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:8.33;--w:16.67;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:63.75;--c:var(--sl-viz-1)"></span><span class="sl-plot__hdot" style="--y:30;--c:var(--sl-viz-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">Вт</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-1)"></span>Входящий</span><b class="sl-chart__tip-value">5,1 Гбит/с</b></div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-2)"></span>Исходящий</span><b class="sl-chart__tip-value">2,4 Гбит/с</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:25;--w:16.67;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:60;--c:var(--sl-viz-1)"></span><span class="sl-plot__hdot" style="--y:26.25;--c:var(--sl-viz-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--right">
+        <div class="sl-chart__tip-title">Ср</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-1)"></span>Входящий</span><b class="sl-chart__tip-value">4,8 Гбит/с</b></div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-2)"></span>Исходящий</span><b class="sl-chart__tip-value">2,1 Гбит/с</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:41.67;--w:16.67;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:78.75;--c:var(--sl-viz-1)"></span><span class="sl-plot__hdot" style="--y:36.25;--c:var(--sl-viz-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">Чт</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-1)"></span>Входящий</span><b class="sl-chart__tip-value">6,3 Гбит/с</b></div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-2)"></span>Исходящий</span><b class="sl-chart__tip-value">2,9 Гбит/с</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:58.33;--w:16.67;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:88.75;--c:var(--sl-viz-1)"></span><span class="sl-plot__hdot" style="--y:42.5;--c:var(--sl-viz-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">Пт</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-1)"></span>Входящий</span><b class="sl-chart__tip-value">7,1 Гбит/с</b></div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-2)"></span>Исходящий</span><b class="sl-chart__tip-value">3,4 Гбит/с</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:75;--w:16.67;--cx:50">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:65;--c:var(--sl-viz-1)"></span><span class="sl-plot__hdot" style="--y:27.5;--c:var(--sl-viz-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">Сб</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-1)"></span>Входящий</span><b class="sl-chart__tip-value">5,2 Гбит/с</b></div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-2)"></span>Исходящий</span><b class="sl-chart__tip-value">2,2 Гбит/с</b></div>
+      </div>
+    </div>
+    <div class="sl-plot__hit" style="--x:91.67;--w:8.33;--cx:100">
+      <span class="sl-plot__cross"></span><span class="sl-plot__hdot" style="--y:57.5;--c:var(--sl-viz-1)"></span><span class="sl-plot__hdot" style="--y:23.75;--c:var(--sl-viz-2)"></span>
+      <div class="sl-chart__tip sl-chart__tip--left">
+        <div class="sl-chart__tip-title">Вс</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-1)"></span>Входящий</span><b class="sl-chart__tip-value">4,6 Гбит/с</b></div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key sl-chart__key--line" style="--c:var(--sl-viz-2)"></span>Исходящий</span><b class="sl-chart__tip-value">1,9 Гбит/с</b></div>
+      </div>
+    </div>
+  </div>
+  <ul class="sl-chart__sr">
+    <li class="sl-chart__sr-item">Пн: Входящий 4,2 Гбит/с, Исходящий 1,8 Гбит/с</li>
+    <li class="sl-chart__sr-item">Вт: Входящий 5,1 Гбит/с, Исходящий 2,4 Гбит/с</li>
+    <li class="sl-chart__sr-item">Ср: Входящий 4,8 Гбит/с, Исходящий 2,1 Гбит/с</li>
+    <li class="sl-chart__sr-item">Чт: Входящий 6,3 Гбит/с, Исходящий 2,9 Гбит/с</li>
+    <li class="sl-chart__sr-item">Пт: Входящий 7,1 Гбит/с, Исходящий 3,4 Гбит/с</li>
+    <li class="sl-chart__sr-item">Сб: Входящий 5,2 Гбит/с, Исходящий 2,2 Гбит/с</li>
+    <li class="sl-chart__sr-item">Вс: Входящий 4,6 Гбит/с, Исходящий 1,9 Гбит/с</li>
+  </ul>
+</div>
+
+<!-- TrendCard · Плитка со спарклайном -->
+<div class="sl-card sl-trend">
+  <div class="sl-trend__label">Камер в сети</div>
+  <div class="sl-trend__row">
+    <div class="sl-trend__nums">
+      <div class="sl-trend__value">128</div>
+      <div class="sl-trend__delta"><b class="sl-trend__delta-num sl-trend__delta-num--ok">+4</b> за неделю</div>
+    </div>
+    <div class="sl-trend__spark" aria-hidden="true"><svg class="sl-trend__svg" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path class="sl-trend__line" d="M0 100L9.09 75L18.18 87.5L27.27 50L36.36 37.5L45.45 50L54.55 25L63.64 12.5L72.73 25L81.82 0L90.91 12.5L100 0"></path></svg><span class="sl-trend__dot" style="--x:100;--y:100"></span></div>
+  </div>
+</div>
+
+<!-- DonutChart · Кольцевая диаграмма -->
+<div class="sl-card sl-chart" role="figure" aria-label="Устройства по состоянию">
+  <div class="sl-card__head">
+    <div class="sl-chart__titles">
+      <div class="sl-card__title">Устройства по состоянию</div>
+    </div>
+  </div>
+  <div class="sl-donut-wrap">
+    <div class="sl-donut" aria-hidden="true">
+      <svg class="sl-donut__svg" viewBox="0 0 160 160" focusable="false"><path class="sl-donut__seg" style="--c:var(--sl-ok)" d="M81 6.01A74 74 0 1 1 17.51 40.37L34.4 51.08A54 54 0 1 0 80.73 26Z"></path><path class="sl-donut__seg" style="--c:var(--sl-warn)" d="M18.6 38.69A74 74 0 0 1 36.19 20.36L48.03 36.48A54 54 0 0 0 35.2 49.86Z"></path><path class="sl-donut__seg" style="--c:var(--sl-crit)" d="M37.82 19.2A74 74 0 0 1 43.9 15.4L53.66 32.86A54 54 0 0 0 49.22 35.63Z"></path><path class="sl-donut__seg" style="--c:var(--sl-off)" d="M45.66 14.45A74 74 0 0 1 79 6.01L79.27 26A54 54 0 0 0 54.94 32.17Z"></path></svg>
+      <div class="sl-donut__center"><span class="sl-donut__total">152</span><span class="sl-donut__label">устройств</span></div>
+      <div class="sl-donut__tips">
+        <div class="sl-donut__tip" style="--x:73.8;--y:93.97">
+          <div class="sl-chart__tip sl-chart__tip--donut">
+            <div class="sl-chart__tip-title">В сети</div>
+            <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-ok)"></span>Количество</span><b class="sl-chart__tip-value">128 · 84 %</b></div>
+          </div>
+        </div>
+        <div class="sl-donut__tip" style="--x:13.92;--y:15.38">
+          <div class="sl-chart__tip sl-chart__tip--donut">
+            <div class="sl-chart__tip-title">Предупреждение</div>
+            <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-warn)"></span>Количество</span><b class="sl-chart__tip-value">9 · 6 %</b></div>
+          </div>
+        </div>
+        <div class="sl-donut__tip" style="--x:23.52;--y:7.59">
+          <div class="sl-chart__tip sl-chart__tip--donut">
+            <div class="sl-chart__tip-title">Авария</div>
+            <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-crit)"></span>Количество</span><b class="sl-chart__tip-value">3 · 2 %</b></div>
+          </div>
+        </div>
+        <div class="sl-donut__tip" style="--x:37.73;--y:1.53">
+          <div class="sl-chart__tip sl-chart__tip--donut">
+            <div class="sl-chart__tip-title">Не в сети</div>
+            <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-off)"></span>Количество</span><b class="sl-chart__tip-value">12 · 8 %</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="sl-chart__legend sl-chart__legend--list">
+      <li class="sl-chart__legend-item"><span class="sl-chart__legend-name"><span class="sl-chart__key" style="--c:var(--sl-ok)"></span>В сети</span><b class="sl-chart__legend-value">128</b></li>
+      <li class="sl-chart__legend-item"><span class="sl-chart__legend-name"><span class="sl-chart__key" style="--c:var(--sl-warn)"></span>Предупреждение</span><b class="sl-chart__legend-value">9</b></li>
+      <li class="sl-chart__legend-item"><span class="sl-chart__legend-name"><span class="sl-chart__key" style="--c:var(--sl-crit)"></span>Авария</span><b class="sl-chart__legend-value">3</b></li>
+      <li class="sl-chart__legend-item"><span class="sl-chart__legend-name"><span class="sl-chart__key" style="--c:var(--sl-off)"></span>Не в сети</span><b class="sl-chart__legend-value">12</b></li>
+    </ul>
+  </div>
+  <ul class="sl-chart__sr">
+    <li class="sl-chart__sr-item">В сети: 128 · 84 %</li>
+    <li class="sl-chart__sr-item">Предупреждение: 9 · 6 %</li>
+    <li class="sl-chart__sr-item">Авария: 3 · 2 %</li>
+    <li class="sl-chart__sr-item">Не в сети: 12 · 8 %</li>
+  </ul>
+</div>
+
+<!-- ShareBar · Полоса долей -->
+<div class="sl-card sl-chart" role="figure" aria-label="Хранилище">
+  <div class="sl-card__head">
+    <div class="sl-chart__titles">
+      <div class="sl-card__title">Хранилище</div>
+      <div class="sl-card__sub">8 ТБ</div>
+    </div>
+    <span class="sl-card__sub sl-share__used">занято <b class="sl-share__used-num">5,8 ТБ</b></span>
+  </div>
+  <div class="sl-share__bar" aria-hidden="true">
+    <div class="sl-share__seg" style="--v:4.1;--c:var(--sl-viz-1)">
+      <div class="sl-chart__tip sl-chart__tip--mid">
+        <div class="sl-chart__tip-title">Видео</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-viz-1)"></span>Объём</span><b class="sl-chart__tip-value">4,1 ТБ · 51 %</b></div>
+      </div>
+    </div>
+    <div class="sl-share__seg" style="--v:1.2;--c:var(--sl-viz-2)">
+      <div class="sl-chart__tip sl-chart__tip--mid">
+        <div class="sl-chart__tip-title">Журналы</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-viz-2)"></span>Объём</span><b class="sl-chart__tip-value">1,2 ТБ · 15 %</b></div>
+      </div>
+    </div>
+    <div class="sl-share__seg" style="--v:0.5;--c:var(--sl-viz-3)">
+      <div class="sl-chart__tip sl-chart__tip--mid">
+        <div class="sl-chart__tip-title">Резервные копии</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-viz-3)"></span>Объём</span><b class="sl-chart__tip-value">0,5 ТБ · 6 %</b></div>
+      </div>
+    </div>
+    <div class="sl-share__seg sl-share__seg--rest" style="--v:2.2">
+      <div class="sl-chart__tip sl-chart__tip--end">
+        <div class="sl-chart__tip-title">Свободно</div>
+        <div class="sl-chart__tip-row"><span class="sl-chart__tip-name"><span class="sl-chart__key" style="--c:var(--sl-surface-hover)"></span>Объём</span><b class="sl-chart__tip-value">2,2 ТБ · 28 %</b></div>
+      </div>
+    </div>
+  </div>
+  <dl class="sl-share__legend">
+    <div class="sl-share__legend-item">
+      <dt class="sl-share__legend-label"><span class="sl-chart__key" style="--c:var(--sl-viz-1)"></span>Видео</dt>
+      <dd class="sl-share__legend-value">4,1 ТБ<span class="sl-share__legend-pct">51 %</span></dd>
+    </div>
+    <div class="sl-share__legend-item">
+      <dt class="sl-share__legend-label"><span class="sl-chart__key" style="--c:var(--sl-viz-2)"></span>Журналы</dt>
+      <dd class="sl-share__legend-value">1,2 ТБ<span class="sl-share__legend-pct">15 %</span></dd>
+    </div>
+    <div class="sl-share__legend-item">
+      <dt class="sl-share__legend-label"><span class="sl-chart__key" style="--c:var(--sl-viz-3)"></span>Резервные копии</dt>
+      <dd class="sl-share__legend-value">0,5 ТБ<span class="sl-share__legend-pct">6 %</span></dd>
+    </div>
+    <div class="sl-share__legend-item">
+      <dt class="sl-share__legend-label"><span class="sl-chart__key sl-chart__key--rest"></span>Свободно</dt>
+      <dd class="sl-share__legend-value">2,2 ТБ<span class="sl-share__legend-pct">28 %</span></dd>
+    </div>
+  </dl>
+  <ul class="sl-chart__sr">
+    <li class="sl-chart__sr-item">Видео: 4,1 ТБ · 51 %</li>
+    <li class="sl-chart__sr-item">Журналы: 1,2 ТБ · 15 %</li>
+    <li class="sl-chart__sr-item">Резервные копии: 0,5 ТБ · 6 %</li>
+    <li class="sl-chart__sr-item">Свободно: 2,2 ТБ · 28 %</li>
+  </ul>
+</div>

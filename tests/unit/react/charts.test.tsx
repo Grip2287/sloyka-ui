@@ -1,9 +1,9 @@
 // 25 · Графики и 26 · Диаграммы: разметка, масштаб, подписи и подсказки.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import { LineChart, AreaChart, BarChart, TrendCard, DonutChart, ShareBar } from '../../../src/react';
-import { resetWarnings } from '../../../src/react/core';
-import { niceScale, labelTier } from '../../../src/react/components/chart/scale';
+import { LineChart, AreaChart, BarChart, TrendCard, DonutChart, ShareBar } from '../../../index';
+import { resetWarnings } from '../../../src/core';
+import { niceScale, labelTier } from '../../../components/chart/scale';
 import { NATIVE_STYLE_ALLOWED } from '../../../src/check/rules.js';
 
 let warn: ReturnType<typeof vi.spyOn>;

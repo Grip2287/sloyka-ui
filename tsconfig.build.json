@@ -5,8 +5,8 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "outDir": "dist",
-    "rootDir": "src/react"
+    "rootDir": "."
   },
-  "include": ["src/react"],
-  "exclude": ["src/react/**/*.test.*", "src/react/**/*.stories.*"]
+  "include": ["index.ts", "components", "src/core"],
+  "exclude": ["**/*.test.*", "**/*.stories.*", "components/header/demo.tsx"]
 }

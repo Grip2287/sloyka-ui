@@ -1,0 +1,166 @@
+<!-- Sloyka · DatePicker. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="date-picker.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css">. Поведение: <script src="./date-picker.js"></script> -->
+
+<!-- DatePicker · Выбор периода -->
+<div data-today="2026-11-30" class="sl-date sl-date--range">
+  <span class="sl-label" id="sl-id-1">Период</span>
+  <button type="button" class="sl-date__field" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="sl-id-1 sl-id-2"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg><span class="sl-date__value" id="sl-id-2">17 – 23 ноября 2026</span></button>
+  <input type="hidden" name="period_from" value="2026-11-17"/><input type="hidden" name="period_to" value="2026-11-23"/>
+  <div class="sl-date__pop" role="dialog" aria-label="Выбор периода" hidden="">
+    <div class="sl-date__presets">
+      <button type="button" data-preset="today" aria-pressed="false">Сегодня</button>
+      <button type="button" data-preset="yesterday" aria-pressed="false">Вчера</button>
+      <button type="button" data-preset="week" aria-pressed="false">7 дней</button>
+      <button type="button" data-preset="month30" aria-pressed="false">30 дней</button>
+      <button type="button" data-preset="this-month" aria-pressed="false">Этот месяц</button>
+      <button type="button" data-preset="prev-month" aria-pressed="false">Прошлый месяц</button>
+    </div>
+    <div class="sl-date__cal">
+      <div class="sl-date__nav">
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" aria-label="Предыдущий месяц"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4"/></svg></button>
+        <span class="sl-date__month" aria-live="polite">Ноябрь 2026</span>
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" aria-label="Следующий месяц"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="sl-date__grid">
+        <span class="sl-date__wd" aria-hidden="true">пн</span><span class="sl-date__wd" aria-hidden="true">вт</span><span class="sl-date__wd" aria-hidden="true">ср</span><span class="sl-date__wd" aria-hidden="true">чт</span><span class="sl-date__wd" aria-hidden="true">пт</span><span class="sl-date__wd" aria-hidden="true">сб</span><span class="sl-date__wd" aria-hidden="true">вс</span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>26</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>27</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>28</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>29</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>30</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>31</span></span>
+        <button type="button" data-date="2026-11-01" aria-label="1 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>1</span></button>
+        <button type="button" data-date="2026-11-02" aria-label="2 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>2</span></button>
+        <button type="button" data-date="2026-11-03" aria-label="3 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>3</span></button>
+        <button type="button" data-date="2026-11-04" aria-label="4 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>4</span></button>
+        <button type="button" data-date="2026-11-05" aria-label="5 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>5</span></button>
+        <button type="button" data-date="2026-11-06" aria-label="6 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>6</span></button>
+        <button type="button" data-date="2026-11-07" aria-label="7 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>7</span></button>
+        <button type="button" data-date="2026-11-08" aria-label="8 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>8</span></button>
+        <button type="button" data-date="2026-11-09" aria-label="9 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>9</span></button>
+        <button type="button" data-date="2026-11-10" aria-label="10 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>10</span></button>
+        <button type="button" data-date="2026-11-11" aria-label="11 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>11</span></button>
+        <button type="button" data-date="2026-11-12" aria-label="12 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>12</span></button>
+        <button type="button" data-date="2026-11-13" aria-label="13 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>13</span></button>
+        <button type="button" data-date="2026-11-14" aria-label="14 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>14</span></button>
+        <button type="button" data-date="2026-11-15" aria-label="15 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>15</span></button>
+        <button type="button" data-date="2026-11-16" aria-label="16 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>16</span></button>
+        <button type="button" data-date="2026-11-17" aria-label="17 ноября 2026" aria-pressed="true" tabindex="-1" class="sl-date__d sl-date__d--in sl-date__d--start"><span>17</span></button>
+        <button type="button" data-date="2026-11-18" aria-label="18 ноября 2026" aria-pressed="true" tabindex="-1" class="sl-date__d sl-date__d--in"><span>18</span></button>
+        <button type="button" data-date="2026-11-19" aria-label="19 ноября 2026" aria-pressed="true" tabindex="-1" class="sl-date__d sl-date__d--in"><span>19</span></button>
+        <button type="button" data-date="2026-11-20" aria-label="20 ноября 2026" aria-pressed="true" tabindex="-1" class="sl-date__d sl-date__d--in"><span>20</span></button>
+        <button type="button" data-date="2026-11-21" aria-label="21 ноября 2026" aria-pressed="true" tabindex="-1" class="sl-date__d sl-date__d--in"><span>21</span></button>
+        <button type="button" data-date="2026-11-22" aria-label="22 ноября 2026" aria-pressed="true" tabindex="-1" class="sl-date__d sl-date__d--in"><span>22</span></button>
+        <button type="button" data-date="2026-11-23" aria-label="23 ноября 2026" aria-pressed="true" tabindex="0" class="sl-date__d sl-date__d--in sl-date__d--end"><span>23</span></button>
+        <button type="button" data-date="2026-11-24" aria-label="24 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>24</span></button>
+        <button type="button" data-date="2026-11-25" aria-label="25 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>25</span></button>
+        <button type="button" data-date="2026-11-26" aria-label="26 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>26</span></button>
+        <button type="button" data-date="2026-11-27" aria-label="27 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>27</span></button>
+        <button type="button" data-date="2026-11-28" aria-label="28 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>28</span></button>
+        <button type="button" data-date="2026-11-29" aria-label="29 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>29</span></button>
+        <button type="button" data-date="2026-11-30" aria-label="30 ноября 2026" aria-pressed="false" aria-current="date" tabindex="-1" class="sl-date__d sl-date__d--today"><span>30</span></button>
+        <span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>1</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>2</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>3</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>4</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>5</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>6</span></span>
+      </div>
+      <div class="sl-date__foot">
+        <span class="sl-date__hint">Выберите начало и конец</span><span class="sl-date__acts">
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-date__reset">Сбросить</button>
+        <button type="button" class="sl-btn sl-btn--primary sl-btn--sm sl-date__apply">Применить</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DatePicker · Выбор даты -->
+<div data-today="2026-11-30" class="sl-date">
+  <span class="sl-label" id="sl-id-1">Дата проверки</span>
+  <button type="button" class="sl-date__field" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="sl-id-1 sl-id-2"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg><span class="sl-date__value sl-date__value--empty" id="sl-id-2">Выберите дату</span></button>
+  <input type="hidden" name="date" value=""/>
+  <div class="sl-date__pop" role="dialog" aria-label="Выбор даты" hidden="">
+    <div class="sl-date__cal">
+      <div class="sl-date__nav">
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" aria-label="Предыдущий месяц"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4"/></svg></button>
+        <span class="sl-date__month" aria-live="polite">Ноябрь 2026</span>
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" aria-label="Следующий месяц"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="sl-date__grid">
+        <span class="sl-date__wd" aria-hidden="true">пн</span><span class="sl-date__wd" aria-hidden="true">вт</span><span class="sl-date__wd" aria-hidden="true">ср</span><span class="sl-date__wd" aria-hidden="true">чт</span><span class="sl-date__wd" aria-hidden="true">пт</span><span class="sl-date__wd" aria-hidden="true">сб</span><span class="sl-date__wd" aria-hidden="true">вс</span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>26</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>27</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>28</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>29</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>30</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>31</span></span>
+        <button type="button" data-date="2026-11-01" aria-label="1 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>1</span></button>
+        <button type="button" data-date="2026-11-02" aria-label="2 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>2</span></button>
+        <button type="button" data-date="2026-11-03" aria-label="3 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>3</span></button>
+        <button type="button" data-date="2026-11-04" aria-label="4 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>4</span></button>
+        <button type="button" data-date="2026-11-05" aria-label="5 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>5</span></button>
+        <button type="button" data-date="2026-11-06" aria-label="6 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>6</span></button>
+        <button type="button" data-date="2026-11-07" aria-label="7 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>7</span></button>
+        <button type="button" data-date="2026-11-08" aria-label="8 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>8</span></button>
+        <button type="button" data-date="2026-11-09" aria-label="9 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>9</span></button>
+        <button type="button" data-date="2026-11-10" aria-label="10 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>10</span></button>
+        <button type="button" data-date="2026-11-11" aria-label="11 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>11</span></button>
+        <button type="button" data-date="2026-11-12" aria-label="12 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>12</span></button>
+        <button type="button" data-date="2026-11-13" aria-label="13 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>13</span></button>
+        <button type="button" data-date="2026-11-14" aria-label="14 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>14</span></button>
+        <button type="button" data-date="2026-11-15" aria-label="15 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>15</span></button>
+        <button type="button" data-date="2026-11-16" aria-label="16 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>16</span></button>
+        <button type="button" data-date="2026-11-17" aria-label="17 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>17</span></button>
+        <button type="button" data-date="2026-11-18" aria-label="18 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>18</span></button>
+        <button type="button" data-date="2026-11-19" aria-label="19 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>19</span></button>
+        <button type="button" data-date="2026-11-20" aria-label="20 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>20</span></button>
+        <button type="button" data-date="2026-11-21" aria-label="21 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>21</span></button>
+        <button type="button" data-date="2026-11-22" aria-label="22 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>22</span></button>
+        <button type="button" data-date="2026-11-23" aria-label="23 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>23</span></button>
+        <button type="button" data-date="2026-11-24" aria-label="24 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>24</span></button>
+        <button type="button" data-date="2026-11-25" aria-label="25 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>25</span></button>
+        <button type="button" data-date="2026-11-26" aria-label="26 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>26</span></button>
+        <button type="button" data-date="2026-11-27" aria-label="27 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>27</span></button>
+        <button type="button" data-date="2026-11-28" aria-label="28 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>28</span></button>
+        <button type="button" data-date="2026-11-29" aria-label="29 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>29</span></button>
+        <button type="button" data-date="2026-11-30" aria-label="30 ноября 2026" aria-pressed="false" aria-current="date" tabindex="0" class="sl-date__d sl-date__d--today"><span>30</span></button>
+        <span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>1</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>2</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>3</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>4</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>5</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>6</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DatePicker · Обязательная дата с ошибкой -->
+<div data-today="2026-11-30" class="sl-date">
+  <span class="sl-label" id="sl-id-1">Дата доставки</span>
+  <button type="button" class="sl-date__field" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="sl-id-1 sl-id-2" aria-describedby="sl-id-3 sl-id-4" aria-invalid="true"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg><span class="sl-date__value sl-date__value--empty" id="sl-id-2">Выберите дату</span></button>
+  <span class="sl-hint" id="sl-id-3">Привезём с 9 до 18</span><span class="sl-error" id="sl-id-4">Обязательное поле</span><input type="hidden" name="delivery" value=""/>
+  <div class="sl-date__pop" role="dialog" aria-label="Выбор даты" hidden="">
+    <div class="sl-date__cal">
+      <div class="sl-date__nav">
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" aria-label="Предыдущий месяц"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4"/></svg></button>
+        <span class="sl-date__month" aria-live="polite">Ноябрь 2026</span>
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" aria-label="Следующий месяц"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="sl-date__grid">
+        <span class="sl-date__wd" aria-hidden="true">пн</span><span class="sl-date__wd" aria-hidden="true">вт</span><span class="sl-date__wd" aria-hidden="true">ср</span><span class="sl-date__wd" aria-hidden="true">чт</span><span class="sl-date__wd" aria-hidden="true">пт</span><span class="sl-date__wd" aria-hidden="true">сб</span><span class="sl-date__wd" aria-hidden="true">вс</span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>26</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>27</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>28</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>29</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>30</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>31</span></span>
+        <button type="button" data-date="2026-11-01" aria-label="1 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>1</span></button>
+        <button type="button" data-date="2026-11-02" aria-label="2 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>2</span></button>
+        <button type="button" data-date="2026-11-03" aria-label="3 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>3</span></button>
+        <button type="button" data-date="2026-11-04" aria-label="4 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>4</span></button>
+        <button type="button" data-date="2026-11-05" aria-label="5 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>5</span></button>
+        <button type="button" data-date="2026-11-06" aria-label="6 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>6</span></button>
+        <button type="button" data-date="2026-11-07" aria-label="7 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>7</span></button>
+        <button type="button" data-date="2026-11-08" aria-label="8 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>8</span></button>
+        <button type="button" data-date="2026-11-09" aria-label="9 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>9</span></button>
+        <button type="button" data-date="2026-11-10" aria-label="10 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>10</span></button>
+        <button type="button" data-date="2026-11-11" aria-label="11 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>11</span></button>
+        <button type="button" data-date="2026-11-12" aria-label="12 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>12</span></button>
+        <button type="button" data-date="2026-11-13" aria-label="13 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>13</span></button>
+        <button type="button" data-date="2026-11-14" aria-label="14 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>14</span></button>
+        <button type="button" data-date="2026-11-15" aria-label="15 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>15</span></button>
+        <button type="button" data-date="2026-11-16" aria-label="16 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>16</span></button>
+        <button type="button" data-date="2026-11-17" aria-label="17 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>17</span></button>
+        <button type="button" data-date="2026-11-18" aria-label="18 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>18</span></button>
+        <button type="button" data-date="2026-11-19" aria-label="19 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>19</span></button>
+        <button type="button" data-date="2026-11-20" aria-label="20 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>20</span></button>
+        <button type="button" data-date="2026-11-21" aria-label="21 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>21</span></button>
+        <button type="button" data-date="2026-11-22" aria-label="22 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>22</span></button>
+        <button type="button" data-date="2026-11-23" aria-label="23 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>23</span></button>
+        <button type="button" data-date="2026-11-24" aria-label="24 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>24</span></button>
+        <button type="button" data-date="2026-11-25" aria-label="25 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>25</span></button>
+        <button type="button" data-date="2026-11-26" aria-label="26 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>26</span></button>
+        <button type="button" data-date="2026-11-27" aria-label="27 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>27</span></button>
+        <button type="button" data-date="2026-11-28" aria-label="28 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>28</span></button>
+        <button type="button" data-date="2026-11-29" aria-label="29 ноября 2026" aria-pressed="false" tabindex="-1" class="sl-date__d"><span>29</span></button>
+        <button type="button" data-date="2026-11-30" aria-label="30 ноября 2026" aria-pressed="false" aria-current="date" tabindex="0" class="sl-date__d sl-date__d--today"><span>30</span></button>
+        <span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>1</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>2</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>3</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>4</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>5</span></span><span class="sl-date__d sl-date__d--out" aria-hidden="true"><span>6</span></span>
+      </div>
+    </div>
+  </div>
+</div>

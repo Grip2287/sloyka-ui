@@ -1,5 +1,5 @@
 // Карточка клиента: цифры, контакты и его заказы.
-import { Breadcrumbs, Button, Card, KeyValue, Link, PageHeader, Stack, Stats, Table, Tag, Text } from '../../react';
+import { Breadcrumbs, Button, Card, KeyValue, Link, PageHeader, Stack, Stats, Table, Tag, Text } from '../../../index';
 import { date, fullName, money, type AdminData, type Customer } from './data';
 import { OrderStatus } from './parts';
 import { go, to } from './routes';

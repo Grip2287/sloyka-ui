@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
-import { Header, Footer, Shell, Topbar, Nav, Button } from '../../../src/react';
+import { Header, Footer, Shell, Topbar, Nav, Button } from '../../../index';
 
 afterEach(cleanup);
 

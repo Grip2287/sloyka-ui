@@ -1,5 +1,5 @@
 // Клиент: правка и создание.
-import { Breadcrumbs, Button, Card, DatePicker, Field, Form, Grid, PageHeader, Select, Stack, Switch } from '../../react';
+import { Breadcrumbs, Button, Card, DatePicker, Field, Form, Grid, PageHeader, Select, Stack, Switch } from '../../../index';
 import { CITIES, TODAY, fullName, type Customer } from './data';
 import { rules, useForm } from './form';
 import { DeleteButton, options } from './parts';

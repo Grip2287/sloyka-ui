@@ -1,0 +1,23 @@
+/* Sloyka · 33 · список загруженных файлов: в очереди, загружается, загружен, ошибка. */
+@import "../../index.css";
+@layer sl.components {
+  .sl-files { min-width: 0; border: 1px solid var(--sl-border-soft); border-radius: var(--sl-r-md); background: var(--sl-surface); overflow: hidden; }
+  .sl-files__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 4px 8px 4px 14px; border-bottom: 1px solid var(--sl-border-soft); background: var(--sl-surface-2); color: var(--sl-text-2); font-size: var(--sl-fs-small); }
+  .sl-files__head b { color: var(--sl-text); }
+  .sl-files__list { margin: 0; padding: 0; list-style: none; }
+  .sl-file { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 10px 8px 10px 14px; }
+  .sl-file + .sl-file { border-top: 1px solid var(--sl-border-soft); }
+  .sl-file__ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--sl-r-sm); background: var(--sl-surface-hover); color: var(--sl-text-2); }
+  .sl-file__ext { font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+  .sl-file__body { min-width: 0; }
+  .sl-file__name { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+  .sl-file__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; color: var(--sl-text-2); font-size: var(--sl-fs-small); font-variant-numeric: tabular-nums; }
+  .sl-file__meta .sl-status { font-size: var(--sl-fs-small); }
+  .sl-file__acts { display: flex; gap: 2px; }
+  .sl-file__bar { grid-column: 2 / -1; height: 4px; margin-right: 6px; border-radius: 2px; background: var(--sl-surface-hover); overflow: hidden; }
+  .sl-file__bar i { display: block; height: 100%; border-radius: 2px; background: var(--sl-text); transition: width .3s var(--sl-ease); }
+  .sl-file--uploading .sl-file__ic { color: var(--sl-text); }
+  .sl-file--done .sl-file__ic { background: var(--sl-ok-bg); color: var(--sl-ok); }
+  .sl-file--error .sl-file__ic { background: var(--sl-crit-bg); color: var(--sl-crit); }
+  .sl-file--error .sl-file__meta { color: var(--sl-crit); }
+}

@@ -1,6 +1,6 @@
 // Стенд для проверок поведения в браузере (tests/e2e/behaviour.spec.js): меню телефона и модальное окно открыты сразу.
 // Метка no-screenshot: история не входит в сравнение скриншотов.
-import { Shell, Topbar, Modal, Button, Field, PageHeader } from '../react';
+import { Shell, Topbar, Modal, Button, Field, PageHeader } from '../../index';
 import { DemoNav } from '../../.storybook/nav-data';
 
 export default {

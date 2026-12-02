@@ -1,12 +1,13 @@
 // Новый компонент сразу в двух вариантах: React и нативный (HTML + CSS, при надобности — скрипт поведения).
 //   npm run new:component -- <Name> <NN> "<Группа по-русски>" [--script]
-// Создаёт:
-//   src/react/components/<slug>/<Name>.tsx        React-компонент с defineMeta
-//   src/components/<slug>/<slug>.css              стили (общие для React и нативной вёрстки)
-//   src/components/<slug>/<Name>.stories.tsx      примеры для Storybook (панель «Код» покажет React и HTML)
-//   tests/unit/react/<slug>.test.tsx              заготовка теста
-//   src/native/scripts/<slug>.js                  скрипт поведения (только с --script)
-// и дописывает: экспорт в src/react/index.ts, @import в src/index.css, нативный пример в src/native/samples.tsx
+// Создаёт папку components/<slug>/ — всё о компоненте в одном месте:
+//   <Name>.tsx          React-компонент с defineMeta
+//   <slug>.css          стили (общие для React и нативной вёрстки), начинается с @import "../../index.css"
+//   <Name>.stories.tsx  примеры для Storybook (панель «Код» покажет React и HTML)
+//   <slug>.js           скрипт поведения нативного варианта (только с --script)
+//   <slug>.html         появится при сборке: нативная разметка из React
+// и tests/unit/react/<slug>.test.tsx — заготовку теста.
+// Дописывает: экспорт в index.ts, @import в src/styles.css (общий dist/styles.css), нативный пример в src/native/samples.tsx
 // (и запись в SCRIPTS при --script). Нативная разметка получается из React при сборке (scripts/gen-native.js),
 // тест tests/unit/native.test.js не даст собрать компонент без нативного варианта.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -38,9 +39,9 @@ function patch(path, find, insert, label, last = false) {
   console.log(`дописан ${path} (${label})`);
 }
 
-create(`src/react/components/${slug}/${name}.tsx`, `import type { ReactNode } from 'react';
-import type { SloykaMarked } from '../../core';
-import { defineMeta, pick, cx, checkChildren } from '../../core';
+create(`components/${slug}/${name}.tsx`, `import type { ReactNode } from 'react';
+import type { SloykaMarked } from '../../src/core';
+import { defineMeta, pick, cx, checkChildren } from '../../src/core';
 
 const TONES = ['default', 'ok', 'warn', 'crit'] as const;
 
@@ -52,7 +53,7 @@ export interface ${name}Props {
 function ${name}Impl({ tone, children }: ${name}Props) {
   checkChildren(${name}Impl as unknown as SloykaMarked, children);
   const t = pick('${name}', 'tone', tone, TONES, 'default');
-  // Разметка = нативный вариант: классы ${cls}* описаны в src/components/${slug}/${slug}.css.
+  // Разметка = нативный вариант: классы ${cls}* описаны в ${slug}.css в этой папке.
   return <div className={cx('${cls}', t !== 'default' && \`${cls}--\${t}\`)}>{children}</div>;
 }
 export const ${name} = defineMeta(${name}Impl, {
@@ -61,7 +62,8 @@ export const ${name} = defineMeta(${name}Impl, {
 });
 `);
 
-create(`src/components/${slug}/${slug}.css`, `/* Sloyka · ${slug} — общие стили React- и нативного варианта */
+create(`components/${slug}/${slug}.css`, `/* Sloyka · ${slug} — общие стили React- и нативного варианта */
+@import "../../index.css";
 @layer sl.components {
   .${cls} { display: block; padding: var(--sl-4); border: 1px solid var(--sl-border); border-radius: var(--sl-r-md); background: var(--sl-surface); }
   .${cls}--ok { border-color: var(--sl-ok); }
@@ -70,7 +72,7 @@ create(`src/components/${slug}/${slug}.css`, `/* Sloyka · ${slug} — общи�
 }
 `);
 
-create(`src/components/${slug}/${name}.stories.tsx`, `import { ${name}, Text } from '../../react';
+create(`components/${slug}/${name}.stories.tsx`, `import { ${name}, Text } from '../../index';
 
 export default {
   title: 'Компоненты/${n} · ${group}',
@@ -91,7 +93,7 @@ export const Tones = {
 
 create(`tests/unit/react/${slug}.test.tsx`, `import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
-import { ${name}, Text } from '../../../src/react';
+import { ${name}, Text } from '../../../index';
 
 afterEach(cleanup);
 
@@ -103,16 +105,17 @@ describe('${name}', () => {
 });
 `);
 
-patch('src/react/index.ts', "export { ThemeScript } from './components/theme/ThemeScript';",
+patch('index.ts', "export { ThemeScript } from './components/theme/ThemeScript';",
   `export { ThemeScript } from './components/theme/ThemeScript';\nexport { ${name} } from './components/${slug}/${name}';\nexport type { ${name}Props } from './components/${slug}/${name}';`, 'экспорт');
-patch('src/index.css', '@import "./components/banner/banner.css";',
-  `@import "./components/banner/banner.css";\n@import "./components/${slug}/${slug}.css";`, '@import стилей');
+// новый компонент — в конец общего файла стилей: порядок подключения важен
+writeFileSync('src/styles.css', readFileSync('src/styles.css', 'utf8').trimEnd() + `\n@import "../components/${slug}/${slug}.css";\n`);
+console.log('дописан src/styles.css (@import стилей)');
 patch('src/native/samples.tsx', '\n};\n',
   `\n  // ${n} · ${group}\n  ${name}: [\n    { title: '${name}', node: <${name}><Text>Содержимое</Text></${name}> },\n    { title: '${name} — «норма»', node: <${name} tone="ok"><Text>Всё в порядке</Text></${name}> },\n  ],\n};\n`, 'нативный пример', true);
-patch('src/native/samples.tsx', "} from '../react';", `  ${name},\n} from '../react';`, 'импорт');
+patch('src/native/samples.tsx', "} from '../../index';", `  ${name},\n} from '../../index';`, 'импорт');
 
 if (withScript) {
-  create(`src/native/scripts/${slug}.js`, `/* Sloyka · ${n} · ${name} — поведение нативного варианта (HTML + CSS).
+  create(`components/${slug}/${slug}.js`, `/* Sloyka · ${n} · ${name} — поведение нативного варианта (HTML + CSS).
    Повторяет поведение React-компонента. Подключается только там, где компонент есть на странице.
    Без импортов; слушатели на document (работает и для разметки, добавленной позже). */
 (function () {
@@ -132,6 +135,6 @@ if (withScript) {
 console.log(`
 Дальше:
   1. Допишите ${name}.tsx и ${slug}.css; варианты — enum-пропсы с классами ${cls}--*.
-  2. Добавьте варианты в SAMPLES (src/native/samples.tsx) — из них соберётся native/${slug}.html.${withScript ? `\n  3. Повторите поведение React в src/native/scripts/${slug}.js и добавьте сценарий в tests/unit/native.test.js.` : ''}
+  2. Добавьте варианты в SAMPLES (src/native/samples.tsx) — из них соберётся components/${slug}/${slug}.html.${withScript ? `\n  3. Повторите поведение React в components/${slug}/${slug}.js и добавьте сценарий в tests/unit/native.test.js.` : ''}
   ${withScript ? 4 : 3}. npm run build && npm test — проверка, что у компонента есть оба варианта.
   ${withScript ? 5 : 4}. npx changeset — minor: «Добавлен ${name} ${n}».`);

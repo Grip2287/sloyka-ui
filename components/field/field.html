@@ -1,0 +1,35 @@
+<!-- Sloyka · Compose, Field, Search, Select, Textarea. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="field.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css">. Поведение: <script src="./compose.js"></script> -->
+
+<!-- Compose · Строка сообщения -->
+<div class="sl-compose">
+  <input class="sl-input" placeholder="Сообщение оператору" aria-label="Сообщение" value=""/>
+  <button class="sl-btn sl-btn--primary sl-btn--icon" type="button" aria-label="Отправить"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+</div>
+
+<!-- Field · Поле -->
+<label class="sl-field"><span class="sl-label" id="sl-id-1">Имя пользователя</span><input class="sl-input" placeholder="Иван Петров" aria-labelledby="sl-id-1" name="name"/></label>
+
+<!-- Field · С подсказкой -->
+<label class="sl-field"><span class="sl-label" id="sl-id-1">Почта</span><input class="sl-input" type="email" aria-labelledby="sl-id-1" aria-describedby="sl-id-2" name="email"/><span class="sl-hint" id="sl-id-2">Для уведомлений</span></label>
+
+<!-- Field · С ошибкой -->
+<label class="sl-field"><span class="sl-label" id="sl-id-1">Пароль</span><input class="sl-input" type="password" aria-labelledby="sl-id-1" aria-describedby="sl-id-3" aria-invalid="true" name="password"/><span class="sl-error" id="sl-id-3">Не короче 8 символов</span></label>
+
+<!-- Search · Поиск -->
+<label class="sl-search"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input class="sl-input" placeholder="Найти объект" aria-label="Поиск"/></label>
+
+<!-- Select · Список -->
+<label class="sl-field">
+  <span class="sl-label" id="sl-id-1">Класс</span>
+  <select class="sl-select" name="kind" aria-labelledby="sl-id-1">
+    <option value="video">Видео</option>
+    <option value="door">Дверь</option>
+  </select>
+</label>
+
+<!-- Textarea · Многострочное поле -->
+<label class="sl-field">
+  <span class="sl-label" id="sl-id-1">Комментарий</span>
+  <textarea class="sl-textarea" name="note" aria-labelledby="sl-id-1"></textarea>
+</label>

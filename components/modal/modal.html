@@ -1,0 +1,19 @@
+<!-- Sloyka · Modal. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="modal.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css">. Поведение: <script src="./modal.js"></script> -->
+
+<!-- Modal · Модальное окно (кнопка + окно) -->
+<button class="sl-btn sl-btn--primary" type="button" data-sl-open="user-modal"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Добавить пользователя</button>
+<dialog class="sl-modal" id="user-modal" aria-labelledby="sl-id-1">
+  <div class="sl-modal__head">
+    <span class="sl-modal__title" id="sl-id-1">Новый пользователь</span>
+    <button class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" type="button" aria-label="Закрыть"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sl-modal__body">
+    <label class="sl-field"><span class="sl-label" id="sl-id-2">Имя пользователя</span><input class="sl-input" aria-labelledby="sl-id-2" name="name"/></label>
+    <label class="sl-field"><span class="sl-label" id="sl-id-3">Почта</span><input class="sl-input" type="email" aria-labelledby="sl-id-3" name="email"/></label>
+  </div>
+  <div class="sl-modal__foot">
+    <button class="sl-btn sl-btn--ghost" type="button" data-sl-close="">Отменить</button>
+    <button class="sl-btn sl-btn--primary">Сохранить</button>
+  </div>
+</dialog>

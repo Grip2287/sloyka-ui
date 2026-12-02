@@ -1,0 +1,47 @@
+/* Sloyka · 30 · выбор даты и периода. Календарь раскрывается под полем в потоке страницы (не обрезается карточкой);
+   на узком месте готовые периоды — строкой сверху. */
+@import "../../index.css";
+@layer sl.components {
+  .sl-date { container-type: inline-size; display: grid; justify-items: start; gap: 6px; min-width: 0; }
+  .sl-date__field { display: flex; justify-self: stretch; align-items: center; gap: 8px; height: var(--sl-h-md); min-width: 0; padding: 0 12px; border: 1px solid var(--sl-border); border-radius: var(--sl-r-sm); background: var(--sl-surface); color: var(--sl-text); font: 500 var(--sl-fs-body)/1 var(--sl-font); text-align: left; box-shadow: var(--sl-shadow-1); cursor: pointer; transition: border-color var(--sl-dur); }
+  .sl-date__field:hover { border-color: var(--sl-border-strong); }
+  .sl-date__field:focus-visible, .sl-date__field[aria-expanded="true"] { border-color: var(--sl-border-strong); outline: 2px solid var(--sl-focus); outline-offset: 1px; }
+  .sl-date__field .sl-ic { color: var(--sl-text-3); }
+  .sl-date__field[aria-invalid="true"], .sl-date__field[aria-invalid="true"]:hover { border-color: var(--sl-crit); }
+  .sl-date--range .sl-date__value { font-variant-numeric: tabular-nums; }
+  .sl-date__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sl-date__value--empty { color: var(--sl-text-3); }
+  .sl-date__pop { display: flex; width: max-content; max-width: 100%; border: 1px solid var(--sl-border-soft); border-radius: var(--sl-r-md); background: var(--sl-surface); box-shadow: var(--sl-shadow-2); overflow: hidden; }
+  .sl-date__pop[hidden] { display: none; }
+  .sl-date__presets { display: grid; align-content: start; gap: 2px; padding: 8px; border-right: 1px solid var(--sl-border-soft); background: var(--sl-surface-2); }
+  .sl-date__presets button { height: var(--sl-h-sm); padding: 0 10px; border: 0; border-radius: var(--sl-r-xs); background: none; color: var(--sl-text-2); font: 500 var(--sl-fs-small)/1 var(--sl-font); text-align: left; white-space: nowrap; cursor: pointer; }
+  .sl-date__presets button:hover { background: var(--sl-surface-hover); color: var(--sl-text); }
+  .sl-date__presets button[aria-pressed="true"] { background: var(--sl-surface); color: var(--sl-text); box-shadow: 0 0 0 1px var(--sl-border); }
+  .sl-date__cal { display: grid; gap: 8px; padding: 12px; }
+  .sl-date__nav { display: flex; align-items: center; justify-content: space-between; }
+  .sl-date__month { font-size: var(--sl-fs-strong); font-weight: 600; }
+  .sl-date__grid { display: grid; grid-template-columns: repeat(7, 34px); row-gap: 2px; font-variant-numeric: tabular-nums; }
+  .sl-date__wd { display: grid; place-items: center; height: 24px; color: var(--sl-text-3); font-size: var(--sl-fs-caption); font-weight: 600; letter-spacing: var(--sl-track-caps); text-transform: uppercase; }
+  .sl-date__d { position: relative; display: grid; height: 34px; padding: 0; border: 0; background: none; color: var(--sl-text); font: 500 var(--sl-fs-small)/1 var(--sl-font); cursor: pointer; }
+  .sl-date__d > span { position: relative; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; margin: auto; border-radius: var(--sl-r-sm); }
+  .sl-date__d:hover > span { background: var(--sl-surface-hover); }
+  .sl-date__d:focus-visible { outline: none; }
+  .sl-date__d:focus-visible > span { outline: 2px solid var(--sl-focus); outline-offset: 1px; }
+  .sl-date__d--out { color: var(--sl-text-3); cursor: default; }
+  .sl-date__d--out:hover > span { background: none; }
+  .sl-date__d--today > span { box-shadow: inset 0 0 0 1px var(--sl-border-strong); }
+  .sl-date__d--in::before { content: ""; position: absolute; inset: 2px 0; background: var(--sl-surface-hover); }
+  .sl-date__d--start::before { left: 50%; }
+  .sl-date__d--end::before { right: 50%; }
+  .sl-date__d--start > span, .sl-date__d--end > span, .sl-date__d--start:hover > span, .sl-date__d--end:hover > span { background: var(--sl-inverse); color: var(--sl-on-inverse); font-weight: 600; }
+  .sl-date__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--sl-border-soft); }
+  .sl-date__hint { color: var(--sl-text-2); font-size: var(--sl-fs-small); }
+  .sl-date__acts { display: flex; gap: 6px; margin-left: auto; }
+  .sl-date__reset, .sl-date__apply { flex: none; }
+  @container (max-width: 520px) {
+    .sl-date__pop { flex-direction: column; width: 100%; }
+    .sl-date__presets { display: flex; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--sl-border-soft); }
+    .sl-date__grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .sl-date__hint { display: none; }
+  }
+}

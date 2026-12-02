@@ -1,0 +1,66 @@
+<!-- Sloyka · Card, Card.Foot, Card.Head, KeyValue. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="card.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css"> -->
+
+<!-- Card · Карточка объекта -->
+<article class="sl-card" data-accent="ok">
+  <div class="sl-card__head">
+    <div class="sl-card__who">
+      <span class="sl-avatar"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5 2v3.9c0 3-2.1 5-5 6.3-2.9-1.3-5-3.3-5-6.3V3.8z"/></svg></span>
+      <div>
+        <div class="sl-card__title">КПП-1</div>
+        <div class="sl-card__sub">ул. Заводская, 12</div>
+      </div>
+    </div>
+  </div>
+  <dl class="sl-kv">
+    <dt>Состояние</dt>
+    <dd><span class="sl-status sl-status--ok">На связи</span></dd>
+    <dt>Камер</dt>
+    <dd>4</dd>
+  </dl>
+  <div class="sl-card__foot">
+    <button class="sl-btn sl-btn--sm">Открыть</button>
+  </div>
+</article>
+
+<!-- Card · Карточка-ссылка -->
+<a href="/objects/1" class="sl-card sl-card--interactive">
+  <div class="sl-card__head">
+    <div>
+      <div class="sl-card__title">Склад</div>
+      <div class="sl-card__sub">Корпус Б</div>
+    </div>
+  </div>
+</a>
+
+<!-- Card.Foot · Низ карточки -->
+<article class="sl-card">
+  <div class="sl-card__head">
+    <div>
+      <div class="sl-card__title">КПП-3</div>
+    </div>
+  </div>
+  <div class="sl-card__foot">
+    <span class="sl-status">Выключен</span>
+    <button class="sl-btn sl-btn--sm">Включить</button>
+  </div>
+</article>
+
+<!-- Card.Head · Шапка карточки -->
+<article class="sl-card">
+  <div class="sl-card__head">
+    <div>
+      <div class="sl-card__title">КПП-2</div>
+      <div class="sl-card__sub">Въезд</div>
+    </div>
+    <span class="sl-tag sl-tag--warn">Медленно</span>
+  </div>
+</article>
+
+<!-- KeyValue · Пары «название — значение» -->
+<dl class="sl-kv">
+  <dt>Адрес</dt>
+  <dd>10.0.0.1</dd>
+  <dt>Порт</dt>
+  <dd>9100</dd>
+</dl>

@@ -1,5 +1,5 @@
 // Товар: правка и создание.
-import { Breadcrumbs, Button, Card, Field, Form, Grid, PageHeader, Select, Stack } from '../../react';
+import { Breadcrumbs, Button, Card, Field, Form, Grid, PageHeader, Select, Stack } from '../../../index';
 import { CATEGORIES, type Product } from './data';
 import { rules, useForm } from './form';
 import { DeleteButton, StockStatus, options } from './parts';

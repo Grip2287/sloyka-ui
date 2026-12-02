@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, fireEvent, cleanup, screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Menu } from '../../../src/react';
+import { Menu } from '../../../index';
 
 afterEach(cleanup);
 

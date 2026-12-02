@@ -8,9 +8,14 @@ const referencesDir = fileURLToPath(new URL('../references', import.meta.url));
 
 const config: StorybookConfig = {
   framework: { name: '@storybook/react-vite', options: {} },
-  stories: ['../src/**/*.stories.tsx'],
+  stories: ['../components/**/*.stories.tsx', '../src/**/*.stories.tsx'],
   core: { disableTelemetry: true },
   // в режиме разработки Storybook сохраняет шаблоны в templates/ и референсы в references/
-  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins || []), templateApiPlugin(templatesDir), referenceApiPlugin(referencesDir)] }),
+  // Button.tsx раньше button.js (скрипт нативного варианта): на Windows регистр в именах файлов не различается.
+  viteFinal: (config) => ({
+    ...config,
+    resolve: { ...config.resolve, extensions: ['.tsx', '.ts', '.mjs', '.js', '.jsx', '.json'] },
+    plugins: [...(config.plugins || []), templateApiPlugin(templatesDir), referenceApiPlugin(referencesDir)],
+  }),
 };
 export default config;

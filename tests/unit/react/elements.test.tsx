@@ -5,8 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import {
   Icon, Button, ButtonGroup, Field, Search, Select, Textarea, Compose,
   Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill,
-} from '../../../src/react';
-import { resetWarnings } from '../../../src/react/core';
+} from '../../../index';
+import { resetWarnings } from '../../../src/core';
 
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => { resetWarnings(); warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); });

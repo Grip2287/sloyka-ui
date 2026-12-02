@@ -1,7 +1,9 @@
 // Страница для проверки без JavaScript: React-компоненты, отрисованные на сервере (renderToStaticMarkup),
 // как их отдаст SSR до гидрации. Пишется в tests/fixtures/.generated/nojs.html перед тестом.
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Shell, Topbar, Nav, List, Group, Row, Disclosure } from '../../src/react';
+// Из собранного пакета (npm run build), как его получит сайт. Из исходников загрузчик Playwright на Windows
+// путает components/segmented/Segmented.tsx и segmented.js (скрипт нативного варианта): регистр в именах не различается.
+import { Shell, Topbar, Nav, List, Group, Row, Disclosure } from '../../dist/index.js';
 
 export function nojsHtml(): string {
   const body = renderToStaticMarkup(

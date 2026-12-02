@@ -50,8 +50,8 @@ const nativeFile = (names) => {
 };
 
 export const PACKAGE_NAMES = ['sloyka', '@grip2287/sloyka'];
-export const PUBLIC_ENTRIES = ['sloyka', 'sloyka/styles.css', 'sloyka/templates/*', 'sloyka/native/*', 'sloyka/check', 'sloyka/eslint', 'sloyka/stylelint', 'sloyka/components.json'];
-const PUBLIC_SUBPATHS = new Set(['styles.css', 'check', 'eslint', 'stylelint', 'components.json', 'package.json']);
+export const PUBLIC_ENTRIES = ['sloyka', 'sloyka/styles.css', 'sloyka/index.css', 'sloyka/components/<папка>/<файл>.css|.html|.js', 'sloyka/templates/*', 'sloyka/native/*', 'sloyka/check', 'sloyka/eslint', 'sloyka/stylelint', 'sloyka/components.json'];
+const PUBLIC_SUBPATHS = new Set(['styles.css', 'index.css', 'check', 'eslint', 'stylelint', 'components.json', 'package.json']);
 
 let manifestCache;
 /** components.json лежит на два уровня выше этого файла и в src/check, и в dist/check. */
@@ -126,6 +126,8 @@ export function deepImportMessage(spec) {
   if (!pkg) return null;
   const sub = s.slice(pkg.length + 1);
   if (s === pkg || PUBLIC_SUBPATHS.has(sub) || /^(templates|native)\/[^/]+$/.test(sub)) return null;
+  // один компонент: его CSS (сам подключает основу), нативная разметка и скрипт; React-исходники закрыты
+  if (/^components\/[\w-]+\/[\w-]+\.(css|html|js)$/.test(sub)) return null;
   return `Импорт '${spec}' закрыт. Используйте публичные входы: ${PUBLIC_ENTRIES.join(', ')}.`;
 }
 

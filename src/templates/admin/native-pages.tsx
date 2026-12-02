@@ -1,7 +1,7 @@
 // Страницы нативного шаблона (HTML + CSS): те же React-компоненты, отрисованные в HTML при сборке
 // (scripts/gen-templates.js). В пакет как React-исходник не попадает.
 import type { ReactNode } from 'react';
-import { ThemeProvider } from '../../react';
+import { ThemeProvider } from '../../../index';
 import { createDemoData } from './data';
 import { AdminLayout } from './AdminLayout';
 import { LoginPage } from './LoginPage';

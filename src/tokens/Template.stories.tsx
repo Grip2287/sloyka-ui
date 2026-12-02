@@ -1,7 +1,7 @@
 // «Мой шаблон»: все примерки в одном месте — поправить, удалить, посмотреть вживую,
 // скопировать CSS или сохранить в библиотеку как «Шаблон 1», «Шаблон 2»…
 import { useEffect, useRef, useState } from 'react';
-import { Icon, useToast } from '../react';
+import { Icon, useToast } from '../../index';
 import { COMPONENTS, THEME_DEFAULTS, themeCSS, componentCSS, templateCSS, slugify, loadDraft, saveDraft } from '../../.storybook/template-store.js';
 import { Sample } from '../../.storybook/sample';
 

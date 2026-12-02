@@ -1,6 +1,6 @@
 // «Все шаблоны»: галерея сохранённых шаблонов с мини-превью в обеих темах.
 import { useCallback, useEffect, useState } from 'react';
-import { Icon, useToast } from '../react';
+import { Icon, useToast } from '../../index';
 import { COMPONENTS, themeCSS, componentCSS, templateCSS, saveDraft } from '../../.storybook/template-store.js';
 
 const HIDE = { table: { disable: true } };

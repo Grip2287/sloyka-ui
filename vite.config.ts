@@ -11,12 +11,16 @@ export default defineConfig(({ command }) => {
 
 const config = {
   plugins: [react(), preserveDirectives()],
+  // В папке компонента рядом лежат Button.tsx и button.js (скрипт нативного варианта). На Windows регистр в именах
+  // не различается, поэтому импорт без расширения сначала ищет .tsx/.ts.
+  resolve: { extensions: ['.tsx', '.ts', '.mjs', '.js', '.jsx', '.json'] },
   build: {
     emptyOutDir: false,
-    lib: { entry: 'src/react/index.ts', formats: ['es'] },
+    lib: { entry: 'index.ts', formats: ['es'] },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
-      output: { preserveModules: true, preserveModulesRoot: 'src/react', entryFileNames: '[name].js' },
+      // Модули лежат в components/<имя>/ и src/: в dist те же пути (dist/components/…, dist/src/core/…).
+      output: { preserveModules: true, preserveModulesRoot: '.', entryFileNames: '[name].js' },
     },
   },
 };

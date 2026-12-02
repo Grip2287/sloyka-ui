@@ -2,7 +2,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup, act } from '@testing-library/react';
 import { useEffect } from 'react';
-import { Modal, ToastProvider, useToast, Button, Field, Confirm } from '../../../src/react';
+import { Modal, ToastProvider, useToast, Button, Field, Confirm } from '../../../index';
 import { StaticModal, StaticToast, StaticConfirm } from '../../../.storybook/static';
 
 afterEach(cleanup);

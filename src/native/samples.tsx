@@ -11,9 +11,9 @@ import {
   Tabs, Breadcrumbs, Pagination, Spinner, Skeleton, DatePicker, Confirm, CodeBlock, Secret, Command, FileList, Timeline,
   Header,
   Footer,
-} from '../react';
-import { DAYS, NET, HOURS, CPU, EVENTS, DATES, DEVICES, STORAGE } from '../components/chart/demo';
-import { themeScriptSource } from '../react/components/theme/ThemeScript';
+} from '../../index';
+import { DAYS, NET, HOURS, CPU, EVENTS, DATES, DEVICES, STORAGE } from '../../components/chart/demo';
+import { themeScriptSource } from '../../components/theme/ThemeScript';
 
 /** Для генератора: иконки для скриптов (`__SL_ICON_<имя>__`) и текст theme-head.js. */
 export { Icon, themeScriptSource };
@@ -27,10 +27,12 @@ export interface NativeSample {
 }
 
 export interface NativeScript {
-  /** Файл в src/native/scripts/ и в пакете sloyka/native/. */
+  /** Файл в components/<папка>/ и в пакете sloyka/native/. */
   file: string;
   /** Что делает скрипт и какие атрибуты и события у него есть. */
   about: string;
+  /** Скрипты других компонентов, без которых этот не работает (подключать раньше). */
+  needs?: string[];
 }
 
 const noop = () => {};
@@ -84,7 +86,7 @@ export const SCRIPTS: Record<string, NativeScript> = {
   Header: { file: 'header.js', about: 'Кнопка «Меню» на телефоне показывает и прячет разделы шапки (атрибут `data-open` на `.sl-header`, `aria-expanded` на кнопке). Esc и переход по разделу закрывают меню.' },
   Breadcrumbs: { file: 'breadcrumbs.js', about: 'Кнопка «…» на узком месте раскрывает весь путь (класс `is-open` на `.sl-crumbs`).' },
   DatePicker: { file: 'date-picker.js', about: 'Поле открывает календарь, Esc и щелчок снаружи закрывают. Листание месяцев, выбор дня стрелками, готовые периоды. Одна дата выбирается щелчком, период — двумя щелчками и «Применить». Сегодняшний день — атрибут `data-today` у `.sl-date` (без него — текущая дата). Событие `change` на `.sl-date`: `detail.value` — строка «ГГГГ-ММ-ДД» или `{ from, to }`; скрытые поля формы обновляются.' },
-  Confirm: { file: 'confirm.js', about: 'Работает вместе с `modal.js`: тот открывает окно кнопкой `data-sl-open` и закрывает. Поле с `data-sl-require` включает главную кнопку, когда введён нужный текст. Главная кнопка шлёт событие `sl-confirm` на `<dialog>` и закрывает окно.' },
+  Confirm: { file: 'confirm.js', needs: ['modal.js'], about: 'Работает вместе с `modal.js`: тот открывает окно кнопкой `data-sl-open` и закрывает. Поле с `data-sl-require` включает главную кнопку, когда введён нужный текст. Главная кнопка шлёт событие `sl-confirm` на `<dialog>` и закрывает окно.' },
   CodeBlock: { file: 'code.js', about: 'Кнопка `data-sl-copy` копирует код, команду или секрет и на 1,5 с показывает «Скопировано». Кнопка `data-sl-reveal` показывает и прячет секрет (значение — в `data-value`).' },
   Secret: { file: 'code.js', about: 'Кнопка «Показать» открывает и прячет значение (`data-value`), вторая кнопка копирует его. См. CodeBlock.' },
   Command: { file: 'code.js', about: 'Кнопка копирует команду. См. CodeBlock.' },

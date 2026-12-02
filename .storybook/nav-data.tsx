@@ -1,6 +1,6 @@
 // Структура бокового меню для прототипа (разделы как в админке, без названий исходной системы).
 import { Fragment } from 'react';
-import { Nav, type IconName } from '../src/react';
+import { Nav, type IconName } from '../index';
 
 type NavRow = [id: string, icon: IconName, label: string, count?: number];
 export const SL_NAV: [section: string, items: NavRow[]][] = [
