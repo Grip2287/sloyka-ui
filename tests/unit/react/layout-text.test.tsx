@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, fireEvent } from '@testing-library/react';
-import { Text, Stack, Grid, Page, Link, Image, Form } from '../../../src/react';
-import { resetWarnings } from '../../../src/react/core';
+import { Text, Stack, Grid, Page, Link, Image, Form } from '../../../index';
+import { resetWarnings } from '../../../src/core';
 
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => { resetWarnings(); warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); });

@@ -1,6 +1,6 @@
 // Каркас админки: верхняя панель, боковое меню, рабочая область и подвал.
 import type { ReactNode } from 'react';
-import { Button, Footer, Nav, Shell, ThemeToggle, Topbar } from '../../react';
+import { Button, Footer, Nav, Shell, ThemeToggle, Topbar } from '../../../index';
 import { to } from './routes';
 
 export const BRAND = { mark: 'S', name: 'SLOYKA' };

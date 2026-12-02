@@ -1,0 +1,172 @@
+/* Sloyka · index.css — основа, которую используют все компоненты:
+   порядок слоёв, шрифт Inter, токены (цвета светлой и тёмной темы, размеры), сброс и базовые стили.
+   Каждый components/<имя>/<имя>.css начинается с @import "../../index.css" и дописывает свои правила;
+   в общем dist/styles.css основа попадает один раз. Цвета и размеры меняются здесь — компоненты берут всё из токенов. */
+@layer sl.reset, sl.tokens, sl.base, sl.components;
+
+/* Inter (OFL 1.1), латиница + кириллица */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/inter-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(fonts/inter-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/inter-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2190-21FF; }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2190-21FF; }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/inter-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2190-21FF; }
+
+/* Цвета тем. Тема ставится атрибутом data-theme на любом предке; без него — по системе. */
+@layer sl.tokens {
+:root, [data-theme="light"] {
+  --sl-bg:            #e9ebee;
+  --sl-bg-sunken:     #f3f4f6;
+  --sl-surface:       #ffffff;
+  --sl-surface-2:     #f6f7f8;
+  --sl-surface-hover: #eef0f2;
+  --sl-rail:          #d9dde2;
+  --sl-text:          #15171b;
+  --sl-text-2:        #4b515a;
+  --sl-text-3:        #596069;
+  --sl-border:        #d7dbe0;
+  --sl-border-soft:   #e6e8eb;
+  --sl-border-strong: #878e98;
+  --sl-inverse:       #16181c;
+  --sl-on-inverse:    #ffffff;
+  --sl-focus:         #16181c;
+  --sl-ok:            #287740;
+  --sl-ok-bg:         #e8f4ec;
+  --sl-warn:          #905a0c;
+  --sl-warn-bg:       #fbf1e2;
+  --sl-crit:          #bc352b;
+  --sl-crit-bg:       #fbeae8;
+  --sl-on-crit:       #ffffff;
+  --sl-off:           #63686f;
+  /* серии графиков: порядок важен — соседние цвета различимы и при нарушениях цветового зрения */
+  --sl-viz-1:         #2a78d6;
+  --sl-viz-2:         #eb6834;
+  --sl-viz-3:         #1baf7a;
+  --sl-shadow-1:      0 1px 2px rgba(20, 24, 30, .06);
+  --sl-shadow-2:      0 6px 20px rgba(20, 24, 30, .12), 0 1px 3px rgba(20, 24, 30, .08);
+  --sl-backdrop:      rgba(20, 24, 30, .45);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --sl-bg:            #0c0e11;
+  --sl-bg-sunken:     #0f1115;
+  --sl-surface:       #15181c;
+  --sl-surface-2:     #1a1d22;
+  --sl-surface-hover: #21252b;
+  --sl-rail:          #111317;
+  --sl-text:          #eef0f2;
+  --sl-text-2:        #b4bac2;
+  --sl-text-3:        #8d949e;
+  --sl-border:        #2a2e35;
+  --sl-border-soft:   #20242a;
+  --sl-border-strong: #6a717c;
+  --sl-inverse:       #eef0f2;
+  --sl-on-inverse:    #0c0e11;
+  --sl-focus:         #eef0f2;
+  --sl-ok:            #5cc27f;
+  --sl-ok-bg:         #142419;
+  --sl-warn:          #e2a33f;
+  --sl-warn-bg:       #2a2214;
+  --sl-crit:          #ec6a5f;
+  --sl-crit-bg:       #2c1715;
+  --sl-on-crit:       #0c0e11;
+  --sl-off:           #828891;
+  --sl-viz-1:         #3987e5;
+  --sl-viz-2:         #d95926;
+  --sl-viz-3:         #199e70;
+  --sl-shadow-1:      0 1px 2px rgba(0, 0, 0, .3);
+  --sl-shadow-2:      0 10px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
+  --sl-backdrop:      rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sl-bg:            #0c0e11;
+    --sl-bg-sunken:     #0f1115;
+    --sl-surface:       #15181c;
+    --sl-surface-2:     #1a1d22;
+    --sl-surface-hover: #21252b;
+    --sl-rail:          #111317;
+    --sl-text:          #eef0f2;
+    --sl-text-2:        #b4bac2;
+    --sl-text-3:        #8d949e;
+    --sl-border:        #2a2e35;
+    --sl-border-soft:   #20242a;
+    --sl-border-strong: #6a717c;
+    --sl-inverse:       #eef0f2;
+    --sl-on-inverse:    #0c0e11;
+    --sl-focus:         #eef0f2;
+    --sl-ok:            #5cc27f;
+    --sl-ok-bg:         #142419;
+    --sl-warn:          #e2a33f;
+    --sl-warn-bg:       #2a2214;
+    --sl-crit:          #ec6a5f;
+    --sl-crit-bg:       #2c1715;
+    --sl-on-crit:       #0c0e11;
+    --sl-off:           #828891;
+    --sl-viz-1:         #3987e5;
+    --sl-viz-2:         #d95926;
+    --sl-viz-3:         #199e70;
+    --sl-shadow-1:      0 1px 2px rgba(0, 0, 0, .3);
+    --sl-shadow-2:      0 10px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
+    --sl-backdrop:      rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+}
+
+/* Размеры, отступы, радиусы, высоты, анимации. */
+@layer sl.tokens {
+:root {
+  --sl-font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --sl-font-mono: ui-monospace, "Cascadia Mono", Consolas, "JetBrains Mono", monospace;
+  /* размеры: панель плотная, но не мельче 11px */
+  --sl-fs-caption: 11px;   /* подписи капсом */
+  --sl-fs-small:   12px;
+  --sl-fs-body:    13px;
+  --sl-fs-strong:  14px;
+  --sl-fs-title:   16px;   /* заголовок окна/страницы капсом */
+  --sl-fs-h1:      20px;
+  --sl-track-caps: .08em;
+  /* отступы — сетка 4px */
+  --sl-1: 4px; --sl-2: 8px; --sl-3: 12px; --sl-4: 16px; --sl-5: 20px; --sl-6: 24px; --sl-8: 32px;
+  /* «обтекаемость»: было 2–4px */
+  --sl-r-xs: 5px;    /* теги, бейджи */
+  --sl-r-sm: 7px;    /* кнопки, поля */
+  --sl-r-md: 10px;   /* карточки, меню */
+  --sl-r-lg: 14px;   /* окна, панели, модалки */
+  --sl-r-full: 999px;
+  /* высоты контролов */
+  --sl-h-sm: 28px; --sl-h-md: 34px; --sl-h-lg: 40px;
+  --sl-dur: .16s; --sl-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (max-width: 767px) {
+  :root { --sl-fs-caption: 12px; --sl-fs-small: 13px; --sl-fs-body: 14px; --sl-fs-strong: 15px; --sl-h-md: 40px; --sl-h-sm: 34px; }
+}
+}
+
+@layer sl.reset {
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(button, input, select, textarea) { font: inherit; color: inherit; }
+  :where(h1, h2, h3, h4, p, dl, dd, figure) { margin: 0; }
+  :where(img, svg, video) { display: block; max-width: 100%; }
+  /* hidden всегда прячет: компоненты задают display, а нативные скрипты и свой JS прячут элементы атрибутом hidden.
+     !important в первом слое сильнее любого display из следующих слоёв и стилей сайта. */
+  [hidden]:not([hidden="until-found"]) { display: none !important; }
+}
+
+@layer sl.base {
+  /* База действует на всю страницу, даже без класса и без атрибута темы */
+  :where(:root, .sl-root, [data-theme]) { font-family: var(--sl-font); font-size: var(--sl-fs-body); line-height: 1.4; color: var(--sl-text); -webkit-font-smoothing: antialiased; }
+  :where(body) { margin: 0; background: var(--sl-bg); }
+  /* Блок со своей темой рисует свой фон, иначе светлый текст окажется на светлом фоне страницы */
+  :where([data-theme]:not(html)) { background: var(--sl-bg); color: var(--sl-text); }
+  .sl-ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .sl-caps { font-size: var(--sl-fs-caption); font-weight: 600; letter-spacing: var(--sl-track-caps); text-transform: uppercase; color: var(--sl-text-3); }
+  .sl-muted { color: var(--sl-text-3); }
+  :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--sl-focus); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+}

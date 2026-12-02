@@ -29,7 +29,12 @@
     "templates",
     "agents",
     "docs/GUIDE.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "index.css",
+    "fonts",
+    "components",
+    "!components/**/*.tsx",
+    "!components/**/*.ts"
   ],
   "main": "./dist/index.js",
   "exports": {
@@ -38,6 +43,8 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./index.css": "./index.css",
+    "./components/*": "./components/*",
     "./templates/*": "./templates/*",
     "./native/*": "./native/*",
     "./check": {

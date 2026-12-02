@@ -1,16 +1,37 @@
 // Нативные компоненты (HTML + CSS): разметка получается из React-компонентов через renderToStaticMarkup,
 // поэтому она всегда совпадает с React. Запускается из `npm run build` после gen-manifest.
-//   native/<компонент>.html      — готовые фрагменты по вариантам
-//   native/<скрипт>.js           — скрипты компонентов с поведением (из src/native/scripts/)
+//   components/<папка>/<папка>.html — фрагменты всех компонентов папки, рядом с их CSS, React и скриптом
+//   native/<компонент>.html      — те же фрагменты по одному компоненту (прежние пути, для совместимости)
+//   native/<скрипт>.js           — копии скриптов поведения из components/<папка>/<скрипт>.js
 //   native/components.json       — то же для программ
 //   agents/native-components.md  — справочник для ИИ-агентов
 import { build } from 'esbuild';
-import { mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve, join } from 'node:path';
 
 export { slug, normalizeIds, formatHtml } from '../src/native/format.js';
 import { normalizeIds, formatHtml, slug } from '../src/native/format.js';
+
+/** Папка каждого компонента: где лежит его defineMeta (`name: 'Button'` в components/button/Button.tsx). */
+export function componentFolders(root = process.cwd()) {
+  const dir = resolve(root, 'components');
+  const map = {};
+  for (const d of readdirSync(dir)) {
+    for (const f of readdirSync(join(dir, d)).filter((f) => /\.tsx?$/.test(f) && !f.includes('.stories.'))) {
+      for (const m of readFileSync(join(dir, d, f), 'utf8').matchAll(/\bname: '([A-Z][\w.]*)'/g)) map[m[1]] ??= d;
+    }
+  }
+  return map;
+}
+
+/** Скрипты поведения: components/<папка>/<имя>.js. */
+export function scriptFiles(root = process.cwd()) {
+  const dir = resolve(root, 'components');
+  const out = {};
+  for (const d of readdirSync(dir)) for (const f of readdirSync(join(dir, d)).filter((f) => f.endsWith('.js'))) out[f] = join(dir, d, f);
+  return out;
+}
 
 export async function generate({ root = process.cwd(), write = true } = {}) {
   const out = resolve(root, 'node_modules/.cache', `sloyka-native-${process.pid}-${Date.now()}.mjs`);
@@ -23,11 +44,11 @@ export async function generate({ root = process.cwd(), write = true } = {}) {
   const { createRequire } = await import('node:module');
   const req = createRequire(resolve(root, 'package.json'));
   const { renderToStaticMarkup } = req('react-dom/server');
-  const { SAMPLES, SCRIPTS, Icon, themeScriptSource } = await import(pathToFileURL(out).href);
-  const { createElement } = req('react');
+  const { SAMPLES, SCRIPTS, themeScriptSource } = await import(pathToFileURL(out).href);
   rmSync(out, { force: true });
 
   const manifest = JSON.parse(readFileSync(resolve(root, 'components.json'), 'utf8'));
+  const folders = componentFolders(root);
   const result = [];
   for (const [name, meta] of Object.entries(manifest.components)) {
     const samples = SAMPLES[name];
@@ -37,7 +58,9 @@ export async function generate({ root = process.cwd(), write = true } = {}) {
     const raw = normalizeIds(samples.map((s) => (s.post ? s.post(renderToStaticMarkup(s.node)) : renderToStaticMarkup(s.node))).join(SEP)).split(SEP);
     const items = samples.map((s, i) => ({ title: s.title, html: formatHtml(raw[i]) }));
     const script = SCRIPTS[name];
-    result.push({ name, n: meta.n, group: meta.group, file: `${slug(name)}.html`, script: script?.file, scriptAbout: script?.about, samples: items });
+    const folder = folders[name];
+    if (!folder) throw new Error(`Sloyka native: не нашёл папку компонента ${name} в components/`);
+    result.push({ name, n: meta.n, group: meta.group, folder, file: `${slug(name)}.html`, script: script?.file, scriptNeeds: script?.needs, scriptAbout: script?.about, samples: items });
   }
 
   if (write) {
@@ -49,13 +72,9 @@ export async function generate({ root = process.cwd(), write = true } = {}) {
         `<!-- Стили: <link rel="stylesheet" href="…/sloyka/dist/styles.css">${c.script ? `. Поведение: <script src="…/sloyka/native/${c.script}"></script>` : ''} -->\n`;
       writeFileSync(join(dir, c.file), head + c.samples.map((s) => `\n<!-- ${s.title} -->\n${s.html}\n`).join(''));
     }
-    const scriptsDir = resolve(root, 'src/native/scripts');
-    // Иконки в скриптах — та же разметка, что у <Icon>: метки __SL_ICON_<имя>__ заменяются при сборке.
-    const icon = (name) => renderToStaticMarkup(createElement(Icon, { name }));
-    for (const f of readdirSync(scriptsDir).filter((f) => f.endsWith('.js'))) {
-      const src = readFileSync(join(scriptsDir, f), 'utf8').replace(/__SL_ICON_([a-z-]+)__/g, (_, n) => icon(n).replace(/'/g, "\'"));
-      writeFileSync(join(dir, f), src);
-    }
+    // Скрипты лежат в папках компонентов; в native/ — их копии по прежним путям.
+    for (const [f, file] of Object.entries(scriptFiles(root))) writeFileSync(join(dir, f), readFileSync(file, 'utf8'));
+    for (const [folder, html] of Object.entries(folderHtml(result, root))) writeFileSync(resolve(root, 'components', folder, `${folder}.html`), html);
     writeFileSync(join(dir, 'theme-head.js'), `/* Sloyka · 00 · ThemeScript — ставится в <head> до стилей: тема применяется до первой отрисовки, без мигания. */
 ${themeScriptSource()};
 `);
@@ -64,6 +83,28 @@ ${themeScriptSource()};
     writeFileSync(resolve(root, 'agents/native-components.md'), renderMd(result, manifest.version));
   }
   return result;
+}
+
+/** components/<папка>/<папка>.html: фрагменты всех компонентов папки — рядом с её CSS, React и скриптом. */
+export function folderHtml(result, root = process.cwd()) {
+  const by = {};
+  for (const c of result) (by[c.folder] ??= []).push(c);
+  const scripts = scriptFiles(root);
+  // Свой скрипт — './x.js', чужой (окну подтверждения нужен modal.js) — '../modal/modal.js'.
+  const scriptPath = (folder, f) => {
+    const owner = scripts[f] ? scripts[f].split(/[\\/]/).slice(-2, -1)[0] : folder;
+    return owner === folder ? `./${f}` : `../${owner}/${f}`;
+  };
+  const out = {};
+  for (const [folder, list] of Object.entries(by)) {
+    const css = existsSync(resolve(root, 'components', folder, `${folder}.css`));
+    const own = [...new Set(list.flatMap((c) => [...(c.scriptNeeds ?? []), ...(c.script ? [c.script] : [])]))];
+    const head = `<!-- Sloyka · ${list.map((c) => c.name).join(', ')}. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->\n` +
+      `<!-- Стили: ${css ? `<link rel="stylesheet" href="${folder}.css"> (сам подключает ../../index.css) или ` : ''}<link rel="stylesheet" href="…/sloyka/dist/styles.css">` +
+      (own.length ? `. Поведение: ${own.map((f) => `<script src="${scriptPath(folder, f)}"></script>`).join(' ')}` : '') + ' -->\n';
+    out[folder] = head + list.map((c) => c.samples.map((s) => `\n<!-- ${c.name} · ${s.title} -->\n${s.html}\n`).join('')).join('');
+  }
+  return out;
 }
 
 function renderMd(list, version) {

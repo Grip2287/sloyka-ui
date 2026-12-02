@@ -1,0 +1,71 @@
+<!-- Sloyka · FileList, FileList.Item. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="file-list.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css"> -->
+
+<!-- FileList · Список файлов -->
+<div class="sl-files">
+  <div class="sl-files__head">
+    <span><b>4 файла</b> · 186 МБ</span>
+    <button class="sl-btn sl-btn--ghost sl-btn--sm">Очистить готовые</button>
+  </div>
+  <ul class="sl-files__list">
+    <li class="sl-file sl-file--done">
+      <span class="sl-file__ic" aria-hidden="true"><span class="sl-file__ext">PDF</span></span>
+      <div class="sl-file__body">
+        <div class="sl-file__name">Акт приёмки КПП-1.pdf</div>
+        <div class="sl-file__meta"><span>2,4 МБ</span><span class="sl-status sl-status--ok">Загружен</span></div>
+      </div>
+      <div class="sl-file__acts">
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" aria-label="Удалить Акт приёмки КПП-1.pdf"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </li>
+    <li class="sl-file sl-file--uploading">
+      <span class="sl-file__ic" aria-hidden="true"><span class="sl-file__ext">MP4</span></span>
+      <div class="sl-file__body">
+        <div class="sl-file__name">Запись камеры 3.mp4</div>
+        <div class="sl-file__meta"><span>52%</span><span>162 МБ</span><span>осталось ~20 с</span></div>
+      </div>
+      <div class="sl-file__acts">
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm">Отменить</button>
+      </div>
+      <div class="sl-file__bar" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Загрузка Запись камеры 3.mp4"><i style="width:52%"></i></div>
+    </li>
+    <li class="sl-file sl-file--error">
+      <span class="sl-file__ic" aria-hidden="true"><span class="sl-file__ext">XLSX</span></span>
+      <div class="sl-file__body">
+        <div class="sl-file__name">Список сотрудников.xlsx</div>
+        <div class="sl-file__meta"><span>Не загрузился: связь прервалась</span></div>
+      </div>
+      <div class="sl-file__acts">
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm">Повторить</button>
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" aria-label="Удалить Список сотрудников.xlsx"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </li>
+    <li class="sl-file">
+      <span class="sl-file__ic" aria-hidden="true"><span class="sl-file__ext">JPG</span></span>
+      <div class="sl-file__body">
+        <div class="sl-file__name">план-этажа.jpg</div>
+        <div class="sl-file__meta"><span>1,1 МБ</span><span>В очереди</span></div>
+      </div>
+      <div class="sl-file__acts">
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm sl-btn--icon" aria-label="Удалить план-этажа.jpg"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- FileList.Item · Файл загружается -->
+<div class="sl-files">
+  <ul class="sl-files__list">
+    <li class="sl-file sl-file--uploading">
+      <span class="sl-file__ic" aria-hidden="true"><span class="sl-file__ext">MP4</span></span>
+      <div class="sl-file__body">
+        <div class="sl-file__name">Запись камеры 3.mp4</div>
+        <div class="sl-file__meta"><span>52%</span><span>162 МБ</span></div>
+      </div>
+      <div class="sl-file__acts">
+        <button type="button" class="sl-btn sl-btn--ghost sl-btn--sm">Отменить</button>
+      </div>
+      <div class="sl-file__bar" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100" aria-label="Загрузка Запись камеры 3.mp4"><i style="width:52%"></i></div>
+    </li>
+  </ul>
+</div>

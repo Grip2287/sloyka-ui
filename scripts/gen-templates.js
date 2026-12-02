@@ -95,7 +95,7 @@ ${scripts.map((f) => `<script src="../../${f}"></script>`).join('\n')}
     rmSync(resolve(root, 'templates/admin'), { recursive: true, force: true });
     mkdirSync(reactDir, { recursive: true });
     for (const f of readdirSync(src).filter((f) => /\.tsx?$/.test(f) && f !== 'native-pages.tsx' && !f.endsWith('.stories.tsx'))) {
-      writeFileSync(join(reactDir, f), readFileSync(join(src, f), 'utf8').replace(/from '\.\.\/\.\.\/react'/g, "from 'sloyka'"));
+      writeFileSync(join(reactDir, f), readFileSync(join(src, f), 'utf8').replace(/from '\.\.\/\.\.\/\.\.\/index'/g, "from 'sloyka'"));
     }
     writeFileSync(join(reactDir, 'main.tsx'), `// Точка входа: подключите в index.html как <script type="module" src="/src/main.tsx">.
 import { StrictMode } from 'react';

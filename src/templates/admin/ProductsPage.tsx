@@ -1,5 +1,5 @@
 // «Товары»: поиск, категория, сортировка, таблица и страницы.
-import { Button, Link, PageHeader, Search, Select, Stack, Table, Tag, Text, Toolbar } from '../../react';
+import { Button, Link, PageHeader, Search, Select, Stack, Table, Tag, Text, Toolbar } from '../../../index';
 import { CATEGORIES, money, type AdminData } from './data';
 import { queryList, useListState } from './list';
 import { ListPager, StockStatus, options } from './parts';

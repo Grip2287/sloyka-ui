@@ -1,0 +1,17 @@
+/* Sloyka · 32 · код, секрет, команда. Моноширинный шрифт — токен --sl-font-mono. */
+@import "../../index.css";
+@layer sl.components {
+  .sl-code { min-width: 0; border: 1px solid var(--sl-border-soft); border-radius: var(--sl-r-md); background: var(--sl-bg-sunken); overflow: hidden; }
+  .sl-code__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 12px; border-bottom: 1px solid var(--sl-border-soft); background: var(--sl-surface-2); }
+  .sl-code__name { overflow: hidden; color: var(--sl-text-3); font-size: var(--sl-fs-caption); font-weight: 600; letter-spacing: var(--sl-track-caps); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+  .sl-code__pre { margin: 0; padding: 12px 14px; overflow-x: auto; color: var(--sl-text); font: 12.5px/1.65 var(--sl-font-mono); counter-reset: sl-ln; }
+  .sl-code__pre code { font: inherit; }
+  .sl-code__line { display: block; min-height: 1.65em; }
+  .sl-code__pre--ln .sl-code__line::before { content: counter(sl-ln); counter-increment: sl-ln; display: inline-block; width: 2ch; margin-right: 14px; color: var(--sl-text-3); text-align: right; user-select: none; }
+  .sl-copy.is-done { color: var(--sl-ok); }
+  .sl-secret { display: flex; align-items: center; gap: 4px; min-width: 0; height: var(--sl-h-md); padding: 0 4px 0 12px; border: 1px solid var(--sl-border); border-radius: var(--sl-r-sm); background: var(--sl-bg-sunken); }
+  .sl-secret__value { flex: 1; min-width: 0; overflow: hidden; color: var(--sl-text); font: 12.5px/1 var(--sl-font-mono); text-overflow: ellipsis; white-space: nowrap; }
+  .sl-cmd { display: flex; align-items: center; gap: 8px; min-width: 0; height: var(--sl-h-md); padding: 0 4px 0 12px; border: 1px solid var(--sl-border-soft); border-radius: var(--sl-r-sm); background: var(--sl-bg-sunken); }
+  .sl-cmd code { flex: 1; min-width: 0; overflow-x: auto; color: var(--sl-text); font: 12.5px/1 var(--sl-font-mono); white-space: nowrap; scrollbar-width: none; }
+  .sl-cmd code::before { content: "$ "; color: var(--sl-text-3); }
+}

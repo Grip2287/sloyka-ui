@@ -1,0 +1,35 @@
+<!-- Sloyka · Group, List, Row. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="list.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css">. Поведение: <script src="./group.js"></script> -->
+
+<!-- Group · Свёрнутая группа -->
+<div class="sl-list">
+  <div class="sl-group" data-collapsed="">
+    <button class="sl-group__head" type="button" aria-expanded="false"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>Двери<span class="sl-count">1</span></button>
+    <div class="sl-row">
+      <div class="sl-row__main"><span class="sl-row__title">Вход А</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- List · Список с группой -->
+<div class="sl-list">
+  <div class="sl-group">
+    <button class="sl-group__head" type="button" aria-expanded="true"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>Камеры<span class="sl-count sl-count--solid">2</span></button>
+    <a href="/cam/1" class="sl-row">
+      <div class="sl-row__main"><span class="sl-row__title">КПП-1</span><span class="sl-status sl-status--ok">На связи</span></div>
+      <svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+    </a>
+    <a href="/cam/2" class="sl-row" aria-current="true">
+      <div class="sl-row__main"><span class="sl-row__title">КПП-2</span><span class="sl-status sl-status--crit">Нет связи</span></div>
+      <svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- Row · Строка-ссылка -->
+<div class="sl-list">
+  <a href="/cam/1" class="sl-row">
+    <div class="sl-row__main"><span class="sl-row__title">КПП-1</span><span class="sl-pill"><span class="sl-status sl-status--ok">Норма</span></span></div>
+    <svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+  </a>
+</div>

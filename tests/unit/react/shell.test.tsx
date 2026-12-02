@@ -6,8 +6,8 @@ import {
   Icon, Button, Field, Search, Select, Chip, Count, Compose, Status, Text, Switch, Card,
   PageHeader, Toolbar, Topbar, StatusBar, DockButton, Menu, Picker, Tile, Window, Modal,
   ToastProvider, useToast, Tooltip, Login, Nav, Shell, Page, ThemeProvider, ThemeToggle, ThemeScript, useTheme,
-} from '../../../src/react';
-import { resetWarnings } from '../../../src/react/core';
+} from '../../../index';
+import { resetWarnings } from '../../../src/core';
 
 let warn: ReturnType<typeof vi.spyOn>;
 beforeEach(() => { resetWarnings(); warn = vi.spyOn(console, 'warn').mockImplementation(() => {}); });

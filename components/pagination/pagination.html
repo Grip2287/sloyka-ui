@@ -1,0 +1,43 @@
+<!-- Sloyka · Pagination. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="pagination.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css"> -->
+
+<!-- Pagination · Пагинация ссылками -->
+<nav class="sl-pager" aria-label="Страницы">
+  <div class="sl-pager__info">Показано <b>101–120</b> из <b>312</b></div>
+  <div class="sl-pager__pages">
+    <a href="?page=5" class="sl-pager__btn sl-pager__arrow" aria-label="Предыдущая страница"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4"/></svg></a>
+    <a href="?page=1" class="sl-pager__btn" aria-label="Страница 1">1</a>
+    <span class="sl-pager__gap" aria-hidden="true">…</span>
+    <a href="?page=5" class="sl-pager__btn" aria-label="Страница 5">5</a>
+    <span class="sl-pager__btn" aria-current="page">6</span>
+    <a href="?page=7" class="sl-pager__btn" aria-label="Страница 7">7</a>
+    <span class="sl-pager__gap" aria-hidden="true">…</span>
+    <a href="?page=16" class="sl-pager__btn" aria-label="Страница 16">16</a>
+    <span class="sl-pager__compact">6 / 16</span>
+    <a href="?page=7" class="sl-pager__btn sl-pager__arrow" aria-label="Следующая страница"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></a>
+  </div>
+</nav>
+
+<!-- Pagination · Пагинация с выбором «по 20» -->
+<nav class="sl-pager" aria-label="Страницы">
+  <div class="sl-pager__info">Показано <b>1–20</b> из <b>312</b></div>
+  <div class="sl-pager__pages">
+    <button type="button" class="sl-pager__btn sl-pager__arrow" disabled="" aria-label="Предыдущая страница"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l-4 4 4 4"/></svg></button>
+    <span class="sl-pager__btn" aria-current="page">1</span>
+    <button type="button" class="sl-pager__btn" aria-label="Страница 2">2</button>
+    <button type="button" class="sl-pager__btn" aria-label="Страница 3">3</button>
+    <button type="button" class="sl-pager__btn" aria-label="Страница 4">4</button>
+    <span class="sl-pager__gap" aria-hidden="true">…</span>
+    <button type="button" class="sl-pager__btn" aria-label="Страница 16">16</button>
+    <span class="sl-pager__compact">1 / 16</span>
+    <button type="button" class="sl-pager__btn sl-pager__arrow" aria-label="Следующая страница"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></button>
+  </div>
+  <label class="sl-pager__size">
+    По
+    <select class="sl-select" aria-label="Записей на странице">
+      <option value="10">10</option>
+      <option value="20" selected="">20</option>
+      <option value="50">50</option>
+    </select>
+  </label>
+</nav>

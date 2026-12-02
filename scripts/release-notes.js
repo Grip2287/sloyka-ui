@@ -23,8 +23,8 @@ export function storyId(c) {
   return `${sanitize(`Компоненты/${c.n} · ${c.group}`)}--default`;
 }
 
-/** Папка компонента в репозитории: ищем метку `name: 'X'` в src/react/components. */
-export function findSources(root = 'src/react/components') {
+/** Папка компонента в репозитории: ищем метку `name: 'X'` в components/. */
+export function findSources(root = 'components') {
   const map = {};
   if (!existsSync(root)) return map;
   for (const dir of readdirSync(root)) {
@@ -33,7 +33,7 @@ export function findSources(root = 'src/react/components') {
     try { files = readdirSync(full).filter(f => /\.tsx?$/.test(f)); } catch { continue; }
     for (const f of files) {
       const text = readFileSync(join(full, f), 'utf8');
-      for (const m of text.matchAll(/name:\s*'([A-Z][\w.]*)'/g)) map[m[1]] ??= `src/react/components/${dir}/${f}`;
+      for (const m of text.matchAll(/name:\s*'([A-Z][\w.]*)'/g)) map[m[1]] ??= `components/${dir}/${f}`;
     }
   }
   return map;

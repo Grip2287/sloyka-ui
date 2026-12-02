@@ -34,7 +34,8 @@ it('every export path exists after build', () => {
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
   for (const [key, target] of Object.entries(pkg.exports)) {
     const t = typeof target === 'string' ? target : target.import;
-    const path = t.replace('*', key === './native/*' ? 'components.json' : 'README.md').replace(/^\.\//, '');
+    const sample = { './native/*': 'components.json', './components/*': 'button/button.css' }[key] ?? 'README.md';
+    const path = t.replace('*', sample).replace(/^\.\//, '');
     expect(existsSync(path), `${key} → ${path}`).toBe(true);
   }
 });

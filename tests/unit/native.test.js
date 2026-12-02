@@ -6,6 +6,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticToast } from '../../.storybook/static';
 import { NATIVE_STYLE_ALLOWED } from '../../src/check/rules.js';
+import { scriptFiles } from '../../scripts/gen-native.js';
 
 /** Те же исключения, что у правила native-no-inline-style в sloyka-check. */
 const dropAllowedStyles = (h) => h.replace(/ (style="[^"]*")/g, (m, st) => (NATIVE_STYLE_ALLOWED.test(st) ? '' : m));
@@ -30,7 +31,7 @@ describe('нативная разметка', () => {
   it('у каждого скрипта есть файл, у каждого файла — компонент', () => {
     const declared = new Set(native.components.map((c) => c.script).filter(Boolean));
     for (const f of declared) expect(existsSync(`native/${f}`), f).toBe(true);
-    for (const f of readdirSync('src/native/scripts')) expect(declared.has(f), f).toBe(true);
+    for (const f of Object.keys(scriptFiles())) expect(declared.has(f), f).toBe(true);
   });
 
   it('в разметке только классы из styles.css, без style и id из useId', () => {

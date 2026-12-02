@@ -76,6 +76,10 @@ describe('sloyka-check: fixtures', () => {
     expect(classNameMessage('Button', 'className')).toMatch(/variant/);
     expect(deepImportMessage('sloyka/dist/index.js')).toMatch(/sloyka\/styles\.css/);
     expect(deepImportMessage('sloyka/templates/strogij.css')).toBeNull();
+    expect(deepImportMessage('sloyka/index.css')).toBeNull();
+    expect(deepImportMessage('sloyka/components/button/button.css')).toBeNull();
+    expect(deepImportMessage('sloyka/components/modal/modal.js')).toBeNull();
+    expect(deepImportMessage('sloyka/components/button/Button.tsx')).toMatch(/закрыт/);
     expect(deepImportMessage('react')).toBeNull();
     for (const v of bad.violations) expect(v.message, key(v)).toMatch(/[а-яё]/i);
   });

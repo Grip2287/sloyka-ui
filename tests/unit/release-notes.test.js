@@ -15,7 +15,7 @@ const NEW = manifest({
   Button: btn({ variant: { type: 'enum', options: ['primary', 'default', 'ghost'], default: 'default' }, block: { type: 'boolean' } }),
   Metric: { name: 'Metric', n: '07', group: 'Карточка показателя', allowed: 'none', props: {} },
 }, ['template-1.css']);
-const SOURCES = { Button: 'src/react/components/button/Button.tsx', Metric: 'src/react/components/metric/Metric.tsx' };
+const SOURCES = { Button: 'components/button/Button.tsx', Metric: 'components/metric/Metric.tsx' };
 
 describe('release notes', () => {
   const d = diffManifests(OLD, NEW, SOURCES);
@@ -29,7 +29,7 @@ describe('release notes', () => {
   it('added component → Добавлено with path, story and import', () => {
     const line = d.added.find(l => l.includes('Metric'));
     expect(line).toContain("import { Metric } from 'sloyka'");
-    expect(line).toContain('src/react/components/metric/Metric.tsx');
+    expect(line).toContain('components/metric/Metric.tsx');
     expect(line).toContain('компоненты-07-·-карточка-показателя--default');
     expect(d.added.some(l => l.includes('template-1.css'))).toBe(true);
   });

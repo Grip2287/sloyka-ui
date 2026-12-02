@@ -3,9 +3,9 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent, act } from '@testing-library/react';
 import {
   Tabs, Breadcrumbs, Pagination, Spinner, Skeleton, DatePicker, Confirm, CodeBlock, Secret, Command, FileList, Timeline, Text,
-} from '../../../src/react';
-import { formatRange, monthGrid, presetRange } from '../../../src/react/components/date-picker/dates';
-import { pageList } from '../../../src/react/components/pagination/Pagination';
+} from '../../../index';
+import { formatRange, monthGrid, presetRange } from '../../../components/date-picker/dates';
+import { pageList } from '../../../components/pagination/Pagination';
 
 afterEach(cleanup);
 

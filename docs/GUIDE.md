@@ -78,12 +78,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 | Что | В репозитории | В пакете (`node_modules/sloyka`) | Импорт |
 |---|---|---|---|
-| Компоненты | `src/react/components/<имя>/` | `dist/` | `import { Button } from 'sloyka'` |
-| Стили | `src/components/*/*.css`, `src/tokens/` | `dist/styles.css` | `import 'sloyka/styles.css'` |
+| Компоненты (React) | `components/<имя>/<Имя>.tsx` | `dist/` | `import { Button } from 'sloyka'` |
+| Стили всех компонентов | `index.css` + `components/<имя>/<имя>.css` | `dist/styles.css` | `import 'sloyka/styles.css'` |
+| Один компонент (CSS, HTML, скрипт) | `components/<имя>/` | `components/<имя>/` | `<link href="…/sloyka/components/button/button.css">` |
+| Основа: токены, шрифт, сброс | `index.css`, `fonts/` | `index.css`, `fonts/` | `sloyka/index.css` (каждый CSS компонента подключает её сам) |
 | Шаблоны темы | `templates/*.css` | `templates/` | `import 'sloyka/templates/<имя>.css'` |
 | Список компонентов и props | генерируется | `components.json` | `sloyka/components.json` |
 | Проверка проекта | `src/check/`, `bin/` | `dist/check/`, `bin/sloyka-check.js` | `sloyka-check`, `sloyka/eslint`, `sloyka/stylelint` |
-| Истории Storybook | `src/components/<имя>/<Имя>.stories.tsx` | — | `npm run storybook` |
+| Истории Storybook | `components/<имя>/<Имя>.stories.tsx` | — | `npm run storybook` |
 | Справочник для Claude | `plugin/skills/sloyka/` | — | плагин `sloyka` |
 
 ## 4. Компоненты

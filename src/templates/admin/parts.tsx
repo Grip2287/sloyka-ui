@@ -1,6 +1,6 @@
 // Мелкие общие части страниц: статусы, постраничный вывод, кнопка «Удалить» с подтверждением.
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import { Button, Confirm, Pagination, Status, Tag } from '../../react';
+import { Button, Confirm, Pagination, Status, Tag } from '../../../index';
 import { orderStatus, type Tone } from './data';
 import type { ListResult } from './list';
 

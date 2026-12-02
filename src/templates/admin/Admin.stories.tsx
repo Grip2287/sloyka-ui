@@ -1,6 +1,6 @@
 // Витрина шаблона «Админка магазина»: приложение целиком и каждая страница отдельно.
 import type { ReactNode } from 'react';
-import { ThemeProvider, ToastProvider } from '../../react';
+import { ThemeProvider, ToastProvider } from '../../../index';
 import { createDemoData } from './data';
 import { AdminApp } from './AdminApp';
 import { AdminLayout } from './AdminLayout';

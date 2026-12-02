@@ -1,0 +1,30 @@
+<!-- Sloyka · Header. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="header.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css">. Поведение: <script src="./header.js"></script> -->
+
+<!-- Header · Шапка сайта -->
+<header class="sl-header">
+  <div class="sl-header__in">
+    <a href="/" class="sl-header__brand"><span class="sl-brand"><span class="sl-brand__mark">П</span><span class="sl-brand__text">Пульт</span></span></a>
+    <nav class="sl-header__nav" id="sl-header-nav" aria-label="Основное меню">
+      <a href="/" class="sl-header__link" aria-current="page">Главная</a>
+      <a href="/features" class="sl-header__link">Возможности</a>
+      <a href="/prices" class="sl-header__link">Цены</a>
+      <a href="/contacts" class="sl-header__link">Контакты</a>
+    </nav>
+    <div class="sl-header__end">
+      <button type="button" class="sl-btn sl-btn--sm sl-btn--icon" aria-label="Тёмная тема" aria-pressed="false" data-sl-theme-toggle=""><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 1 1 6.5 3a4.5 4.5 0 0 0 6.5 6.5z"/></svg></button>
+      <a href="/try" class="sl-btn sl-btn--primary sl-btn--sm">Попробовать</a>
+      <button type="button" class="sl-btn sl-btn--icon sl-btn--ghost sl-header__toggle" aria-label="Меню" aria-expanded="false" aria-controls="sl-header-nav"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- Header · Без разделов -->
+<header class="sl-header">
+  <div class="sl-header__in">
+    <a href="/" class="sl-header__brand"><span class="sl-brand"><span class="sl-brand__mark">П</span><span class="sl-brand__text">Пульт</span></span></a>
+    <div class="sl-header__end">
+      <a href="/login" class="sl-btn sl-btn--sm">Войти</a>
+    </div>
+  </div>
+</header>

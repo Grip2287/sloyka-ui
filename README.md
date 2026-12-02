@@ -62,6 +62,7 @@ export function App() {
 | `sloyka/styles.css` | все стили (один файл) |
 | `sloyka/templates/*` | шаблоны темы и готовые страницы: `templates/admin/react/` — админка магазина на React |
 | `sloyka/native/templates/admin/*` | та же админка в HTML + CSS |
+| `sloyka/components/<имя>/` | один компонент целиком: `<имя>.css` (сам подключает основу `sloyka/index.css`), `<имя>.html`, скрипт `<имя>.js` |
 | `sloyka/native/*` | нативные компоненты: фрагменты `*.html`, скрипты поведения `*.js`, `components.json` |
 | `sloyka/components.json` | список компонентов, props и допустимых значений |
 | `sloyka-check`, `sloyka/check` | проверка проекта (CLI и API) |

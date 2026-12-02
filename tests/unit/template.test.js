@@ -1,12 +1,13 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { COMPONENTS, componentFromTitle, componentCSS, templateCSS, slugify, addComponent, addTheme, loadDraft } from '../../.storybook/template-store.js';
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 
 describe('template store', () => {
   beforeEach(() => localStorage.clear());
 
   it('knows every component folder that has styles', () => {
-    const folders = readdirSync('src/components').filter(d => !['theme', 'segmented', 'layout'].includes(d));
+    // папки со стилями: components/<папка>/<папка>.css
+    const folders = readdirSync('components').filter(d => existsSync(`components/${d}/${d}.css`) && !['segmented', 'layout'].includes(d));
     for (const f of folders) expect(COMPONENTS[f], f).toBeTruthy();
   });
 

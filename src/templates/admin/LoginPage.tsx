@@ -1,6 +1,6 @@
 // Страница входа. Проверку логина и пароля делает ваш сервер; здесь — демо-пара admin / admin.
 import { useState } from 'react';
-import { Login, Page } from '../../react';
+import { Login, Page } from '../../../index';
 import { BRAND } from './AdminLayout';
 
 export const DEMO_LOGIN = { username: 'admin', password: 'admin' };

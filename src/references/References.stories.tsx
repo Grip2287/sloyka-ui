@@ -1,7 +1,7 @@
 // «Референсы»: добавить ссылку или файлы, посмотреть статус разбора и перейти к компонентам референса.
 // Разбор делает Claude (скилл sloyka-references): «разбери референсы».
 import { useCallback, useEffect, useRef, useState, type DragEvent, type FormEvent } from 'react';
-import { Icon, useToast } from '../react';
+import { Icon, useToast } from '../../index';
 import { saveDraft } from '../../.storybook/template-store.js';
 
 const TEMPLATE_STORY = '/?path=/story/основа-мой-шаблон--template';

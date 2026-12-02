@@ -1,5 +1,5 @@
 // «Клиенты»: поиск, город, VIP, сортировка, таблица и страницы.
-import { Button, Link, PageHeader, Search, Select, Stack, Table, Text, Toolbar } from '../../react';
+import { Button, Link, PageHeader, Search, Select, Stack, Table, Text, Toolbar } from '../../../index';
 import { CITIES, date, fullName, type AdminData } from './data';
 import { queryList, useListState } from './list';
 import { ListPager, VipTag, options } from './parts';

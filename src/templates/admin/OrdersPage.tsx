@@ -1,5 +1,5 @@
 // «Заказы»: поиск, фильтр по статусу, сортировка, таблица и страницы.
-import { Button, Link, PageHeader, Search, Select, Stack, Table, Text, Toolbar } from '../../react';
+import { Button, Link, PageHeader, Search, Select, Stack, Table, Text, Toolbar } from '../../../index';
 import { ORDER_STATUSES, date, fullName, money, type AdminData } from './data';
 import { queryList, useListState } from './list';
 import { ListPager, OrderStatus, options } from './parts';

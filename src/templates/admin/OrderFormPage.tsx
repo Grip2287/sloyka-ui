@@ -1,5 +1,5 @@
 // Заказ: правка и создание. Сумма считается сама из цены товара и количества.
-import { Breadcrumbs, Button, Card, DatePicker, Field, Form, Grid, PageHeader, Select, Stack } from '../../react';
+import { Breadcrumbs, Button, Card, DatePicker, Field, Form, Grid, PageHeader, Select, Stack } from '../../../index';
 import { ORDER_STATUSES, TODAY, fullName, type AdminData, type Order, type OrderStatusId } from './data';
 import { rules, useForm } from './form';
 import { DeleteButton, OrderStatus, options } from './parts';

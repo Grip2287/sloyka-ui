@@ -3,7 +3,7 @@
 // Статичный снимок в ряд с другими примерами повторяет их разметку (сверяется тестом
 // tests/unit/react/static-parity.test.tsx); живые версии — в историях «Live».
 import { useId, type ReactNode } from 'react';
-import { Button, Icon, type IconName } from '../src/react';
+import { Button, Icon, type IconName } from '../index';
 
 const TOAST_ICON: Record<'ok' | 'warn' | 'crit' | 'info', IconName> = { ok: 'check', warn: 'alert', crit: 'alert', info: 'info' };
 

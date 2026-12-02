@@ -1,0 +1,35 @@
+<!-- Sloyka · Confirm. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="confirm.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css">. Поведение: <script src="../modal/modal.js"></script> <script src="./confirm.js"></script> -->
+
+<!-- Confirm · Подтверждение удаления (кнопка + окно) -->
+<button class="sl-btn sl-btn--danger" type="button" data-sl-open="delete-confirm"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg>Удалить объект</button>
+<dialog class="sl-modal sl-confirm" id="delete-confirm" role="alertdialog" aria-labelledby="sl-id-1" aria-describedby="sl-id-2">
+  <div class="sl-modal__body">
+    <span class="sl-confirm__icon sl-confirm__icon--crit"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></svg></span>
+    <div class="sl-confirm__main">
+      <p class="sl-confirm__title" id="sl-id-1">Удалить объект «КПП-1»?</p>
+      <div class="sl-confirm__text" id="sl-id-2">Вместе с ним удалятся <b>4 камеры</b> и <b>1 280 событий</b>. Отменить это нельзя.</div>
+    </div>
+    <label class="sl-field sl-confirm__type"><span class="sl-label">Введите КПП-1, чтобы подтвердить</span><input class="sl-input" data-sl-require="КПП-1" autoComplete="off" spellCheck="false" value=""/></label>
+  </div>
+  <div class="sl-modal__foot">
+    <button type="button" class="sl-btn sl-btn--ghost" data-sl-close="">Отменить</button>
+    <button type="button" class="sl-btn sl-btn--primary sl-confirm__ok sl-confirm__ok--crit" disabled="">Удалить</button>
+  </div>
+</dialog>
+
+<!-- Confirm · Подтверждение действия (кнопка + окно) -->
+<button class="sl-btn" type="button" data-sl-open="reboot-confirm"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 5.5A5.5 5.5 0 1 0 13.5 9"/><path d="M13.5 2.5v3h-3"/></svg>Перезагрузить</button>
+<dialog class="sl-modal sl-confirm" id="reboot-confirm" role="alertdialog" aria-labelledby="sl-id-1" aria-describedby="sl-id-2">
+  <div class="sl-modal__body">
+    <span class="sl-confirm__icon sl-confirm__icon--warn"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.3l6 10.7H2z"/><path d="M8 6.5v3M8 11.3v.1"/></svg></span>
+    <div class="sl-confirm__main">
+      <p class="sl-confirm__title" id="sl-id-1">Перезагрузить 3 устройства?</p>
+      <div class="sl-confirm__text" id="sl-id-2">Камеры будут недоступны около минуты.</div>
+    </div>
+  </div>
+  <div class="sl-modal__foot">
+    <button type="button" class="sl-btn sl-btn--ghost" data-sl-close="">Отменить</button>
+    <button type="button" class="sl-btn sl-btn--primary sl-confirm__ok">Перезагрузить</button>
+  </div>
+</dialog>

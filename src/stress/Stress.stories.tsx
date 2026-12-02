@@ -1,5 +1,5 @@
 // Проверка длинных слов: ничего не должно вылезать за экран.
-import { Card, KeyValue, Status, Tag, List, Row, Banner, Nav } from '../react';
+import { Card, KeyValue, Status, Tag, List, Row, Banner, Nav } from '../../index';
 
 export default { title: 'Проверки/Длинный текст', argTypes: { slScale: { table: { disable: true } }, slRadius: { table: { disable: true } } }, parameters: { pair: false } };
 

@@ -1,7 +1,7 @@
 // Приложение целиком: вход, адреса страниц, данные в памяти и уведомления.
 // Чтобы подключить сервер, замените setData(…) в save/remove своими запросами.
 import { useEffect, useState } from 'react';
-import { Button, Empty, ThemeProvider, ToastProvider, useToast } from '../../react';
+import { Button, Empty, ThemeProvider, ToastProvider, useToast } from '../../../index';
 import { createDemoData, fullName, type AdminData } from './data';
 import { AdminLayout } from './AdminLayout';
 import { LoginPage } from './LoginPage';
