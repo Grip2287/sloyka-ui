@@ -84,6 +84,20 @@ describe('sloyka-check: нативная вёрстка', () => {
 </script>`))).toEqual([]);
   });
 
+  it('свой градиент, даже из токенов --sl-*, — нарушение: в SVG, style, <style> и JS', () => {
+    const grad = (html, head) => check(page(html, head)).filter((x) => x.endsWith('no-custom-gradient'));
+    expect(grad([
+      '<svg class="sl-icon" viewBox="0 0 10 10"><defs><linearGradient id="g"><stop offset="0" stop-color="var(--sl-viz-1)"/></linearGradient></defs><circle fill="url(#g)" r="5"/></svg>',
+      '<svg class="sl-icon" viewBox="0 0 10 10">',
+      '  <radialGradient id="r"></radialGradient>',
+      '</svg>',
+      '<div class="sl-stack" style="background: conic-gradient(var(--sl-viz-1), var(--sl-viz-2))"></div>',
+      "<script>document.getElementById('x').style.background = 'linear-gradient(var(--sl-ok), var(--sl-warn))';</script>",
+    ].join('\n'))).toEqual(['11 no-custom-gradient', '13 no-custom-gradient', '15 no-custom-gradient', '16 no-custom-gradient']);
+    // Prettier переносит значение на несколько строк
+    expect(grad('', '<style>\n    .x {\n      background: linear-gradient(\n        var(--sl-ok),\n        var(--sl-warn)\n      );\n    }\n  </style>')).toEqual(['10 no-custom-gradient']);
+  });
+
   it('из пакета подключаются только styles.css, шаблоны и скрипты компонентов', () => {
     const v = check(page('', '<script src="node_modules/sloyka/dist/index.js"></script>\n  <link rel="stylesheet" href="https://unpkg.com/sloyka@2.0.0/templates/template-1.css">'));
     expect(v).toEqual(['8 no-deep-imports']);

@@ -3,7 +3,7 @@
 import { scanCss } from './scan-css.js';
 import {
   nativeUnknownClassMessage, nativeOwnClassMessage, nativeStyleMessage, nativeOwnTagMessage, nativeSlotMessage,
-  nativeStyleTagMessage, nativeAssetMessage, NATIVE_STYLE_ALLOWED,
+  nativeStyleTagMessage, nativeAssetMessage, NATIVE_STYLE_ALLOWED, GRADIENT_TAGS, gradientHits, customGradientMessage,
 } from './rules.js';
 
 /** Теги уровня документа: без классов и вне компонентов. */
@@ -76,6 +76,9 @@ export function scanHtml(source, known, scanJs) {
       const msg = href && nativeAssetMessage(href);
       if (msg) add('no-deep-imports', line, msg);
     }
+    // Свой градиент: SVG <linearGradient>/<radialGradient> (и внутри иконки) или в атрибуте style, даже из токенов --sl-*
+    if (GRADIENT_TAGS.has(tag)) add('no-custom-gradient', line, customGradientMessage(`<${m[4]}>`));
+    for (const g of gradientHits(attrs.get('style') || '')) add('no-custom-gradient', line, customGradientMessage(`${g.token}()`));
     if (!DOCUMENT_TAGS.has(tag) && !insideSvg) {
       for (const c of classes) {
         if (known.classes.has(c)) continue;

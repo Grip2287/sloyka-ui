@@ -1,6 +1,6 @@
 // Stylelint 16: { "extends": ["sloyka/stylelint"] }
 import stylelint from 'stylelint';
-import { importMessage, selectorHits, maskCss } from './scan-css.js';
+import { importMessage, selectorHits, maskCss, declGradients } from './scan-css.js';
 import { slSelectorMessage } from './rules.js';
 
 const { createPlugin, utils } = stylelint;
@@ -33,8 +33,17 @@ const noSlOverrides = make('no-sl-css-overrides', (root, report) => {
   });
 });
 
-export const plugins = [noDeepImports, noSlOverrides];
+// Свой градиент, даже из токенов --sl-*. Текст объявления как в исходнике: значение после Prettier бывает многострочным.
+const noCustomGradient = make('no-custom-gradient', (root, report) => {
+  root.walkDecls(decl => {
+    const value = decl.raws.value && decl.raws.value.value === decl.value ? decl.raws.value.raw : decl.value;
+    const text = `${decl.prop}${decl.raws.between ?? ':'}${value}`;
+    for (const g of declGradients(maskCss(text))) report(decl, g.index, g.message);
+  });
+});
+
+export const plugins = [noDeepImports, noSlOverrides, noCustomGradient];
 export default {
   plugins,
-  rules: { 'sloyka/no-deep-imports': true, 'sloyka/no-sl-css-overrides': true },
+  rules: { 'sloyka/no-deep-imports': true, 'sloyka/no-sl-css-overrides': true, 'sloyka/no-custom-gradient': true },
 };

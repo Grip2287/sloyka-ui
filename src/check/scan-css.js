@@ -1,5 +1,5 @@
 // Проверка CSS без внешних зависимостей: достаточно найти @import и селекторы.
-import { deepImportMessage, slSelectorMessage } from './rules.js';
+import { deepImportMessage, slSelectorMessage, gradientHits, customGradientMessage } from './rules.js';
 
 const SL_SELECTOR = /(?<![\w-])\.sl-[A-Za-z][\w-]*|\[\s*class\s*[~|^$*]?=\s*["']?\s*sl-[^\]]*\]/g;
 
@@ -24,6 +24,16 @@ export function maskCss(source) {
     } else out += c;
   }
   return out;
+}
+
+/** Заменяет содержимое строк в кавычках пробелами (переводы строк остаются): content: 'linear-gradient(' — не градиент. */
+export function maskStrings(text) {
+  return text.replace(/(["'])(?:\\[\s\S]|(?!\1)[^\\])*\1/g, (s) => s.replace(/[^\n]/g, ' '));
+}
+
+/** Градиенты в объявлении CSS (текст без комментариев): [{ index, message }]. Значение может идти на нескольких строках. */
+export function declGradients(decl) {
+  return gradientHits(maskStrings(decl)).map((h) => ({ index: h.index, message: customGradientMessage(`${h.token}()`) }));
 }
 
 /** Все попадания в `.sl-*` внутри текста селектора или строки: [{ index, token }]. */
@@ -61,7 +71,10 @@ export function scanCss(source) {
       }
       return;
     }
-    if (end !== '{') return;
+    if (end !== '{') {
+      for (const g of declGradients(stmt)) out.push({ rule: 'no-custom-gradient', line: lineAt(start + g.index), message: g.message });
+      return;
+    }
     for (const hit of selectorHits(stmt)) out.push({ rule: 'no-sl-css-overrides', line: lineAt(start + hit.index), message: slSelectorMessage(hit.token) });
   };
 

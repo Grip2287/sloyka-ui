@@ -1,0 +1,43 @@
+/* expect: no-custom-gradient@6, no-custom-gradient@11, no-custom-gradient@20, no-custom-gradient@25, no-custom-gradient@34, no-custom-gradient@42 */
+/* Свой градиент — это своё оформление, даже если цвета взяты из токенов --sl-*. Файл отформатирован Prettier. */
+
+.my-donut {
+  border-radius: 50%;
+  background: conic-gradient(var(--sl-viz-1) 0 40%, var(--sl-viz-2) 40% 75%);
+}
+
+.my-ring {
+  background-image:
+    conic-gradient(
+      var(--sl-viz-1) 0 40%,
+      var(--sl-viz-2) 40% 75%,
+      var(--sl-viz-3) 75% 100%
+    ),
+    none;
+}
+
+:root {
+  --my-stripe: linear-gradient(90deg, var(--sl-ok), var(--sl-warn));
+}
+
+@media (min-width: 40rem) {
+  .my-glow {
+    background: radial-gradient(
+      circle,
+      var(--sl-viz-1),
+      transparent
+    );
+  }
+}
+
+.my-bars {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--sl-surface) 0 4px,
+    var(--sl-surface-hover) 4px 8px
+  );
+}
+
+.my-old {
+  background: -webkit-linear-gradient(top, var(--sl-viz-1), var(--sl-viz-2));
+}

@@ -64,7 +64,7 @@ describe('sloyka-check: fixtures', () => {
 
   it('rule ids', () => {
     expect(RULE_IDS).toEqual(['no-native-elements', 'no-component-classname-style', 'no-deep-imports', 'no-sl-css-overrides', 'no-invalid-prop-value',
-      'native-unknown-class', 'native-own-class', 'native-own-tag', 'native-no-inline-style', 'native-no-style-tag', 'native-js-markup']);
+      'native-unknown-class', 'native-own-class', 'native-own-tag', 'native-no-inline-style', 'native-no-style-tag', 'native-js-markup', 'no-custom-gradient']);
   });
 
   it('messages are in Russian and carry hints from the manifest', () => {
@@ -82,6 +82,9 @@ describe('sloyka-check: fixtures', () => {
     expect(deepImportMessage('sloyka/components/button/Button.tsx')).toMatch(/закрыт/);
     expect(deepImportMessage('react')).toBeNull();
     for (const v of bad.violations) expect(v.message, key(v)).toMatch(/[а-яё]/i);
+    const grad = bad.violations.filter(v => v.rule === 'no-custom-gradient');
+    expect(grad.length).toBe(12);
+    for (const v of grad) expect(v.message, key(v)).toMatch(/градиент.*--sl-\*.*DonutChart 26.*tone.*ShareBar 26/s);
   });
 
   it('every hint component exists in the manifest', () => {

@@ -3,6 +3,7 @@
 import {
   RULE_IDS, PACKAGE_NAMES, nativeElementMessage, classNameMessage, propValueMessage, deepImportMessage,
   slSelectorMessage, slClassMessage, headRestrictedMessage, spreadMessage, styledWrapMessage, nativeJsMarkupMessage,
+  gradientHits, customGradientMessage, GRADIENT_TAGS,
 } from './rules.js';
 import { selectorHits } from './scan-css.js';
 
@@ -138,6 +139,8 @@ export function createAnalyzer({ filename = '', manifest, report, enabled = RULE
     // Разметка Sloyka строкой (innerHTML, insertAdjacentHTML, шаблоны): class="sl-…"
     const m = MARKUP_SL.exec(text);
     if (m) flag('native-js-markup', lineAt(node, text, m.index), nativeJsMarkupMessage());
+    // Свой градиент в style-объекте, строке или CSS-in-JS, даже из токенов --sl-*
+    for (const g of gradientHits(text)) flag('no-custom-gradient', lineAt(node, text, g.index), customGradientMessage(`${g.token}()`));
   };
   /** el.className = 'sl-…', el.classList.add('sl-…'), el.setAttribute('class', 'sl-…') */
   const checkClassWrite = (valueNodes, line) => {
@@ -253,7 +256,8 @@ export function createAnalyzer({ filename = '', manifest, report, enabled = RULE
       const inHead = headDepth > (isHead ? 1 : 0);
       const line = name.loc.start.line;
 
-      if (native) {
+      if (native && GRADIENT_TAGS.has(tag.toLowerCase())) flag('no-custom-gradient', line, customGradientMessage(`<${tag}>`));
+      else if (native) {
         if (inHead && tag === 'style') flag('no-native-elements', line, headRestrictedMessage('<style>'));
         else if (!((layout && LAYOUT_TAGS.has(tag)) || inHead)) flag('no-native-elements', line, nativeElementMessage(tag));
       }

@@ -8,6 +8,8 @@ export const RULE_IDS = [
   'no-native-elements', 'no-component-classname-style', 'no-deep-imports', 'no-sl-css-overrides', 'no-invalid-prop-value',
   // нативная вёрстка (HTML + CSS)
   'native-unknown-class', 'native-own-class', 'native-own-tag', 'native-no-inline-style', 'native-no-style-tag', 'native-js-markup',
+  // оформление поверх компонентов
+  'no-custom-gradient',
 ];
 
 export const RULE_DOCS = {
@@ -22,6 +24,7 @@ export const RULE_DOCS = {
   'native-no-inline-style': 'Нативная вёрстка: атрибут style запрещён (кроме значений, которые ставит сам компонент).',
   'native-no-style-tag': 'Нативная вёрстка: свой <style> запрещён. Вид задают styles.css и шаблоны sloyka/templates/*.',
   'native-js-markup': 'Свой JS не создаёт и не меняет разметку Sloyka (классы sl-*). Он только обрабатывает события.',
+  'no-custom-gradient': 'Свои градиенты (CSS, style, JS, SVG) запрещены, даже из токенов --sl-*: доли целого рисуют DonutChart и ShareBar.',
 };
 
 /**
@@ -190,4 +193,26 @@ export function nativeAssetMessage(path) {
 
 export function nativeJsMarkupMessage() {
   return 'JS не создаёт и не меняет разметку Sloyka (классы sl-*): возьмите готовый фрагмент из native/*.html, а поведение — из скрипта компонента sloyka/native/*.js. Свой JS только обрабатывает события.';
+}
+
+// ── Свои градиенты ──
+
+/** linear-/radial-/conic-gradient(), repeating-… и с префиксом (-webkit-…). В JS-шаблоне `${kind}-gradient(` тоже. */
+const GRADIENT_FN = /(?<![\w-])((?:[\w-]*-)?gradient)\s*\(/gi;
+/** SVG-градиенты: <linearGradient>, <radialGradient>. */
+export const GRADIENT_TAGS = new Set(['lineargradient', 'radialgradient']);
+
+/** Все вызовы функций-градиентов в тексте значения: [{ index, token }]. */
+export function gradientHits(text) {
+  const hits = [];
+  GRADIENT_FN.lastIndex = 0;
+  for (let m; (m = GRADIENT_FN.exec(text)); ) if (/-gradient$/i.test(m[1])) hits.push({ index: m.index, token: m[1] });
+  return hits;
+}
+
+/** what: «conic-gradient()» или «<linearGradient>». Сообщение ссылается на диаграммы Sloyka, которые рисуют доли целого. */
+export function customGradientMessage(what) {
+  const charts = hintList(['DonutChart', 'ShareBar']).replace(/^(DonutChart \d+)/, '$1 (цвет части — проп tone у items: ok | warn | crit | off, без него — цвета серий --sl-viz-*)');
+  return `Свой градиент ${what} не допускается, даже из токенов --sl-*: это своё оформление поверх Sloyka. `
+    + `Доли целого показывайте ${charts || 'диаграммами Sloyka (components.json)'}; фон и цвета поверхностей задают компоненты и шаблоны sloyka/templates/*.`;
 }

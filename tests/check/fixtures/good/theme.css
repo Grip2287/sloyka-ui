@@ -15,3 +15,9 @@
 @media (min-width: 40rem) {
   .my-hero { padding: var(--sl-4); }
 }
+
+/* linear-gradient(var(--sl-viz-1), var(--sl-viz-2)) в комментарии не считается */
+.my-note::before {
+  content: 'conic-gradient( в строке — не оформление';
+  background-image: url('images/gradient(1).png');
+}

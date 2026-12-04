@@ -437,6 +437,7 @@ export default [sloyka.configs.recommended];
 | `no-invalid-prop-value` | значение не из списка | `Button: variant="huge" недопустимо. Допустимо: primary · default · ghost · danger.` |
 | `no-deep-imports` | `sloyka/dist/…`, `sloyka/src/…` | `Импорт закрыт. Используйте публичные входы: …` |
 | `no-sl-css-overrides` | CSS и классы `.sl-*` в коде сайта | `Селектор .sl-btn нацелен на внутренний класс Sloyka.` |
+| `no-custom-gradient` | свой градиент, даже из токенов `--sl-*`: `linear-`/`radial-`/`conic-gradient()` в CSS, `style`, строках и CSS-in-JS (и многострочный после Prettier), SVG `<linearGradient>`/`<radialGradient>`; в `.html` тоже | `Свой градиент conic-gradient() не допускается… Доли целого показывайте DonutChart 26 (цвет части — проп tone у items…) или ShareBar 26.` |
 
 `<html>`, `<head>`, `<body>` разрешены в `app/layout.*`, `app/global-error.*` (Next) и `pages/_document.*`.
 
