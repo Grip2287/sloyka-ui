@@ -40,7 +40,7 @@ export type { GroupProps } from './components/list/Group';
 export { Disclosure } from './components/disclosure/Disclosure';
 export type { DisclosureProps } from './components/disclosure/Disclosure';
 export { Table } from './components/table/Table';
-export type { TableProps, TableColumn } from './components/table/Table';
+export type { TableProps, TableColumn, TableSort } from './components/table/Table';
 export { Empty, Dropzone } from './components/empty/Empty';
 export type { EmptyProps } from './components/empty/Empty';
 export { PageHeader } from './components/page/PageHeader';

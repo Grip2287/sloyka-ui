@@ -54,3 +54,23 @@ export const Playground = {
     return <Table columns={columns} rows={rows} rowKey="id" stack={a.stack} empty="Событий нет" />;
   },
 };
+
+type Sum = { id: number; name: string; city: string; sum: string };
+const SUMS: Sum[] = [
+  { id: 1, name: 'КПП-1', city: 'Казань', sum: '12 400' },
+  { id: 2, name: 'Склад 4', city: 'Самара', sum: '8 900' },
+  { id: 3, name: 'КПП-2', city: 'Казань', sum: '3 150' },
+];
+
+export const Sorting = {
+  name: 'Сортировка',
+  parameters: { docs: { description: { story: 'Колонка с sortHref — ссылка «сортировать по ней»: строки сортирует сервер, работает без JavaScript. sort={{ key, direction }} отмечает текущую колонку (aria-sort и стрелка). На телефоне над карточками — строка «Сортировка:» с теми же ссылками.' } } },
+  render: () => (
+    <Table rowKey="id" rows={SUMS} sort={{ key: 'sum', direction: 'descending' }}
+      columns={[
+        { key: 'name', title: 'Объект', sortHref: '?sort=name' },
+        { key: 'city', title: 'Город', sortHref: '?sort=city' },
+        { key: 'sum', title: 'Сумма, ₽', align: 'right', sortHref: '?sort=sum' },
+      ]} />
+  ),
+};

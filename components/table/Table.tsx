@@ -4,6 +4,7 @@ import { Icon } from '../icon/Icon';
 
 const ALIGNS = ['left', 'right', 'center'] as const;
 const WIDTHS = ['auto', 'min'] as const;
+const DIRECTIONS = ['ascending', 'descending'] as const;
 
 export interface TableColumn<Row> {
   key: string;
@@ -13,6 +14,14 @@ export interface TableColumn<Row> {
   width?: (typeof WIDTHS)[number];
   /** Содержимое ячейки: текст или компонент (Status, Tag, Button). Без него показывается значение row[key]. */
   render?: (row: Row) => ReactNode;
+  /** Ссылка «сортировать по этой колонке» (сервер отдаёт уже отсортированные строки). Работает без JS. */
+  sortHref?: string;
+}
+
+export interface TableSort {
+  /** key колонки, по которой отсортированы строки. */
+  key: string;
+  direction: (typeof DIRECTIONS)[number];
 }
 
 export interface TableProps<Row> {
@@ -25,6 +34,8 @@ export interface TableProps<Row> {
   /** На телефоне строки превращаются в карточки (подписи берутся из заголовков). */
   stack?: boolean;
   onRowClick?: (row: Row) => void;
+  /** Текущая сортировка: колонка получает aria-sort и стрелку. */
+  sort?: TableSort;
 }
 
 function colClass(c: TableColumn<unknown>): string | false {
@@ -34,7 +45,16 @@ function colClass(c: TableColumn<unknown>): string | false {
   return parts || false;
 }
 
-function TableImpl<Row>({ columns, rows, rowKey, empty, stack = true, onRowClick }: TableProps<Row>) {
+function TableImpl<Row>({ columns, rows, rowKey, empty, stack = true, onRowClick, sort }: TableProps<Row>) {
+  const dir = sort ? pick('Table', 'sort.direction', sort.direction, DIRECTIONS, undefined as never) : undefined;
+  const sortedBy = (c: TableColumn<Row>) => (dir && sort!.key === c.key ? dir : undefined);
+  const label = (c: TableColumn<Row>): ReactNode => {
+    const d = sortedBy(c);
+    return <>{c.title}{d && <Icon name={d === 'ascending' ? 'arrow-up' : 'arrow-down'} />}</>;
+  };
+  const head = (c: TableColumn<Row>): ReactNode =>
+    c.sortHref ? <a className="sl-table__sort" href={c.sortHref}>{label(c)}</a> : c.title;
+  const sortable = columns.filter((c) => c.sortHref);
   const keyOf = (row: Row): string | number =>
     typeof rowKey === 'function' ? rowKey(row) : String((row as Record<string, unknown>)[rowKey]);
   const cell = (row: Row, c: TableColumn<Row>): ReactNode =>
@@ -53,9 +73,17 @@ function TableImpl<Row>({ columns, rows, rowKey, empty, stack = true, onRowClick
   };
   return (
     <div className="sl-table-wrap">
+      {stack && sortable.length > 0 && (
+        <nav className="sl-table__sortbar" aria-label="Сортировка">
+          <span>Сортировка:</span>
+          {sortable.map((c) => (
+            <a key={c.key} href={c.sortHref} aria-current={sortedBy(c) ? 'true' : undefined}>{label(c)}</a>
+          ))}
+        </nav>
+      )}
       <table className={cx('sl-table', stack && 'sl-table--stack')}>
         <thead>
-          <tr>{columns.map((c) => <th key={c.key} className={colClass(c as TableColumn<unknown>) || undefined}>{c.title}</th>)}</tr>
+          <tr>{columns.map((c) => <th key={c.key} className={colClass(c as TableColumn<unknown>) || undefined} aria-sort={sortedBy(c)}>{head(c)}</th>)}</tr>
         </thead>
         <tbody>
           {rows.length === 0 ? (
@@ -88,5 +116,6 @@ export const Table = defineMeta(TableImpl, {
     columns: { type: 'TableColumn[]', required: true }, rows: { type: 'object[]', required: true },
     rowKey: { type: 'string | function', required: true }, empty: { type: 'ReactNode' },
     stack: { type: 'boolean', default: true }, onRowClick: { type: 'function' },
+    sort: { type: "{ key: string; direction: 'ascending' | 'descending' }" },
   },
 });

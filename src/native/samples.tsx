@@ -237,6 +237,13 @@ export const SAMPLES: Record<string, NativeSample[]> = {
         columns={[{ key: 'name', title: 'Объект' }, { key: 'state', title: 'Состояние', render: (r: { state: string }) => <Status tone={r.state === 'ok' ? 'ok' : 'crit'}>{r.state === 'ok' ? 'На связи' : 'Нет связи'}</Status> }, { key: 'ip', title: 'Адрес', align: 'right' }]}
         rows={[{ id: 1, name: 'КПП-1', state: 'ok', ip: '10.0.0.1' }, { id: 2, name: 'КПП-2', state: 'crit', ip: '10.0.0.2' }]} />
     ),
+  }, {
+    title: 'Сортировка колонок ссылками',
+    node: (
+      <Table rowKey="id" sort={{ key: 'sum', direction: 'descending' }}
+        columns={[{ key: 'name', title: 'Объект', sortHref: '?sort=name' }, { key: 'sum', title: 'Сумма, ₽', align: 'right', sortHref: '?sort=sum' }]}
+        rows={[{ id: 1, name: 'КПП-1', sum: '12 400' }, { id: 2, name: 'КПП-2', sum: '3 150' }]} />
+    ),
   }],
 
   // 14 · Пустое состояние и загрузка файла
