@@ -95,7 +95,8 @@ function ThemeToggleImpl() {
   return (
     <button
       type="button" className="sl-btn sl-btn--sm sl-btn--icon" aria-label="Тёмная тема" aria-pressed={dark} data-sl-theme-toggle=""
-      onClick={() => setTheme(dark ? 'light' : 'dark')}
+      // preventDefault — знак нативному theme.js, если он тоже подключён: щелчок уже обработан.
+      onClick={(e) => { e.preventDefault(); setTheme(dark ? 'light' : 'dark'); }}
     >
       <Icon name={dark ? 'sun' : 'moon'} />
     </button>

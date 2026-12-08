@@ -70,3 +70,26 @@ export const Groups = {
     </div>
   ),
 };
+
+const LongNav = ({ rail }: { rail?: boolean }) => (
+  <Nav rail={rail} current="/access">
+    <Nav.Item href="/" icon="grid">Объекты</Nav.Item>
+    <Nav.Item href="/devices" icon="plug" count={12}>Подключённые устройства</Nav.Item>
+    <Nav.Section title="Администрирование системы" />
+    <Nav.Group title="Настройки безопасности" icon="settings">
+      <Nav.Item href="/access" icon="shield">Права доступа пользователей</Nav.Item>
+      <Nav.Item href="/log" icon="login">Журнал входов в систему</Nav.Item>
+    </Nav.Group>
+  </Nav>
+);
+
+export const LongLabels = {
+  name: 'Длинные подписи',
+  parameters: { docs: { description: { story: 'В рейле (планшет) подпись в одну строку: что не помещается, обрезается многоточием. Так же обрезается текст любого компонента внутри меню — ничего не выходит за край.' } } },
+  render: () => (
+    <div className="row" style={{ alignItems: 'stretch', gap: 16 }}>
+      <Frame><LongNav /></Frame>
+      <Frame><LongNav rail /></Frame>
+    </div>
+  ),
+};

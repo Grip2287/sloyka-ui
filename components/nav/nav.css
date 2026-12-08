@@ -20,7 +20,12 @@
   .sl-rail, .sl-nav--rail { width: 100px; padding: 10px 8px; align-items: stretch; }
   .sl-nav--rail .sl-nav__section { height: 1px; margin: 8px 10px; padding: 0; background: var(--sl-border); font-size: 0; }
   .sl-nav--rail .sl-nav__item, .sl-nav--rail .sl-nav__head { flex-direction: column; justify-content: center; gap: 5px; height: auto; min-height: 56px; padding: 8px 2px; text-align: center; }
-  .sl-nav--rail .sl-nav__label { max-width: 100%; font-size: 11px; font-weight: 500; white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+  .sl-nav--rail .sl-nav__label { max-width: 100%; font-size: 11px; font-weight: 500; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Рейл узкий: любой компонент внутри меню не шире меню, длинный текст — в одну строку с многоточием. */
+  .sl-nav--rail *:not(.sl-nav__item, .sl-nav__head, .sl-nav__group, .sl-nav__items, .sl-nav__section, .sl-count, svg, svg *) { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; justify-content: flex-start; }
+  /* Компонент из одного текста (кнопка, метка, статус) — блоком: иначе многоточие не ставится. Внутри абзаца не трогаем. */
+  .sl-nav--rail [class*="sl-"]:not(.sl-nav__item, .sl-nav__head, .sl-nav__group, .sl-nav__items, .sl-nav__section, .sl-count, svg, svg *, input, select, textarea, img):not(:has(> *)):not(:is(p, li, .sl-text) *) { display: block; justify-content: flex-start; }
+  .sl-nav--rail [class*="sl-"]:not(.sl-nav__item, .sl-nav__head, .sl-nav__group, .sl-nav__items, .sl-nav__section, .sl-count, svg, svg *):not(:has(> *)):not(:is(p, li, .sl-text) *)::before { display: inline-block; vertical-align: middle; margin-inline-end: 6px; }
   .sl-nav--rail .sl-nav__item[aria-current="page"]::before { left: -8px; }
   .sl-nav--rail .sl-nav__item .sl-count { position: absolute; top: 4px; right: 8px; min-width: 16px; height: 16px; font-size: 10px; }
   .sl-nav--rail .sl-ic { width: 18px; height: 18px; }
