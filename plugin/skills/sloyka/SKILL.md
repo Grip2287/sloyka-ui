@@ -26,6 +26,7 @@ Sloyka — закрытый набор React-компонентов. Ты **со
 
 ## Самопроверка через `sloyka-check` — обязательно
 Работа не готова, пока `sloyka-check` не дал 0 нарушений.
+- **Сразу после установки пакета** — `npx sloyka-check init` (нативная вёрстка — `npx sloyka-check init .`): правило попадёт в `AGENTS.md` и `CLAUDE.md` проекта, проверка — в начало `build`.
 - Запускай `npx sloyka-check src` (HTML + CSS — `npx sloyka-check .`) **после каждой правки** и ещё раз перед словом «готово». Покажи в ответе команду и итог; не пиши «проверено», если не запускал.
 - Нарушение исправляй, а не прячь: не убирай проверку из `build`, не ставь `eslint-disable`/`stylelint-disable`/`@ts-ignore`, не добавляй исключения в `sloyka.allow.json` без согласия пользователя.
 - Prettier и автоформатирование — не проверка: после них снова запусти `sloyka-check`.
@@ -33,7 +34,7 @@ Sloyka — закрытый набор React-компонентов. Ты **со
 
 ## Порядок работы
 1. **Запрос → номера компонентов.** Разложи задачу пользователя на группы 01–35 и покажи план в одну-две строки: «каркас — 24 Shell/Nav, 16 Topbar; список объектов — 06 Card в Grid; журнал — 13 Table; добавление — 21 Modal с 02 Field; результат — 22 useToast».
-2. **Подключение** (один раз): `npm i sloyka@<точная версия>` (в проекте на pnpm — `pnpm add`, на yarn — `yarn add`); `import 'sloyka/styles.css'` в корне; `ThemeProvider` и `ToastProvider` вокруг приложения; в Next — `<ThemeScript />` в `<head>` и `suppressHydrationWarning` на `<html>`.
+2. **Подключение** (один раз): `npm i sloyka@<точная версия>` (в проекте на pnpm — `pnpm add`, на yarn — `yarn add`); `import 'sloyka/styles.css'` в корне; `npx sloyka-check init`; `ThemeProvider` и `ToastProvider` вокруг приложения; в Next — `<ThemeScript />` в `<head>` и `suppressHydrationWarning` на `<html>`.
 3. **Сборка страниц** из компонентов по плану. Ссылки в Next/react-router — через `linkAs={Link}`.
 4. **Проверка:** `npx sloyka-check src` (или папка `app`) — ноль нарушений. Встрой проверку в сборку, если её нет: `"build": "sloyka-check src && <сборка>"`. Затем сборка проекта. Нарушение исправляй заменой на компонент из совета, а не исключением.
 5. Исключение в `sloyka.allow.json` — только с прямого согласия пользователя и с причиной.

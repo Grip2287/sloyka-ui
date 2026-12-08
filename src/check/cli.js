@@ -1,12 +1,17 @@
 // sloyka-check [папка] [--json] [--allow файл]. Код выхода: 0 чисто, 1 есть нарушения, 2 ошибка запуска.
+// sloyka-check init [папка] — правило для ИИ-агентов в AGENTS.md и CLAUDE.md, проверка в "build".
 import { resolve } from 'node:path';
 import { checkProject, ALLOW_FILE_NAME } from './index.js';
+import { initProject } from './init.js';
 
 const HELP = `sloyka-check [папка] [--json] [--allow файл]
+sloyka-check init [папка]
 
   папка         что проверять (по умолчанию текущая); пути в отчёте относительны ей
   --json        машиночитаемый вывод
   --allow файл  файл исключений (по умолчанию <папка>/${ALLOW_FILE_NAME})
+  init          один раз после установки: правило «проверять всё sloyka-check» для ИИ-агентов
+                в AGENTS.md и CLAUDE.md проекта и проверка в начале скрипта "build"
   -h, --help    эта справка
 
 Код выхода: 0 нарушений нет, 1 есть нарушения, 2 ошибка запуска.`;
@@ -14,6 +19,19 @@ const HELP = `sloyka-check [папка] [--json] [--allow файл]
 export function main(argv, io = {}) {
   const out = io.out || (s => console.log(s));
   const err = io.err || (s => console.error(s));
+  if (argv[0] === 'init') {
+    if (argv.length > 2) return err(`Лишний аргумент: ${argv[2]}\n${HELP}`), 2;
+    try {
+      const r = initProject(io.cwd || process.cwd(), { dir: argv[1] });
+      for (const a of r.actions) out(a);
+      for (const n of r.notes) err(n);
+      out(`Готово. ИИ-агенты в этом проекте обязаны проверять работу: npx sloyka-check ${r.dir}`);
+      return 0;
+    } catch (e) {
+      err(e.message);
+      return 2;
+    }
+  }
   let dir;
   let json = false;
   let allowFile;
