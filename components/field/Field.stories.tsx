@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Field, HiddenField, Search, Select, Textarea, Compose, Form, Checkbox, Button, Card, KeyValue } from '../../index';
+import { Field, HiddenField, FileInput, Search, Select, Textarea, Compose, Form, Checkbox, Button, Card, KeyValue } from '../../index';
 
 type Args = Record<string, any>;
 
@@ -70,5 +70,19 @@ export const ServerForm = {
         <KeyValue items={[['Подано', '42'], ['Утверждено', '17']]} />
       </Card>
     </>
+  ),
+};
+
+export const Files = {
+  name: 'Загрузка файла',
+  parameters: { docs: { description: { story: 'FileInput — настоящий input type=file: работает без JavaScript, с клавиатуры (Tab, Enter или пробел) и перетаскиванием файла на поле. В форме с файлами нужен encType="multipart/form-data".' } } },
+  render: () => (
+    <Form action="/upload" method="post" encType="multipart/form-data">
+      <FileInput label="Договор" name="contract" accept=".pdf,.docx" hint="PDF или DOCX, до 10 МБ" required />
+      <FileInput label="Фото объекта" name="photos" accept="image/*" multiple />
+      <FileInput label="Скан паспорта" name="scan" error="Файл больше 10 МБ" />
+      <FileInput label="Архив" name="archive" disabled hint="Загрузка закрыта" />
+      <Button variant="primary" type="submit">Загрузить</Button>
+    </Form>
   ),
 };

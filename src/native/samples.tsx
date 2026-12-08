@@ -3,7 +3,7 @@
 // У каждого компонента из components.json должен быть хотя бы один пример (tests/unit/native.test.js).
 import type { ReactNode } from 'react';
 import {
-  Icon, Text, Stack, Grid, Page, Link, Image, Form, Button, ButtonGroup, Field, HiddenField, Search, Select, Textarea, Compose,
+  Icon, Text, Stack, Grid, Page, Link, Image, Form, Button, ButtonGroup, Field, HiddenField, FileInput, Search, Select, Textarea, Compose,
   Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Card, KeyValue, Metric,
   LinkCard, Steps, Banner, Stats, List, Row, Group, Disclosure, Table, Empty, Dropzone, PageHeader, Toolbar, Topbar,
   StatusBar, DockButton, Menu, Picker, Tile, Window, Modal, Tooltip, Login, Nav, Shell, ThemeProvider, ThemeToggle,
@@ -145,6 +145,11 @@ export const SAMPLES: Record<string, NativeSample[]> = {
     { title: 'Дата и время', node: <Field label="Начало смены" type="datetime-local" name="start" /> },
   ],
   HiddenField: [{ title: 'Скрытое поле', node: <HiddenField name="csrf" value="t0k3n" /> }],
+  FileInput: [
+    { title: 'Файл', node: <FileInput label="Договор" name="contract" accept=".pdf,.docx" hint="PDF или DOCX, до 10 МБ" required /> },
+    { title: 'Несколько фото', node: <FileInput label="Фото объекта" name="photos" accept="image/*" multiple /> },
+    { title: 'С ошибкой', node: <FileInput label="Скан паспорта" name="scan" error="Файл больше 10 МБ" /> },
+  ],
   Search: [{ title: 'Поиск', node: <Search placeholder="Найти объект" /> }],
   Select: [{ title: 'Список', node: <Select label="Класс" name="kind" options={[{ value: 'video', label: 'Видео' }, { value: 'door', label: 'Дверь' }]} /> }],
   Textarea: [{ title: 'Многострочное поле', node: <Textarea label="Комментарий" name="note" /> }],
