@@ -3,7 +3,7 @@
 // У каждого компонента из components.json должен быть хотя бы один пример (tests/unit/native.test.js).
 import type { ReactNode } from 'react';
 import {
-  Icon, Text, Stack, Grid, Page, Link, Image, Form, Button, ButtonGroup, Field, HiddenField, Search, Select, Textarea, Compose,
+  Icon, Text, Stack, Grid, Page, Link, Image, Form, Button, ButtonGroup, Field, HiddenField, FileInput, Search, Select, Textarea, Compose,
   Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Card, KeyValue, Metric,
   LinkCard, Steps, Banner, Stats, List, Row, Group, Disclosure, Table, Empty, Dropzone, PageHeader, Toolbar, Topbar,
   StatusBar, DockButton, Menu, Picker, Tile, Window, Modal, Tooltip, Login, Nav, Shell, ThemeProvider, ThemeToggle,
@@ -145,6 +145,11 @@ export const SAMPLES: Record<string, NativeSample[]> = {
     { title: 'Дата и время', node: <Field label="Начало смены" type="datetime-local" name="start" /> },
   ],
   HiddenField: [{ title: 'Скрытое поле', node: <HiddenField name="csrf" value="t0k3n" /> }],
+  FileInput: [
+    { title: 'Файл', node: <FileInput label="Договор" name="contract" accept=".pdf,.docx" hint="PDF или DOCX, до 10 МБ" required /> },
+    { title: 'Несколько фото', node: <FileInput label="Фото объекта" name="photos" accept="image/*" multiple /> },
+    { title: 'С ошибкой', node: <FileInput label="Скан паспорта" name="scan" error="Файл больше 10 МБ" /> },
+  ],
   Search: [{ title: 'Поиск', node: <Search placeholder="Найти объект" /> }],
   Select: [{ title: 'Список', node: <Select label="Класс" name="kind" options={[{ value: 'video', label: 'Видео' }, { value: 'door', label: 'Дверь' }]} /> }],
   Textarea: [{ title: 'Многострочное поле', node: <Textarea label="Комментарий" name="note" /> }],
@@ -232,6 +237,13 @@ export const SAMPLES: Record<string, NativeSample[]> = {
         columns={[{ key: 'name', title: 'Объект' }, { key: 'state', title: 'Состояние', render: (r: { state: string }) => <Status tone={r.state === 'ok' ? 'ok' : 'crit'}>{r.state === 'ok' ? 'На связи' : 'Нет связи'}</Status> }, { key: 'ip', title: 'Адрес', align: 'right' }]}
         rows={[{ id: 1, name: 'КПП-1', state: 'ok', ip: '10.0.0.1' }, { id: 2, name: 'КПП-2', state: 'crit', ip: '10.0.0.2' }]} />
     ),
+  }, {
+    title: 'Сортировка колонок ссылками',
+    node: (
+      <Table rowKey="id" sort={{ key: 'sum', direction: 'descending' }}
+        columns={[{ key: 'name', title: 'Объект', sortHref: '?sort=name' }, { key: 'sum', title: 'Сумма, ₽', align: 'right', sortHref: '?sort=sum' }]}
+        rows={[{ id: 1, name: 'КПП-1', sum: '12 400' }, { id: 2, name: 'КПП-2', sum: '3 150' }]} />
+    ),
   }],
 
   // 14 · Пустое состояние и загрузка файла
@@ -309,6 +321,21 @@ export const SAMPLES: Record<string, NativeSample[]> = {
   Nav: [{ title: 'Боковое меню', node: NAV }, { title: 'Рейл', node: <Nav rail current="/"><Nav.Item href="/" icon="grid">Объекты</Nav.Item></Nav> }],
   'Nav.Item': [{ title: 'Пункт меню', node: <Nav><Nav.Item href="/users" icon="users" count="2">Пользователи</Nav.Item></Nav> }],
   'Nav.Section': [{ title: 'Заголовок раздела меню', node: <Nav><Nav.Section title="Настройки" /></Nav> }],
+  'Nav.Group': [{
+    title: 'Сворачиваемая группа',
+    node: (
+      <Nav current="/roles">
+        <Nav.Item href="/" icon="grid">Объекты</Nav.Item>
+        <Nav.Group title="Настройки" icon="settings">
+          <Nav.Item href="/users" icon="users">Пользователи</Nav.Item>
+          <Nav.Item href="/roles" icon="shield">Роли</Nav.Item>
+        </Nav.Group>
+        <Nav.Group title="Отчёты" icon="chart">
+          <Nav.Item href="/reports/day" icon="calendar">За день</Nav.Item>
+        </Nav.Group>
+      </Nav>
+    ),
+  }],
   Shell: [
     { title: 'Каркас админки', node: withTheme(<Shell topbar={TOPBAR} nav={NAV}><PageHeader title="Объекты" /></Shell>) },
     { title: 'Каркас с подвалом', node: withTheme(<Shell topbar={TOPBAR} nav={NAV} footer={<Footer text="© 2026 «Пульт» · версия 4.2.0" links={[{ label: 'Помощь', href: '/help' }]} />}><PageHeader title="Объекты" /></Shell>) },

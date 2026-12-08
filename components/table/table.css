@@ -8,8 +8,17 @@
   .sl-table tr:last-child td { border-bottom: 0; }
   .sl-table tbody tr:hover td { background: var(--sl-surface-hover); }
   .sl-table .sl-actions { text-align: right; white-space: nowrap; }
+  .sl-table__sort { display: inline-flex; align-items: center; gap: 4px; color: inherit; text-decoration: none; border-radius: var(--sl-r-sm); }
+  .sl-table__sort:hover { color: var(--sl-text); }
+  .sl-table__sort:focus-visible { outline: 2px solid var(--sl-focus); outline-offset: 1px; }
+  .sl-table th[aria-sort] { color: var(--sl-text); }
+  .sl-table__sort .sl-ic, .sl-table__sortbar .sl-ic { width: 12px; height: 12px; }
+  .sl-table__sortbar { display: none; }
   @media (max-width: 767px) {
     .sl-table--stack thead { display: none; }
+    .sl-table__sortbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px; background: var(--sl-surface-2); border-bottom: 1px solid var(--sl-border-soft); font-size: var(--sl-fs-caption); font-weight: 600; letter-spacing: var(--sl-track-caps); text-transform: uppercase; color: var(--sl-text-3); }
+    .sl-table__sortbar a { display: inline-flex; align-items: center; gap: 4px; color: var(--sl-text-2); text-decoration: none; }
+    .sl-table__sortbar a[aria-current="true"] { color: var(--sl-text); text-decoration: underline; text-underline-offset: 3px; }
     .sl-table--stack tr { display: grid; gap: 4px; padding: 12px 14px; border-bottom: 1px solid var(--sl-border-soft); }
     .sl-table--stack td { padding: 0; border: 0; display: flex; justify-content: space-between; gap: 12px; }
     .sl-table--stack td::before { content: attr(data-label); color: var(--sl-text-3); font-size: var(--sl-fs-caption); font-weight: 600; letter-spacing: var(--sl-track-caps); text-transform: uppercase; }

@@ -102,6 +102,38 @@ export const HiddenField = defineMeta(function HiddenField({ name, value }: Hidd
   props: { name: { type: 'string', required: true }, value: { type: 'string', required: true } },
 });
 
+export interface FileInputProps extends Chrome {
+  name?: string;
+  /** Какие файлы можно выбрать: «image/*», «.pdf,.docx». */
+  accept?: string;
+  /** Несколько файлов сразу. */
+  multiple?: boolean;
+  required?: boolean;
+  disabled?: boolean;
+  /** Вызывается со списком выбранных файлов. */
+  onChange?: (files: File[], event: ChangeEvent<HTMLInputElement>) => void;
+  /** Имя поля, если нет видимой подписи. */
+  'aria-label'?: string;
+}
+
+/** Загрузка файла: настоящий input type=file. Работает без JS, с клавиатуры и перетаскиванием файла на поле. */
+export const FileInput = defineMeta(function FileInput(p: FileInputProps) {
+  const assoc = useAssoc('FileInput', p, p['aria-label']);
+  return (
+    <Shell label={p.label} hint={p.hint} error={p.error} ids={assoc}>
+      <input type="file" name={p.name} accept={p.accept} multiple={p.multiple} required={p.required} disabled={p.disabled}
+        {...assoc.aria} onChange={(e) => p.onChange?.(Array.from(e.target.files ?? []), e)} />
+    </Shell>
+  );
+}, {
+  n: '02', group: 'Поля ввода', name: 'FileInput', allowed: 'none',
+  props: {
+    label: { type: 'string' }, hint: { type: 'string' }, error: { type: 'string' }, name: { type: 'string' },
+    accept: { type: 'string' }, multiple: { type: 'boolean' }, required: { type: 'boolean' }, disabled: { type: 'boolean' },
+    onChange: { type: 'function' }, 'aria-label': { type: 'string' },
+  },
+});
+
 export interface SearchProps {
   name?: string;
   value?: string;

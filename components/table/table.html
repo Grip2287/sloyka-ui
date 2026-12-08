@@ -25,3 +25,34 @@
     </tbody>
   </table>
 </div>
+
+<!-- Table · Сортировка колонок ссылками -->
+<div class="sl-table-wrap">
+  <nav class="sl-table__sortbar" aria-label="Сортировка">
+    <span>Сортировка:</span>
+    <a href="?sort=name">Объект</a>
+    <a href="?sort=sum" aria-current="true">Сумма, ₽<svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+  </nav>
+  <table class="sl-table sl-table--stack">
+    <thead>
+      <tr>
+        <th>
+          <a class="sl-table__sort" href="?sort=name">Объект</a>
+        </th>
+        <th class="sl-table__r" aria-sort="descending">
+          <a class="sl-table__sort" href="?sort=sum">Сумма, ₽<svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Объект">КПП-1</td>
+        <td data-label="Сумма, ₽" class="sl-table__r">12 400</td>
+      </tr>
+      <tr>
+        <td data-label="Объект">КПП-2</td>
+        <td data-label="Сумма, ₽" class="sl-table__r">3 150</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

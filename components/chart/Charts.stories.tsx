@@ -1,4 +1,4 @@
-import { LineChart, AreaChart, BarChart, TrendCard, Grid, Stack } from '../../index';
+import { LineChart, AreaChart, BarChart, TrendCard, DonutChart, Card, Grid, Stack } from '../../index';
 import { DAYS, NET, HOURS, CPU, EVENTS, DATES } from './demo';
 
 type Args = Record<string, any>;
@@ -43,5 +43,35 @@ export const Playground = {
   },
   render: (a: Args) => (
     <LineChart title={a.title} note={a.note || undefined} unit={a.unit} labels={DAYS} series={NET.slice(0, Number(a.series))} />
+  ),
+};
+
+const PALETTE_LIST: [string | undefined, string][] = [
+  [undefined, 'Основная (по умолчанию)'],
+  ['calm', 'calm — спокойная'],
+  ['contrast', 'contrast — для нарушений цветового зрения'],
+  ['vivid', 'vivid — яркая'],
+  ['mono', 'mono — оттенки синего'],
+];
+const CITY = ['Москва', 'Казань', 'Самара', 'Пермь', 'Омск'].map((name, i) => ({ name, values: [42, 51, 48, 63, 71, 52, 46].map((v) => Math.round(v / (i + 1))) }));
+const KINDS = ['Камеры', 'Датчики', 'Замки', 'Табло', 'Шлагбаумы', 'Домофоны', 'Сирены', 'Прочее'].map((label, i) => ({ label, value: 40 - i * 4 }));
+
+export const Palettes = {
+  name: 'Палитры',
+  parameters: { docs: { description: { story: 'Восемь цветов серий, девятая — серая. Палитра выбирается для всего сайта: <ThemeProvider palette="calm"> или <html data-palette="calm">. Свои цвета графикам не задаются.' } } },
+  render: () => (
+    <Stack gap={4}>
+      {PALETTE_LIST.map(([p, title]) => (
+        <div key={title} data-palette={p}>
+          <Card>
+            <Card.Head title={title} />
+            <Grid columns={2}>
+              <DonutChart title="Устройства" items={KINDS} />
+              <LineChart title="Заявки по городам" labels={DAYS} series={CITY} />
+            </Grid>
+          </Card>
+        </div>
+      ))}
+    </Stack>
   ),
 };

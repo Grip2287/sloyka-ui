@@ -42,6 +42,16 @@
   --sl-viz-1:         #2a78d6;
   --sl-viz-2:         #eb6834;
   --sl-viz-3:         #1baf7a;
+  --sl-viz-4:         #8a5cd0;
+  --sl-viz-5:         #d4467e;
+  --sl-viz-6:         #1d9bb0;
+  --sl-viz-7:         #b8860b;
+  --sl-viz-8:         #9a6b3f;
+  /* палитры графиков на выбор: data-palette на любом предке (см. ниже) */
+  --sl-pal-calm-1: #4c6fa0; --sl-pal-calm-2: #c0805a; --sl-pal-calm-3: #5a957a; --sl-pal-calm-4: #8878b0; --sl-pal-calm-5: #b06a80; --sl-pal-calm-6: #4b94a0; --sl-pal-calm-7: #a3945a; --sl-pal-calm-8: #7a7f86;
+  --sl-pal-contrast-1: #0072b2; --sl-pal-contrast-2: #e69f00; --sl-pal-contrast-3: #009e73; --sl-pal-contrast-4: #cc79a7; --sl-pal-contrast-5: #56b4e9; --sl-pal-contrast-6: #d55e00; --sl-pal-contrast-7: #8c7a00; --sl-pal-contrast-8: #4d4d4d;
+  --sl-pal-vivid-1: #5b5bd6; --sl-pal-vivid-2: #e5484d; --sl-pal-vivid-3: #12a594; --sl-pal-vivid-4: #f76b15; --sl-pal-vivid-5: #d6409f; --sl-pal-vivid-6: #0090ff; --sl-pal-vivid-7: #8e4ec6; --sl-pal-vivid-8: #ad7f58;
+  --sl-pal-mono-1: #0d3b78; --sl-pal-mono-2: #174f9c; --sl-pal-mono-3: #2a68c0; --sl-pal-mono-4: #3f82d9; --sl-pal-mono-5: #66a0e6; --sl-pal-mono-6: #8dbcf0; --sl-pal-mono-7: #b3d4f6; --sl-pal-mono-8: #d4e6fa;
   --sl-shadow-1:      0 1px 2px rgba(20, 24, 30, .06);
   --sl-shadow-2:      0 6px 20px rgba(20, 24, 30, .12), 0 1px 3px rgba(20, 24, 30, .08);
   --sl-backdrop:      rgba(20, 24, 30, .45);
@@ -75,6 +85,16 @@
   --sl-viz-1:         #3987e5;
   --sl-viz-2:         #d95926;
   --sl-viz-3:         #199e70;
+  --sl-viz-4:         #9b72e0;
+  --sl-viz-5:         #e0608f;
+  --sl-viz-6:         #2bb0c4;
+  --sl-viz-7:         #d0a030;
+  --sl-viz-8:         #b08660;
+  /* палитры графиков на выбор: data-palette на любом предке (см. ниже) */
+  --sl-pal-calm-1: #6d8fc0; --sl-pal-calm-2: #d49a74; --sl-pal-calm-3: #73b093; --sl-pal-calm-4: #a493cc; --sl-pal-calm-5: #cc8699; --sl-pal-calm-6: #66afbb; --sl-pal-calm-7: #bfb075; --sl-pal-calm-8: #959aa2;
+  --sl-pal-contrast-1: #3a9ad9; --sl-pal-contrast-2: #f0b030; --sl-pal-contrast-3: #2ec495; --sl-pal-contrast-4: #e08fbd; --sl-pal-contrast-5: #7fcbf2; --sl-pal-contrast-6: #f07a2a; --sl-pal-contrast-7: #e0d040; --sl-pal-contrast-8: #b0b0b0;
+  --sl-pal-vivid-1: #7b7bf0; --sl-pal-vivid-2: #ff6369; --sl-pal-vivid-3: #0bd8b6; --sl-pal-vivid-4: #ff801f; --sl-pal-vivid-5: #f05aa8; --sl-pal-vivid-6: #3b9eff; --sl-pal-vivid-7: #b07ae0; --sl-pal-vivid-8: #c69c7a;
+  --sl-pal-mono-1: #d4e6fa; --sl-pal-mono-2: #a9cbf5; --sl-pal-mono-3: #7eaeee; --sl-pal-mono-4: #5994e3; --sl-pal-mono-5: #3a7bd2; --sl-pal-mono-6: #2a64b0; --sl-pal-mono-7: #1f4f8c; --sl-pal-mono-8: #173d6b;
   --sl-shadow-1:      0 1px 2px rgba(0, 0, 0, .3);
   --sl-shadow-2:      0 10px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
   --sl-backdrop:      rgba(0, 0, 0, .6);
@@ -109,11 +129,36 @@
     --sl-viz-1:         #3987e5;
     --sl-viz-2:         #d95926;
     --sl-viz-3:         #199e70;
+    --sl-viz-4:         #9b72e0;
+    --sl-viz-5:         #e0608f;
+    --sl-viz-6:         #2bb0c4;
+    --sl-viz-7:         #d0a030;
+    --sl-viz-8:         #b08660;
+    /* палитры графиков на выбор: data-palette на любом предке (см. ниже) */
+    --sl-pal-calm-1: #6d8fc0; --sl-pal-calm-2: #d49a74; --sl-pal-calm-3: #73b093; --sl-pal-calm-4: #a493cc; --sl-pal-calm-5: #cc8699; --sl-pal-calm-6: #66afbb; --sl-pal-calm-7: #bfb075; --sl-pal-calm-8: #959aa2;
+    --sl-pal-contrast-1: #3a9ad9; --sl-pal-contrast-2: #f0b030; --sl-pal-contrast-3: #2ec495; --sl-pal-contrast-4: #e08fbd; --sl-pal-contrast-5: #7fcbf2; --sl-pal-contrast-6: #f07a2a; --sl-pal-contrast-7: #e0d040; --sl-pal-contrast-8: #b0b0b0;
+    --sl-pal-vivid-1: #7b7bf0; --sl-pal-vivid-2: #ff6369; --sl-pal-vivid-3: #0bd8b6; --sl-pal-vivid-4: #ff801f; --sl-pal-vivid-5: #f05aa8; --sl-pal-vivid-6: #3b9eff; --sl-pal-vivid-7: #b07ae0; --sl-pal-vivid-8: #c69c7a;
+    --sl-pal-mono-1: #d4e6fa; --sl-pal-mono-2: #a9cbf5; --sl-pal-mono-3: #7eaeee; --sl-pal-mono-4: #5994e3; --sl-pal-mono-5: #3a7bd2; --sl-pal-mono-6: #2a64b0; --sl-pal-mono-7: #1f4f8c; --sl-pal-mono-8: #173d6b;
     --sl-shadow-1:      0 1px 2px rgba(0, 0, 0, .3);
     --sl-shadow-2:      0 10px 28px rgba(0, 0, 0, .5), 0 1px 3px rgba(0, 0, 0, .4);
     --sl-backdrop:      rgba(0, 0, 0, .6);
     color-scheme: dark;
   }
+}
+
+/* Палитра графиков: data-palette="calm | contrast | vivid | mono" на любом предке (обычно <html>); без атрибута — основная.
+   Повтор на вложенных [data-theme] нужен, чтобы цвета брались из своей темы. */
+[data-palette="calm"], [data-palette="calm"] [data-theme] { /* спокойная */
+  --sl-viz-1: var(--sl-pal-calm-1); --sl-viz-2: var(--sl-pal-calm-2); --sl-viz-3: var(--sl-pal-calm-3); --sl-viz-4: var(--sl-pal-calm-4); --sl-viz-5: var(--sl-pal-calm-5); --sl-viz-6: var(--sl-pal-calm-6); --sl-viz-7: var(--sl-pal-calm-7); --sl-viz-8: var(--sl-pal-calm-8);
+}
+[data-palette="contrast"], [data-palette="contrast"] [data-theme] { /* для нарушений цветового зрения (Okabe–Ito) */
+  --sl-viz-1: var(--sl-pal-contrast-1); --sl-viz-2: var(--sl-pal-contrast-2); --sl-viz-3: var(--sl-pal-contrast-3); --sl-viz-4: var(--sl-pal-contrast-4); --sl-viz-5: var(--sl-pal-contrast-5); --sl-viz-6: var(--sl-pal-contrast-6); --sl-viz-7: var(--sl-pal-contrast-7); --sl-viz-8: var(--sl-pal-contrast-8);
+}
+[data-palette="vivid"], [data-palette="vivid"] [data-theme] { /* яркая */
+  --sl-viz-1: var(--sl-pal-vivid-1); --sl-viz-2: var(--sl-pal-vivid-2); --sl-viz-3: var(--sl-pal-vivid-3); --sl-viz-4: var(--sl-pal-vivid-4); --sl-viz-5: var(--sl-pal-vivid-5); --sl-viz-6: var(--sl-pal-vivid-6); --sl-viz-7: var(--sl-pal-vivid-7); --sl-viz-8: var(--sl-pal-vivid-8);
+}
+[data-palette="mono"], [data-palette="mono"] [data-theme] { /* оттенки синего, для упорядоченных данных */
+  --sl-viz-1: var(--sl-pal-mono-1); --sl-viz-2: var(--sl-pal-mono-2); --sl-viz-3: var(--sl-pal-mono-3); --sl-viz-4: var(--sl-pal-mono-4); --sl-viz-5: var(--sl-pal-mono-5); --sl-viz-6: var(--sl-pal-mono-6); --sl-viz-7: var(--sl-pal-mono-7); --sl-viz-8: var(--sl-pal-mono-8);
 }
 }
 

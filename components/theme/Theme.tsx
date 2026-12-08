@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { defineMeta } from '../../src/core';
+import { defineMeta, pick } from '../../src/core';
 import { Icon } from '../icon/Icon';
 
 export type ThemeChoice = 'light' | 'dark' | 'system';
@@ -23,14 +23,25 @@ export function useTheme(): ThemeState {
 
 const isChoice = (v: unknown): v is 'light' | 'dark' => v === 'light' || v === 'dark';
 
+export const PALETTES = ['base', 'calm', 'contrast', 'vivid', 'mono'] as const;
+export type Palette = (typeof PALETTES)[number];
+
 export interface ThemeProviderProps {
+  /** Палитра графиков: base — основная, calm — спокойная, contrast — для нарушений цветового зрения, vivid — яркая, mono — оттенки синего. Ставит data-palette на <html>. */
+  palette?: Palette;
   defaultTheme?: ThemeChoice;
   /** Ключ в localStorage. */
   storageKey?: string;
   children?: ReactNode;
 }
 
-function ThemeProviderImpl({ defaultTheme = 'system', storageKey = 'sl-theme', children }: ThemeProviderProps) {
+function ThemeProviderImpl({ defaultTheme = 'system', storageKey = 'sl-theme', palette, children }: ThemeProviderProps) {
+  const pal = palette === undefined ? 'base' : pick('ThemeProvider', 'palette', palette, PALETTES, 'base');
+  useEffect(() => {
+    const root = document.documentElement;
+    if (pal === 'base') delete root.dataset.palette; else root.dataset.palette = pal;
+    return () => { delete root.dataset.palette; };
+  }, [pal]);
   // На сервере и при первой отрисовке тема = defaultTheme: разметка не зависит от хранилища, гидрация не расходится.
   const [theme, setThemeState] = useState<ThemeChoice>(defaultTheme);
   const [ready, setReady] = useState(false);
@@ -74,6 +85,7 @@ export const ThemeProvider = defineMeta(ThemeProviderImpl, {
   props: {
     defaultTheme: { type: 'enum', options: ['light', 'dark', 'system'], default: 'system' },
     storageKey: { type: 'string', default: 'sl-theme' },
+    palette: { type: 'enum', options: PALETTES, default: 'base' },
   },
 });
 

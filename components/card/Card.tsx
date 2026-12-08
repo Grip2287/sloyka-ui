@@ -8,7 +8,7 @@ const ACCENTS = ['ok', 'warn', 'crit', 'off'] as const;
 /** Что можно класть в карточку: поля, теги, статусы, показатель, таблицу, пары «название — значение», кнопки и текст. */
 const CARD_ALLOWED = [
   'Card.Head', 'Card.Foot', 'KeyValue', 'Metric', 'Table', 'Button', 'ButtonGroup',
-  'Field', 'HiddenField', 'Search', 'Select', 'Textarea', 'Compose', 'Segmented', 'Switch', 'Checkbox', 'Radio', 'RadioGroup',
+  'Field', 'HiddenField', 'FileInput', 'Search', 'Select', 'Textarea', 'Compose', 'Segmented', 'Switch', 'Checkbox', 'Radio', 'RadioGroup',
   'Tag', 'Count', 'Chip', 'Status', 'StatusPill', 'Text', 'Stack', 'Grid', 'Link', 'Image',
 ];
 

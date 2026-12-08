@@ -23,4 +23,7 @@
   .sl-field input[type="file"] { font: inherit; color: var(--sl-text-2); max-width: 100%; }
   .sl-field input[type="file"]::file-selector-button { height: var(--sl-h-sm); margin-right: 10px; padding: 0 12px; border: 1px solid var(--sl-border); border-radius: var(--sl-r-sm); background: var(--sl-surface); color: var(--sl-text); font: 500 var(--sl-fs-small)/1 var(--sl-font); cursor: pointer; }
   .sl-field input[type="file"]::file-selector-button:hover { border-color: var(--sl-border-strong); background: var(--sl-surface-hover); }
+  .sl-field input[type="file"]:disabled { opacity: .45; cursor: not-allowed; }
+  .sl-field input[type="file"]:disabled::file-selector-button { cursor: not-allowed; }
+  .sl-field input[type="file"][aria-invalid="true"]::file-selector-button { border-color: var(--sl-crit); }
 }
