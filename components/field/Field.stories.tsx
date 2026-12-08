@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Field, Search, Select, Textarea, Compose } from '../../index';
+import { Field, HiddenField, Search, Select, Textarea, Compose, Form, Checkbox, Button, Card, KeyValue } from '../../index';
 
 type Args = Record<string, any>;
 
@@ -46,4 +46,29 @@ export const Playground = {
     };
     return <div style={{ maxWidth: 360 }}>{controls[a.kind]}</div>;
   },
+};
+
+export const ServerForm = {
+  name: 'Серверная форма',
+  parameters: { docs: { description: { story: 'Отправка на сервер без JavaScript: скрытые поля (CSRF-токен), multipart для файлов, числа и даты с границами, флажки со значениями. Карточка с id — секция, на которую ведёт ссылка #analytics-details.' } } },
+  render: () => (
+    <>
+      <Form action="/requests" method="post" encType="multipart/form-data">
+        <HiddenField name="csrf" value="t0k3n" />
+        <div className="g2">
+          <Field label="Сумма, ₽" type="number" name="sum" min={0} max={1000000} step="any" defaultValue="1500.50" required />
+          <Field label="Дата заявки" type="date" name="day" min="2026-01-01" max="2026-12-31" defaultValue="2026-12-08" required hint="В пределах 2026 года" />
+          <Field label="Начало смены" type="datetime-local" name="start" defaultValue="2026-12-08T09:30" />
+          <Field label="Количество" type="number" name="count" min={1} max={10} step={1} defaultValue="11" error="Не больше 10" />
+        </div>
+        <Checkbox name="ids" value="17" defaultChecked>Заявка 17</Checkbox>
+        <Checkbox name="ids" value="18">Заявка 18</Checkbox>
+        <Button variant="primary" type="submit">Отправить</Button>
+      </Form>
+      <Card id="analytics-details">
+        <Card.Head title="Предложения" subtitle="За декабрь" />
+        <KeyValue items={[['Подано', '42'], ['Утверждено', '17']]} />
+      </Card>
+    </>
+  ),
 };

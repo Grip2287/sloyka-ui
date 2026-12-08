@@ -4,7 +4,7 @@ import { defineMeta, pick, warnOnce } from '../../src/core';
 import { Icon } from '../icon/Icon';
 import { Button } from '../button/Button';
 
-const TYPES = ['text', 'email', 'password', 'tel', 'number', 'url'] as const;
+const TYPES = ['text', 'email', 'password', 'tel', 'number', 'url', 'date', 'datetime-local'] as const;
 
 interface Chrome {
   /** Видимая подпись над полем. */
@@ -56,6 +56,12 @@ export interface FieldProps extends Chrome {
   disabled?: boolean;
   autoComplete?: string;
   inputMode?: 'text' | 'numeric' | 'decimal' | 'tel' | 'email' | 'url' | 'search' | 'none';
+  /** Нижняя граница: число для number, «YYYY-MM-DD» для date, «YYYY-MM-DDTHH:MM» для datetime-local. */
+  min?: number | string;
+  /** Верхняя граница, в том же виде, что min. */
+  max?: number | string;
+  /** Шаг: число или 'any' (дробные без ограничения). */
+  step?: number | 'any';
   /** Имя поля, если нет видимой подписи. */
   'aria-label'?: string;
 }
@@ -67,7 +73,7 @@ export const Field = defineMeta(function Field(p: FieldProps) {
     <Shell label={p.label} hint={p.hint} error={p.error} ids={assoc}>
       <input className="sl-input" name={p.name} value={p.value} defaultValue={p.defaultValue} placeholder={p.placeholder}
         type={type === 'text' ? undefined : type} required={p.required} disabled={p.disabled}
-        autoComplete={p.autoComplete} inputMode={p.inputMode} {...assoc.aria}
+        autoComplete={p.autoComplete} inputMode={p.inputMode} min={p.min} max={p.max} step={p.step} {...assoc.aria}
         onChange={(e) => p.onChange?.(e.target.value, e)} />
     </Shell>
   );
@@ -77,8 +83,23 @@ export const Field = defineMeta(function Field(p: FieldProps) {
     label: { type: 'string' }, hint: { type: 'string' }, error: { type: 'string' }, name: { type: 'string' },
     value: { type: 'string' }, defaultValue: { type: 'string' }, onChange: { type: 'function' }, placeholder: { type: 'string' },
     type: { type: 'enum', options: TYPES, default: 'text' }, required: { type: 'boolean' }, disabled: { type: 'boolean' },
-    autoComplete: { type: 'string' }, inputMode: { type: 'string' }, 'aria-label': { type: 'string' },
+    autoComplete: { type: 'string' }, inputMode: { type: 'string' },
+    min: { type: 'number | string' }, max: { type: 'number | string' }, step: { type: "number | 'any'" },
+    'aria-label': { type: 'string' },
   },
+});
+
+export interface HiddenFieldProps {
+  name: string;
+  value: string;
+}
+
+/** Скрытое поле серверной формы: CSRF-токен, идентификатор записи, скрытые фильтры. Ничего не рисует. */
+export const HiddenField = defineMeta(function HiddenField({ name, value }: HiddenFieldProps) {
+  return <input type="hidden" name={name} value={value} />;
+}, {
+  n: '02', group: 'Поля ввода', name: 'HiddenField', allowed: 'none',
+  props: { name: { type: 'string', required: true }, value: { type: 'string', required: true } },
 });
 
 export interface SearchProps {

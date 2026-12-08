@@ -1,4 +1,4 @@
-<!-- Sloyka · Compose, Field, Search, Select, Textarea. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Sloyka · Compose, Field, HiddenField, Search, Select, Textarea. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
 <!-- Стили: <link rel="stylesheet" href="field.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css">. Поведение: <script src="./compose.js"></script> -->
 
 <!-- Compose · Строка сообщения -->
@@ -15,6 +15,18 @@
 
 <!-- Field · С ошибкой -->
 <label class="sl-field"><span class="sl-label" id="sl-id-1">Пароль</span><input class="sl-input" type="password" aria-labelledby="sl-id-1" aria-describedby="sl-id-3" aria-invalid="true" name="password"/><span class="sl-error" id="sl-id-3">Не короче 8 символов</span></label>
+
+<!-- Field · Число с границами -->
+<label class="sl-field"><span class="sl-label" id="sl-id-1">Сумма, ₽</span><input class="sl-input" type="number" required="" min="0" max="1000000" step="any" aria-labelledby="sl-id-1" name="sum"/></label>
+
+<!-- Field · Дата -->
+<label class="sl-field"><span class="sl-label" id="sl-id-1">Дата заявки</span><input class="sl-input" type="date" required="" min="2026-01-01" max="2026-12-31" aria-labelledby="sl-id-1" name="day"/></label>
+
+<!-- Field · Дата и время -->
+<label class="sl-field"><span class="sl-label" id="sl-id-1">Начало смены</span><input class="sl-input" type="datetime-local" aria-labelledby="sl-id-1" name="start"/></label>
+
+<!-- HiddenField · Скрытое поле -->
+<input type="hidden" name="csrf" value="t0k3n"/>
 
 <!-- Search · Поиск -->
 <label class="sl-search"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input class="sl-input" placeholder="Найти объект" aria-label="Поиск"/></label>

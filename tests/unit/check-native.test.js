@@ -36,6 +36,11 @@ function check(html) {
 }
 
 describe('sloyka-check: нативная вёрстка', () => {
+  it('скрытое поле можно положить прямо в форму, видимое своё поле — нет', () => {
+    const form = (inner) => `<form class="sl-form" action="/save" method="post">\n${inner}\n</form>`;
+    expect(check(page(form('<input type="hidden" name="csrf" value="t0k3n">')))).toEqual([]);
+    expect(check(page(form('<input type="text" name="title">')))).toEqual(['12 native-own-tag']);
+  });
   it('страница из нативных фрагментов проходит без нарушений', () => {
     const body = [pick('Shell'), pick('Modal'), pick('Metric'), pick('Stats'), pick('Table'), pick('Menu'), pick('Tooltip')].join('\n');
     const js = `<script>

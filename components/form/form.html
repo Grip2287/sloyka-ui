@@ -6,3 +6,10 @@
   <label class="sl-field"><span class="sl-label" id="sl-id-1">Название</span><input class="sl-input" aria-labelledby="sl-id-1" name="title"/></label>
   <button class="sl-btn sl-btn--primary" type="submit">Сохранить</button>
 </form>
+
+<!-- Form · Серверная форма с CSRF-токеном -->
+<form class="sl-form" action="/save" encType="multipart/form-data" method="post">
+  <input type="hidden" name="csrf" value="t0k3n"/>
+  <label class="sl-field"><span class="sl-label" id="sl-id-2">Название</span><input class="sl-input" required="" aria-labelledby="sl-id-2" name="title"/></label>
+  <button class="sl-btn sl-btn--primary" type="submit">Сохранить</button>
+</form>
