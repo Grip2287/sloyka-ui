@@ -1,5 +1,61 @@
 # sloyka
 
+## 4.0.0
+
+### Major Changes
+
+- b66d486: **Компонент — в одной папке.** У каждого компонента теперь своя папка `components/<имя>/`: стили `<имя>.css`, нативная разметка `<имя>.html` (генерируется из React), скрипт поведения `<имя>.js` (если нужен), а в репозитории ещё React-компонент и истории Storybook.
+  
+  - **`index.css`** — основа для всех компонентов: порядок слоёв, шрифт, токены светлой и тёмной темы, сброс и база. Каждый `<имя>.css` начинается с `@import "../../index.css"`, поэтому один компонент можно подключить его же файлом:
+  
+    ```html
+    <link rel="stylesheet" href="node_modules/sloyka/components/button/button.css">
+    ```
+  
+  - В пакете появились `components/<имя>/` (CSS, HTML, JS — без React-исходников), `index.css` и `fonts/`. `sloyka-check` считает их публичными входами.
+  - Новая раскладка — новая основная версия 4.0.0. Подключение на сайте при этом не меняется: `sloyka/styles.css` (все компоненты, основа внутри один раз), `native/*.html` и `native/*.js` остались на прежних местах и совпадают с прежними.
+
+### Minor Changes
+
+- b90bcb7: **Серверные формы без обходных путей.**
+  
+  - **`HiddenField`** (02 · Поля ввода) — скрытое поле `name` + `value`: CSRF-токен, идентификатор записи, скрытые фильтры. Значение есть в HTML сервера. Можно класть в `Form` и `Card`; в нативной вёрстке — `<input type="hidden">` прямо в форме, `sloyka-check` это пропускает.
+  - **`Form.encType`** — `'multipart/form-data'` для файлов (также `application/x-www-form-urlencoded`, `text/plain`).
+  - **`Field`**: типы `date` и `datetime-local`, пропсы `min`, `max`, `step` (число или `'any'`). Браузер сам не даёт отправить пустое обязательное поле или значение вне границ; дата уходит как `YYYY-MM-DD`, местное время — без пересчёта часового пояса.
+  - **`Checkbox.value`** — что получит сервер у отмеченного флажка; несколько флажков с одним `name` дают `FormData.getAll(name)`.
+  - **`Card.id`** — карточка становится секцией, на которую ведёт ссылка `#id` (работает без JS); её название для скринридера — заголовок `Card.Head`.
+  
+  Править в сайтах ничего не нужно.
+
+<!-- release-notes:start -->
+
+### Что нового и где лежит
+
+#### Добавлено
+
+- **HiddenField** (02 · Поля ввода) — `import { HiddenField } from 'sloyka'` · `components/field/Field.tsx` · Storybook: `компоненты-02-·-поля-ввода--default`
+
+#### Изменено
+
+- **Form** (00): новый проп `encType` (application/x-www-form-urlencoded · multipart/form-data · text/plain)
+- **Field** (02): новый проп `max`
+- **Field** (02): новый проп `min`
+- **Field** (02): новый проп `step`
+- **Field** (02): `type` — новые значения `date`, `datetime-local`
+- **Checkbox** (03): новый проп `value`
+- **Card** (06): новый проп `id`
+- **Card** (06): внутрь можно — Card.Head, Card.Foot, KeyValue, Metric, Table, Button, ButtonGroup, Field, HiddenField, Search, Select, Textarea, Compose, Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Text, Stack, Grid, Link, Image (было — Card.Head, Card.Foot, KeyValue, Metric, Table, Button, ButtonGroup, Field, Search, Select, Textarea, Compose, Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Text, Stack, Grid, Link, Image)
+
+#### Удалено
+
+Ничего.
+
+#### Нужно поправить в сайтах
+
+Ничего: обновление без правок. После обновления запустите `npx sloyka-check src`.
+
+<!-- release-notes:end -->
+
 ## 3.0.0
 
 ### Major Changes
