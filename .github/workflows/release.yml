@@ -40,3 +40,10 @@ jobs:
           # Чтобы на PR «Version Packages» запускался CI, добавьте секрет CHANGESETS_TOKEN (личный токен с repo).
           GITHUB_TOKEN: ${{ secrets.CHANGESETS_TOKEN || secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
+      # changesets/action@v1 не понимает вывод @changesets/cli 3: публикует в npm, но тег и выпуск
+      # на GitHub не создаёт (так пропал выпуск 3.0.0). Создаём их сами; если выпуск есть — ничего не делаем.
+      - name: GitHub release
+        run: node scripts/github-release.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_SHA: ${{ github.event.workflow_run.head_sha }}
