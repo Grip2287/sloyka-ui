@@ -30,6 +30,8 @@
     sync();
   }
   document.addEventListener('click', function (e) {
+    // Щелчок уже обработан (кнопка ThemeToggle из React): второй раз не переключаем.
+    if (e.defaultPrevented) return;
     var b = e.target instanceof Element ? e.target.closest('[data-sl-theme-toggle]') : null;
     if (b) set(resolved() === 'dark' ? 'light' : 'dark');
   });

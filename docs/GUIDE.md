@@ -118,7 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | 21 | Модальное окно | `Modal` |
 | 22 | Уведомления и подсказка | `ToastProvider` + `useToast()`, `Tooltip` |
 | 23 | Карточка входа | `Login` |
-| 24 | Боковое меню и каркас | `Shell`, `Nav`, `Nav.Section`, `Nav.Item` |
+| 24 | Боковое меню и каркас | `Shell`, `Nav`, `Nav.Section`, `Nav.Item`, `Nav.Group`. На планшете меню — узкий рейл: подписи и текст любого компонента внутри — в одну строку с многоточием |
 | 25 | Графики | `LineChart`, `AreaChart`, `BarChart`, `TrendCard` |
 | 26 | Диаграммы | `DonutChart`, `ShareBar` |
 | 27 | Вкладки | `Tabs` |

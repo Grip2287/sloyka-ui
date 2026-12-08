@@ -109,6 +109,18 @@ describe('скрипты поведения', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
   });
 
+  it('theme.js: не трогает щелчок, который уже обработал React (ThemeToggle в React-приложении)', () => {
+    mount(sample('theme-toggle.html', 'Переключатель темы'));
+    const b = document.querySelector('[data-sl-theme-toggle]');
+    const before = b.innerHTML;
+    const ev = new MouseEvent('click', { bubbles: true, cancelable: true });
+    ev.preventDefault();
+    b.dispatchEvent(ev);
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+    expect(localStorage.getItem('sl-theme')).toBeNull();
+    expect(b.innerHTML).toBe(before);
+  });
+
   it('theme-head.js: ставит сохранённую тему до отрисовки', () => {
     localStorage.setItem('sl-theme', 'dark');
     run('theme-head.js');
