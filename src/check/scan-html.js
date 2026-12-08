@@ -85,7 +85,8 @@ export function scanHtml(source, known, scanJs) {
       const style = attrs.get('style');
       if (attrs.has('style') && !NATIVE_STYLE_ALLOWED.test(`style="${style}"`)) add('native-no-inline-style', line, nativeStyleMessage());
       if (!known.tags.has(tag)) add('native-own-tag', line, nativeOwnTagMessage(tag));
-      else if (!classes.some((c) => c.startsWith('sl-'))) {
+      // Скрытое поле (HiddenField) ничего не рисует: его можно класть прямо в форму и карточку.
+      else if (!classes.some((c) => c.startsWith('sl-')) && !(tag === 'input' && attrs.get('type') === 'hidden')) {
         const parent = [...stack].reverse().find((e) => !DOCUMENT_TAGS.has(e.tag) || e.tag === 'body');
         if (!parent || parent.tag === 'body' || parent.slot) add('native-own-tag', line, nativeSlotMessage(tag, parent?.slot ?? null));
       }

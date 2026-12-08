@@ -30,13 +30,16 @@ export const Switch = defineMeta(SwitchImpl, {
   },
 });
 
-export type CheckboxProps = SwitchProps;
+export interface CheckboxProps extends SwitchProps {
+  /** Что получит сервер у отмеченного флажка (по умолчанию «on»). У снятого флажка поля в форме нет. */
+  value?: string;
+}
 
-function CheckboxImpl({ checked, defaultChecked, onChange, name, disabled, children }: CheckboxProps) {
+function CheckboxImpl({ checked, defaultChecked, onChange, name, value, disabled, children }: CheckboxProps) {
   checkChildren(CheckboxImpl as unknown as SloykaMarked, children);
   return (
     <label className="sl-check">
-      <input type="checkbox" name={name} checked={checked} defaultChecked={defaultChecked} disabled={disabled}
+      <input type="checkbox" name={name} value={value} checked={checked} defaultChecked={defaultChecked} disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)} />
       {children}
     </label>
@@ -46,7 +49,7 @@ export const Checkbox = defineMeta(CheckboxImpl, {
   n: '03', group: 'Переключатели', name: 'Checkbox', allowed: 'none',
   props: {
     checked: { type: 'boolean' }, defaultChecked: { type: 'boolean' }, onChange: { type: 'function' },
-    name: { type: 'string' }, disabled: { type: 'boolean' },
+    name: { type: 'string' }, value: { type: 'string' }, disabled: { type: 'boolean' },
   },
 });
 

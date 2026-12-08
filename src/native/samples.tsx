@@ -3,7 +3,7 @@
 // У каждого компонента из components.json должен быть хотя бы один пример (tests/unit/native.test.js).
 import type { ReactNode } from 'react';
 import {
-  Icon, Text, Stack, Grid, Page, Link, Image, Form, Button, ButtonGroup, Field, Search, Select, Textarea, Compose,
+  Icon, Text, Stack, Grid, Page, Link, Image, Form, Button, ButtonGroup, Field, HiddenField, Search, Select, Textarea, Compose,
   Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Card, KeyValue, Metric,
   LinkCard, Steps, Banner, Stats, List, Row, Group, Disclosure, Table, Empty, Dropzone, PageHeader, Toolbar, Topbar,
   StatusBar, DockButton, Menu, Picker, Tile, Window, Modal, Tooltip, Login, Nav, Shell, ThemeProvider, ThemeToggle,
@@ -95,7 +95,10 @@ export const SCRIPTS: Record<string, NativeScript> = {
 
 export const SAMPLES: Record<string, NativeSample[]> = {
   // 00 · Основа
-  Form: [{ title: 'Форма', node: <Form action="/save" method="post"><Field label="Название" name="title" /><Button variant="primary" type="submit">Сохранить</Button></Form> }],
+  Form: [
+    { title: 'Форма', node: <Form action="/save" method="post"><Field label="Название" name="title" /><Button variant="primary" type="submit">Сохранить</Button></Form> },
+    { title: 'Серверная форма с CSRF-токеном', node: <Form action="/save" method="post" encType="multipart/form-data"><HiddenField name="csrf" value="t0k3n" /><Field label="Название" name="title" required /><Button variant="primary" type="submit">Сохранить</Button></Form> },
+  ],
   Grid: [
     { title: 'Сетка на 3 колонки', node: <Grid columns="3" gap="3"><Text>Первая</Text><Text>Вторая</Text><Text>Третья</Text></Grid> },
     { title: 'Автосетка карточек', node: <Grid columns="auto" min="sm"><Text>Ячейка</Text><Text>Ячейка</Text></Grid> },
@@ -137,13 +140,20 @@ export const SAMPLES: Record<string, NativeSample[]> = {
     { title: 'Поле', node: <Field label="Имя пользователя" name="name" placeholder="Иван Петров" /> },
     { title: 'С подсказкой', node: <Field label="Почта" type="email" name="email" hint="Для уведомлений" /> },
     { title: 'С ошибкой', node: <Field label="Пароль" type="password" name="password" error="Не короче 8 символов" /> },
+    { title: 'Число с границами', node: <Field label="Сумма, ₽" type="number" name="sum" min={0} max={1000000} step="any" required /> },
+    { title: 'Дата', node: <Field label="Дата заявки" type="date" name="day" min="2026-01-01" max="2026-12-31" required /> },
+    { title: 'Дата и время', node: <Field label="Начало смены" type="datetime-local" name="start" /> },
   ],
+  HiddenField: [{ title: 'Скрытое поле', node: <HiddenField name="csrf" value="t0k3n" /> }],
   Search: [{ title: 'Поиск', node: <Search placeholder="Найти объект" /> }],
   Select: [{ title: 'Список', node: <Select label="Класс" name="kind" options={[{ value: 'video', label: 'Видео' }, { value: 'door', label: 'Дверь' }]} /> }],
   Textarea: [{ title: 'Многострочное поле', node: <Textarea label="Комментарий" name="note" /> }],
 
   // 03 · Переключатели
-  Checkbox: [{ title: 'Флажок', node: <Checkbox name="agree" defaultChecked>Получать отчёты</Checkbox> }],
+  Checkbox: [
+    { title: 'Флажок', node: <Checkbox name="agree" defaultChecked>Получать отчёты</Checkbox> },
+    { title: 'Флажок со значением', node: <Checkbox name="ids" value="17" defaultChecked>Заявка 17</Checkbox> },
+  ],
   Radio: [{ title: 'Переключатель', node: <Radio name="mode" value="auto" defaultChecked>Автоматически</Radio> }],
   RadioGroup: [{ title: 'Группа переключателей', node: <RadioGroup name="period" defaultValue="day" aria-label="Период"><Radio value="day">День</Radio><Radio value="week">Неделя</Radio></RadioGroup> }],
   Segmented: [{ title: 'Сегменты', node: <Segmented aria-label="Период" options={[{ value: 'day', label: 'День' }, { value: 'week', label: 'Неделя' }, { value: 'month', label: 'Месяц' }]} /> }],
@@ -176,7 +186,8 @@ export const SAMPLES: Record<string, NativeSample[]> = {
         <Card.Foot><Button size="sm">Открыть</Button></Card.Foot>
       </Card>
     ),
-  }, { title: 'Карточка-ссылка', node: <Card href="/objects/1"><Card.Head title="Склад" subtitle="Корпус Б" /></Card> }],
+  }, { title: 'Карточка-ссылка', node: <Card href="/objects/1"><Card.Head title="Склад" subtitle="Корпус Б" /></Card> },
+  { title: 'Секция с якорем (#analytics-details)', node: <Card id="analytics-details"><Card.Head title="Предложения" subtitle="За декабрь" /><KeyValue items={[['Подано', '42'], ['Утверждено', '17']]} /></Card> }],
   'Card.Head': [{ title: 'Шапка карточки', node: <Card><Card.Head title="КПП-2" subtitle="Въезд" aside={<Tag tone="warn">Медленно</Tag>} /></Card> }],
   'Card.Foot': [{ title: 'Низ карточки', node: <Card><Card.Head title="КПП-3" /><Card.Foot><Status tone="off">Выключен</Status><Button size="sm">Включить</Button></Card.Foot></Card> }],
   KeyValue: [{ title: 'Пары «название — значение»', node: <KeyValue items={[['Адрес', '10.0.0.1'], ['Порт', '9100']]} /> }],

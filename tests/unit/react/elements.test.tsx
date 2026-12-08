@@ -190,7 +190,7 @@ describe('Field family', () => {
     expect(container.querySelector('input')!.value).toBe('zz');
   });
   it('bad type -> text + warning', () => {
-    const { container } = render(<Field label="x" type={'date' as any} />);
+    const { container } = render(<Field label="x" type={'color' as any} />);
     expect(container.querySelector('input')!.hasAttribute('type')).toBe(false);
     expect(warn).toHaveBeenCalled();
   });
