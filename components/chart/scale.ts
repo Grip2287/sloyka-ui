@@ -33,7 +33,7 @@ export function labelTier(i: number, n: number, target = 6): -1 | 0 | 1 {
 }
 
 /** Цвета серий по порядку; после третьей — серый (больше трёх цветов на графике не различить). */
-export const seriesColor = (i: number): string => (i < 3 ? `var(--sl-viz-${i + 1})` : 'var(--sl-off)');
+export const seriesColor = (i: number): string => (i < 8 ? `var(--sl-viz-${i + 1})` : 'var(--sl-off)');
 
 /** Где показать подсказку у точки: справа от неё в левой половине, слева — в правой. */
 export const tipSide = (x: number): 'right' | 'left' => (x < 50 ? 'right' : 'left');

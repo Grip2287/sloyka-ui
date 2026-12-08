@@ -70,7 +70,7 @@ export type { NavProps, NavSectionProps, NavItemProps, NavGroupProps } from './c
 export { Shell } from './components/shell/Shell';
 export type { ShellProps } from './components/shell/Shell';
 export { ThemeProvider, ThemeToggle, useTheme } from './components/theme/Theme';
-export type { ThemeProviderProps, ThemeChoice, ResolvedTheme, ThemeState } from './components/theme/Theme';
+export type { ThemeProviderProps, ThemeChoice, ResolvedTheme, ThemeState, Palette } from './components/theme/Theme';
 export { ThemeScript } from './components/theme/ThemeScript';
 export { Footer } from './components/footer/Footer';
 export type { FooterProps } from './components/footer/Footer';

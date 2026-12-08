@@ -156,9 +156,9 @@ describe('DonutChart', () => {
     expect(tips[1].textContent).toBe('ПредупреждениеКоличество9 · 6 %');
     onlyDataStyles(container.firstElementChild!);
   });
-  it('без тонов — цвета серий по порядку, после третьей — серый', () => {
+  it('без тонов — цвета серий по порядку', () => {
     const { container } = render(<DonutChart title="Типы" items={[1, 2, 3, 4].map((v) => ({ label: `Т${v}`, value: v }))} />);
-    expect($$(container, '.sl-donut__seg').map(styleOf)).toEqual(['--c:var(--sl-viz-1)', '--c:var(--sl-viz-2)', '--c:var(--sl-viz-3)', '--c:var(--sl-off)']);
+    expect($$(container, '.sl-donut__seg').map(styleOf)).toEqual(['--c:var(--sl-viz-1)', '--c:var(--sl-viz-2)', '--c:var(--sl-viz-3)', '--c:var(--sl-viz-4)']);
   });
 });
 
