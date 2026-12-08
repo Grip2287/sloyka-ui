@@ -44,3 +44,29 @@ export const Playground = {
     </Frame>
   ),
 };
+
+const GroupedNav = ({ rail }: { rail?: boolean }) => (
+  <Nav rail={rail} current="/roles">
+    <Nav.Item href="/" icon="grid">Объекты</Nav.Item>
+    <Nav.Item href="/journal" icon="journal" count={3}>Журнал</Nav.Item>
+    <Nav.Group title="Настройки" icon="settings">
+      <Nav.Item href="/users" icon="users">Пользователи</Nav.Item>
+      <Nav.Item href="/roles" icon="shield">Роли</Nav.Item>
+    </Nav.Group>
+    <Nav.Group title="Отчёты" icon="chart">
+      <Nav.Item href="/reports/day" icon="calendar">За день</Nav.Item>
+      <Nav.Item href="/reports/month" icon="chart">За месяц</Nav.Item>
+    </Nav.Group>
+  </Nav>
+);
+
+export const Groups = {
+  name: 'Сворачиваемые группы',
+  parameters: { docs: { description: { story: 'Nav.Group — группа пунктов, которая сворачивается по щелчку или Enter. Работает без JavaScript (details). Группа с текущим пунктом раскрыта сама; defaultOpen раскрывает остальные. На телефоне заголовок группы не закрывает меню, выбор пункта — закрывает.' } } },
+  render: () => (
+    <div className="row" style={{ alignItems: 'stretch', gap: 16 }}>
+      <Frame><GroupedNav /></Frame>
+      <Frame><GroupedNav rail /></Frame>
+    </div>
+  ),
+};

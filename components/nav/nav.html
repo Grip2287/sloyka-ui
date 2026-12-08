@@ -1,4 +1,4 @@
-<!-- Sloyka · Nav, Nav.Item, Nav.Section. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Sloyka · Nav, Nav.Group, Nav.Item, Nav.Section. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
 <!-- Стили: <link rel="stylesheet" href="nav.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css"> -->
 
 <!-- Nav · Боковое меню -->
@@ -11,6 +11,24 @@
 <!-- Nav · Рейл -->
 <nav class="sl-nav sl-nav--rail" aria-label="Разделы">
   <a href="/" class="sl-nav__item" aria-current="page"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg><span class="sl-nav__label">Объекты</span></a>
+</nav>
+
+<!-- Nav.Group · Сворачиваемая группа -->
+<nav class="sl-nav" aria-label="Разделы">
+  <a href="/" class="sl-nav__item"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg><span class="sl-nav__label">Объекты</span></a>
+  <details class="sl-nav__group" open="">
+    <summary class="sl-nav__head"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.9 3.4L7.2 1.9L8.8 1.9L9.1 3.4L10.5 4.0L11.8 3.1L12.9 4.2L12.0 5.5L12.6 6.9L14.1 7.2L14.1 8.8L12.6 9.1L12.0 10.5L12.9 11.8L11.8 12.9L10.5 12.0L9.1 12.6L8.8 14.1L7.2 14.1L6.9 12.6L5.5 12.0L4.2 12.9L3.1 11.8L4.0 10.5L3.4 9.1L1.9 8.8L1.9 7.2L3.4 6.9L4.0 5.5L3.1 4.2L4.2 3.1L5.5 4.0z"/><circle cx="8" cy="8" r="2"/></svg><span class="sl-nav__label">Настройки</span><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+    <div class="sl-nav__items">
+      <a href="/users" class="sl-nav__item"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5.8" r="2.2"/><path d="M2 13c.5-2.3 2-3.5 4-3.5s3.5 1.2 4 3.5"/><path d="M10.5 3.8a2 2 0 0 1 0 4M12 9.8c1.2.4 1.8 1.4 2 3"/></svg><span class="sl-nav__label">Пользователи</span></a>
+      <a href="/roles" class="sl-nav__item" aria-current="page"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5 2v3.9c0 3-2.1 5-5 6.3-2.9-1.3-5-3.3-5-6.3V3.8z"/></svg><span class="sl-nav__label">Роли</span></a>
+    </div>
+  </details>
+  <details class="sl-nav__group">
+    <summary class="sl-nav__head"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5h11"/><path d="M4.5 11V8M8 11V4M11.5 11V6.5"/></svg><span class="sl-nav__label">Отчёты</span><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+    <div class="sl-nav__items">
+      <a href="/reports/day" class="sl-nav__item"><svg class="sl-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg><span class="sl-nav__label">За день</span></a>
+    </div>
+  </details>
 </nav>
 
 <!-- Nav.Item · Пункт меню -->

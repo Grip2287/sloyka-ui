@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, type ReactNode } from 'react';
+import { Children, createContext, isValidElement, useContext, type ReactNode } from 'react';
 import type { SloykaMarked } from '../../src/core';
 import { defineMeta, cx, checkChildren, renderLink, type LinkLike } from '../../src/core';
 import { Icon, type IconName } from '../icon/Icon';
@@ -34,7 +34,7 @@ function NavImpl({ current, rail, 'aria-label': label, id, children }: NavProps)
   );
 }
 const NavBase = defineMeta(NavImpl, {
-  n: '24', group: 'Боковое меню: полное и рейл', name: 'Nav', allowed: ['Nav.Section', 'Nav.Item'],
+  n: '24', group: 'Боковое меню: полное и рейл', name: 'Nav', allowed: ['Nav.Section', 'Nav.Item', 'Nav.Group'],
   props: { current: { type: 'string' }, rail: { type: 'boolean' }, 'aria-label': { type: 'string', default: 'Разделы' }, id: { type: 'string' } },
 });
 
@@ -84,4 +84,37 @@ const NavItem = defineMeta(NavItemImpl, {
   },
 });
 
-export const Nav = Object.assign(NavBase, { Section: NavSection, Item: NavItem });
+export interface NavGroupProps {
+  title: string;
+  icon: IconName;
+  /** Раскрыть сразу. Группа с текущим пунктом раскрывается сама. */
+  defaultOpen?: boolean;
+  /** Пункты Nav.Item. */
+  children?: ReactNode;
+}
+/** Сворачиваемая группа пунктов: <details>, работает без JS и с клавиатуры (Enter, пробел). */
+function NavGroupImpl({ title, icon, defaultOpen, children }: NavGroupProps) {
+  checkChildren(NavGroupImpl as unknown as SloykaMarked, children);
+  const current = useContext(CurrentContext);
+  const hasCurrent = current !== undefined && Children.toArray(children).some((c) => {
+    if (!isValidElement(c)) return false;
+    const pr = c.props as { href?: string; id?: string };
+    return pr.href === current || pr.id === current;
+  });
+  return (
+    <details className="sl-nav__group" open={defaultOpen || hasCurrent || undefined}>
+      <summary className="sl-nav__head">
+        <Icon name={icon} />
+        <span className="sl-nav__label">{title}</span>
+        <Icon name="chevron-down" />
+      </summary>
+      <div className="sl-nav__items">{children}</div>
+    </details>
+  );
+}
+const NavGroup = defineMeta(NavGroupImpl, {
+  n: '24', group: 'Боковое меню: полное и рейл', name: 'Nav.Group', allowed: ['Nav.Item'],
+  props: { title: { type: 'string', required: true }, icon: { type: 'IconName', required: true }, defaultOpen: { type: 'boolean' } },
+});
+
+export const Nav = Object.assign(NavBase, { Section: NavSection, Item: NavItem, Group: NavGroup });

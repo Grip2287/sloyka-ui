@@ -321,6 +321,21 @@ export const SAMPLES: Record<string, NativeSample[]> = {
   Nav: [{ title: 'Боковое меню', node: NAV }, { title: 'Рейл', node: <Nav rail current="/"><Nav.Item href="/" icon="grid">Объекты</Nav.Item></Nav> }],
   'Nav.Item': [{ title: 'Пункт меню', node: <Nav><Nav.Item href="/users" icon="users" count="2">Пользователи</Nav.Item></Nav> }],
   'Nav.Section': [{ title: 'Заголовок раздела меню', node: <Nav><Nav.Section title="Настройки" /></Nav> }],
+  'Nav.Group': [{
+    title: 'Сворачиваемая группа',
+    node: (
+      <Nav current="/roles">
+        <Nav.Item href="/" icon="grid">Объекты</Nav.Item>
+        <Nav.Group title="Настройки" icon="settings">
+          <Nav.Item href="/users" icon="users">Пользователи</Nav.Item>
+          <Nav.Item href="/roles" icon="shield">Роли</Nav.Item>
+        </Nav.Group>
+        <Nav.Group title="Отчёты" icon="chart">
+          <Nav.Item href="/reports/day" icon="calendar">За день</Nav.Item>
+        </Nav.Group>
+      </Nav>
+    ),
+  }],
   Shell: [
     { title: 'Каркас админки', node: withTheme(<Shell topbar={TOPBAR} nav={NAV}><PageHeader title="Объекты" /></Shell>) },
     { title: 'Каркас с подвалом', node: withTheme(<Shell topbar={TOPBAR} nav={NAV} footer={<Footer text="© 2026 «Пульт» · версия 4.2.0" links={[{ label: 'Помощь', href: '/help' }]} />}><PageHeader title="Объекты" /></Shell>) },

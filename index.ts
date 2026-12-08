@@ -66,7 +66,7 @@ export type { TooltipProps } from './components/tooltip/Tooltip';
 export { Login } from './components/login/Login';
 export type { LoginProps, LoginValues } from './components/login/Login';
 export { Nav } from './components/nav/Nav';
-export type { NavProps, NavSectionProps, NavItemProps } from './components/nav/Nav';
+export type { NavProps, NavSectionProps, NavItemProps, NavGroupProps } from './components/nav/Nav';
 export { Shell } from './components/shell/Shell';
 export type { ShellProps } from './components/shell/Shell';
 export { ThemeProvider, ThemeToggle, useTheme } from './components/theme/Theme';
