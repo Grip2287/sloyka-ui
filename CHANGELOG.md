@@ -1,5 +1,48 @@
 # sloyka
 
+## 4.1.0
+
+### Minor Changes
+
+- 302bec9: Графики: 8 цветов серий вместо 3 (`--sl-viz-1…8`; раньше с четвёртой серии всё было серым) и пять палитр на выбор — основная, `calm`, `contrast` (для нарушений цветового зрения), `vivid`, `mono`. Выбор: `<ThemeProvider palette="calm">` или атрибут `data-palette` на `<html>`. Светлый и тёмный вариант подставляются сами.
+- 302bec9: FileInput — поле загрузки файла (группа 02 · Поля ввода): настоящий `<input type="file">` с подписью, пояснением и ошибкой; `accept`, `multiple`, `required`, `disabled`, `onChange(files)`. Работает без JS, с клавиатуры и перетаскиванием. Нативный вариант — `components/field/field.html`.
+- 302bec9: Nav.Group — сворачиваемая группа пунктов бокового меню (`title`, `icon`, `defaultOpen`). Работает без JS (`<details>`), с клавиатуры; группа с текущим пунктом раскрыта сама. На телефоне заголовок группы не закрывает меню, выбор пункта — закрывает. Нативный вариант — `components/nav/nav.html`.
+- 302bec9: Table: сортировка колонок ссылками. У колонки `sortHref` — заголовок становится ссылкой; проп `sort={{ key, direction: 'ascending' | 'descending' }}` отмечает текущую колонку (`aria-sort`, стрелка). На телефоне над карточками появляется строка «Сортировка:» с теми же ссылками. Работает без JS, нативный вариант — `components/table/table.html`.
+
+<!-- release-notes:start -->
+
+### Что нового и где лежит
+
+#### Добавлено
+
+- **FileInput** (02 · Поля ввода) — `import { FileInput } from 'sloyka'` · `components/field/Field.tsx` · Storybook: `компоненты-02-·-поля-ввода--default`
+- **HiddenField** (02 · Поля ввода) — `import { HiddenField } from 'sloyka'` · `components/field/Field.tsx` · Storybook: `компоненты-02-·-поля-ввода--default`
+- **Nav.Group** (24 · Боковое меню: полное и рейл) — `import { Nav } from 'sloyka'` · `components/nav/Nav.tsx` · Storybook: `компоненты-24-·-боковое-меню-полное-и-рейл--default`
+
+#### Изменено
+
+- **Form** (00): новый проп `encType` (application/x-www-form-urlencoded · multipart/form-data · text/plain)
+- **ThemeProvider** (00): новый проп `palette` (base · calm · contrast · vivid · mono)
+- **Field** (02): новый проп `max`
+- **Field** (02): новый проп `min`
+- **Field** (02): новый проп `step`
+- **Field** (02): `type` — новые значения `date`, `datetime-local`
+- **Checkbox** (03): новый проп `value`
+- **Card** (06): новый проп `id`
+- **Card** (06): внутрь можно — Card.Head, Card.Foot, KeyValue, Metric, Table, Button, ButtonGroup, Field, HiddenField, FileInput, Search, Select, Textarea, Compose, Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Text, Stack, Grid, Link, Image (было — Card.Head, Card.Foot, KeyValue, Metric, Table, Button, ButtonGroup, Field, Search, Select, Textarea, Compose, Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Text, Stack, Grid, Link, Image)
+- **Table** (13): новый проп `sort`
+- **Nav** (24): внутрь можно — Nav.Section, Nav.Item, Nav.Group (было — Nav.Section, Nav.Item)
+
+#### Удалено
+
+Ничего.
+
+#### Нужно поправить в сайтах
+
+Ничего: обновление без правок. После обновления запустите `npx sloyka-check src`.
+
+<!-- release-notes:end -->
+
 ## 4.0.0
 
 ### Major Changes
