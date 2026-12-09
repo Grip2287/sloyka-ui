@@ -1,4 +1,4 @@
-// Выпуск на GitHub для версии из package.json, если она уже опубликована в npm, а выпуска ещё нет.
+// Выпуск на GitHub для версии из package.json, когда она появится в npm (ждёт до 5 минут), если выпуска ещё нет.
 // Запускается в release.yml после changesets/action: changesets/action@v1 не понимает вывод
 // @changesets/cli 3 и сам выпуск не создаёт (так потерялся выпуск 3.0.0).
 // Повторный запуск ничего не делает. Нужны GITHUB_TOKEN, GITHUB_REPOSITORY и GITHUB_SHA (коммит для тега).
@@ -18,9 +18,24 @@ export function changelogSection(text, version) {
   return lines.slice(start + 1, end).join('\n').trim();
 }
 
+/**
+ * Ждёт, пока npm покажет версию: сразу после публикации реестр минуту-две отвечает 404
+ * (так пропали выпуски 4.1.0 и 4.1.1). Версия уже есть — ответ сразу, без ожидания.
+ */
+export async function waitForNpm(check, { attempts = 21, delayMs = 15000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = console.log } = {}) {
+  for (let i = 1; i <= attempts; i++) {
+    if (check()) return true;
+    if (i < attempts) {
+      log(`Версии пока нет в npm, жду ${delayMs / 1000} с (попытка ${i} из ${attempts}).`);
+      await sleep(delayMs);
+    }
+  }
+  return false;
+}
+
 function publishedOnNpm(name, version) {
   try {
-    return execFileSync('npm', ['view', `${name}@${version}`, 'version'], { encoding: 'utf8', shell: process.platform === 'win32' }).trim() === version;
+    return execFileSync('npm', ['view', `${name}@${version}`, 'version', '--prefer-online'], { encoding: 'utf8', shell: process.platform === 'win32' }).trim() === version;
   } catch { return false; }
 }
 
@@ -30,7 +45,10 @@ async function main() {
   const { name, version } = JSON.parse(readFileSync('package.json', 'utf8'));
   const tag = `v${version}`;
 
-  if (!publishedOnNpm(name, version)) { console.log(`${name}@${version} ещё нет в npm — выпуск на GitHub не нужен.`); return; }
+  // Версии из package.json нет в npm только сразу после слияния «Version Packages»: её только что опубликовали.
+  if (!(await waitForNpm(() => publishedOnNpm(name, version)))) {
+    throw new Error(`${name}@${version} так и не появилась в npm за 5 минут — выпуск на GitHub не создан. Проверьте шаг публикации.`);
+  }
 
   const api = (path, init = {}) => fetch(`https://api.github.com/repos/${repo}${path}`, {
     ...init,
