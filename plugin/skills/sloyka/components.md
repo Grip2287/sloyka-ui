@@ -1,6 +1,6 @@
 # Компоненты Sloyka — справочник
 
-Сгенерировано `npm run gen:docs` из `components.json` (sloyka 2.0.1). Не править руками.
+Сгенерировано `npm run gen:docs` из `components.json` (sloyka 4.1.1). Не править руками.
 
 Импорт всех компонентов: `import { … } from 'sloyka'`. Стили один раз в корне: `import 'sloyka/styles.css'`.
 Другого API нет: ни `className`, ни `style`, ни своих тегов. Значения `enum` — только из списка.
@@ -14,6 +14,7 @@
 | Проп | Тип | Значения | По умолчанию | Заметка |
 |---|---|---|---|---|
 | `action` | string |  |  |  |
+| `encType` | enum | application/x-www-form-urlencoded · multipart/form-data · text/plain |  |  |
 | `method` | enum | get · post | 'get' |  |
 | `onSubmit` | function |  |  |  |
 
@@ -98,6 +99,7 @@
 | Проп | Тип | Значения | По умолчанию | Заметка |
 |---|---|---|---|---|
 | `defaultTheme` | enum | light · dark · system | 'system' |  |
+| `palette` | enum | base · calm · contrast · vivid · mono | 'base' |  |
 | `storageKey` | string |  | 'sl-theme' |  |
 
 ### ThemeScript
@@ -178,12 +180,52 @@
 | `hint` | string |  |  |  |
 | `inputMode` | string |  |  |  |
 | `label` | string |  |  |  |
+| `max` | number \| string |  |  |  |
+| `min` | number \| string |  |  |  |
 | `name` | string |  |  |  |
 | `onChange` | function |  |  |  |
 | `placeholder` | string |  |  |  |
 | `required` | boolean |  |  |  |
-| `type` | enum | text · email · password · tel · number · url | 'text' |  |
+| `step` | number \| 'any' |  |  |  |
+| `type` | enum | text · email · password · tel · number · url · date · datetime-local | 'text' |  |
 | `value` | string |  |  |  |
+
+### Fieldset
+
+Внутрь: текст и любые компоненты Sloyka.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `aria-label` | string |  |  |  |
+| `disabled` | boolean |  |  |  |
+| `legend` | string |  |  |  |
+
+### FileInput
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `accept` | string |  |  |  |
+| `aria-label` | string |  |  |  |
+| `disabled` | boolean |  |  |  |
+| `error` | string |  |  |  |
+| `hint` | string |  |  |  |
+| `label` | string |  |  |  |
+| `multiple` | boolean |  |  |  |
+| `name` | string |  |  |  |
+| `onChange` | function |  |  |  |
+| `onDrop` | function |  |  |  |
+| `required` | boolean |  |  |  |
+
+### HiddenField
+
+Внутрь: ничего.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `name` * | string |  |  |  |
+| `value` * | string |  |  |  |
 
 ### Search
 
@@ -206,16 +248,17 @@
 | Проп | Тип | Значения | По умолчанию | Заметка |
 |---|---|---|---|---|
 | `aria-label` | string |  |  |  |
-| `defaultValue` | string |  |  |  |
+| `defaultValue` | string \| string[] |  |  |  |
 | `disabled` | boolean |  |  |  |
 | `error` | string |  |  |  |
 | `hint` | string |  |  |  |
 | `label` | string |  |  |  |
+| `multiple` | boolean |  |  |  |
 | `name` | string |  |  |  |
 | `onChange` | function |  |  |  |
 | `options` * | { value: string; label: string }[] |  |  |  |
 | `required` | boolean |  |  |  |
-| `value` | string |  |  |  |
+| `value` | string \| string[] |  |  |  |
 
 ### Textarea
 
@@ -248,6 +291,7 @@
 | `disabled` | boolean |  |  |  |
 | `name` | string |  |  |  |
 | `onChange` | function |  |  |  |
+| `value` | string |  |  |  |
 
 ### Radio
 
@@ -351,12 +395,13 @@
 
 ### Card
 
-Внутрь: Card.Head, Card.Foot, KeyValue, Metric, Table, Button, ButtonGroup, Field, Search, Select, Textarea, Compose, Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Text, Stack, Grid, Link, Image.
+Внутрь: Card.Head, Card.Foot, KeyValue, Metric, Table, Button, ButtonGroup, Field, HiddenField, FileInput, Search, Select, Textarea, Compose, Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Text, Stack, Grid, Link, Image.
 
 | Проп | Тип | Значения | По умолчанию | Заметка |
 |---|---|---|---|---|
 | `accent` | enum | ok · warn · crit · off |  |  |
 | `href` | string |  |  |  |
+| `id` | string |  |  |  |
 | `interactive` | boolean |  |  |  |
 | `linkAs` | component |  |  |  |
 
@@ -508,6 +553,7 @@
 | `onRowClick` | function |  |  |  |
 | `rowKey` * | string \| function |  |  |  |
 | `rows` * | object[] |  |  |  |
+| `sort` | { key: string; direction: 'ascending' \| 'descending' } |  |  |  |
 | `stack` | boolean |  | true |  |
 
 ## 14 · Пустое состояние и загрузка файла
@@ -544,6 +590,26 @@
 |---|---|---|---|---|
 | `aside` | ReactNode |  |  |  |
 | `title` * | string |  |  |  |
+
+### Section
+
+Внутрь: текст и любые компоненты Sloyka.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `aria-labelledby` | string |  |  |  |
+| `focusable` | boolean |  |  |  |
+| `id` | string |  |  |  |
+| `label` | string |  |  |  |
+| `measure` | string |  |  |  |
+| `onClick` | function |  |  |  |
+| `onPointerDown` | function |  |  |  |
+| `onPointerLeave` | function |  |  |  |
+| `onPointerMove` | function |  |  |  |
+| `onPointerUp` | function |  |  |  |
+| `onScroll` | function |  |  |  |
+| `ref` | Ref<HTMLElement> |  |  |  |
+| `role` | enum | region · log | 'region' |  |
 
 ### Toolbar
 
@@ -712,7 +778,7 @@
 
 ### Nav
 
-Внутрь: Nav.Section, Nav.Item.
+Внутрь: Nav.Section, Nav.Item, Nav.Group.
 
 | Проп | Тип | Значения | По умолчанию | Заметка |
 |---|---|---|---|---|
@@ -720,6 +786,16 @@
 | `current` | string |  |  |  |
 | `id` | string |  |  |  |
 | `rail` | boolean |  |  |  |
+
+### Nav.Group
+
+Внутрь: Nav.Item.
+
+| Проп | Тип | Значения | По умолчанию | Заметка |
+|---|---|---|---|---|
+| `defaultOpen` | boolean |  |  |  |
+| `icon` * | IconName |  |  |  |
+| `title` * | string |  |  |  |
 
 ### Nav.Item
 

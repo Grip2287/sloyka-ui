@@ -1,6 +1,6 @@
 'use client';
-import { useId, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react';
-import { defineMeta, pick, warnOnce } from '../../src/core';
+import { useId, useRef, useState, type ChangeEvent, type DragEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { defineMeta, pick, warnOnce, cx } from '../../src/core';
 import { Icon } from '../icon/Icon';
 import { Button } from '../button/Button';
 
@@ -110,28 +110,105 @@ export interface FileInputProps extends Chrome {
   multiple?: boolean;
   required?: boolean;
   disabled?: boolean;
-  /** Вызывается со списком выбранных файлов. */
+  /** Вызывается со списком выбранных файлов (и после выбора, и после сброса на поле). */
   onChange?: (files: File[], event: ChangeEvent<HTMLInputElement>) => void;
+  /** Файлы сброшены на поле: accepted=false, если сброс отклонён (в одиночное поле — несколько файлов). Для журнала событий. */
+  onDrop?: (files: File[], accepted: boolean) => void;
   /** Имя поля, если нет видимой подписи. */
   'aria-label'?: string;
 }
 
-/** Загрузка файла: настоящий input type=file. Работает без JS, с клавиатуры и перетаскиванием файла на поле. */
+const ONLY_ONE = 'Можно выбрать только один файл';
+
+/**
+ * Загрузка файла: настоящий input type=file. Работает без JS и с клавиатуры. Всё поле — зона сброса файлов
+ * (класс sl-field--drop при перетаскивании). Живой статус под полем называет выбранные файлы или ошибку сброса.
+ * Отключённое поле, в том числе внутри отключённого Fieldset, сброс игнорирует.
+ */
 export const FileInput = defineMeta(function FileInput(p: FileInputProps) {
   const assoc = useAssoc('FileInput', p, p['aria-label']);
+  const input = useRef<HTMLInputElement>(null);
+  const [over, setOver] = useState(false);
+  const [status, setStatus] = useState<{ text: string; error?: boolean }>({ text: '' });
+  /** Поле отключено само или внутри отключённого fieldset. */
+  const off = () => !input.current || input.current.matches(':disabled') || !!input.current.closest('fieldset[disabled]');
+  /** Файлы, не текст: только их принимает зона. */
+  const isFiles = (e: DragEvent) => Array.from(e.dataTransfer?.types ?? []).includes('Files');
+  const onDragOver = (e: DragEvent<HTMLLabelElement>) => {
+    if (!isFiles(e)) return;
+    e.preventDefault(); // иначе браузер откроет файл вместо страницы
+    if (off()) { e.dataTransfer.dropEffect = 'none'; return; }
+    e.dataTransfer.dropEffect = 'copy';
+    setOver(true);
+  };
+  const onDragLeave = (e: DragEvent<HTMLLabelElement>) => {
+    if (e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget)) return;
+    setOver(false);
+  };
+  const onDrop = (e: DragEvent<HTMLLabelElement>) => {
+    if (!isFiles(e)) return;
+    e.preventDefault();
+    setOver(false);
+    if (off()) return;
+    const files = Array.from(e.dataTransfer.files ?? []);
+    if (!files.length) return;
+    if (!p.multiple && files.length > 1) {
+      setStatus({ text: ONLY_ONE, error: true });
+      p.onDrop?.(files, false);
+      return;
+    }
+    const el = input.current!;
+    el.files = e.dataTransfer.files; // файлы уходят с формой, как выбранные вручную
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+    p.onDrop?.(files, true);
+  };
+  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files ?? []);
+    setStatus({ text: files.map((f) => f.name).join(', ') });
+    p.onChange?.(files, e);
+  };
   return (
-    <Shell label={p.label} hint={p.hint} error={p.error} ids={assoc}>
-      <input type="file" name={p.name} accept={p.accept} multiple={p.multiple} required={p.required} disabled={p.disabled}
-        {...assoc.aria} onChange={(e) => p.onChange?.(Array.from(e.target.files ?? []), e)} />
-    </Shell>
+    <label className={cx('sl-field', over && 'sl-field--drop')}
+      onDragEnter={onDragOver} onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}>
+      {p.label && <span className="sl-label" id={assoc.labelId}>{p.label}</span>}
+      <input ref={input} type="file" name={p.name} accept={p.accept} multiple={p.multiple} required={p.required} disabled={p.disabled}
+        {...assoc.aria} aria-invalid={p.error || status.error ? true : undefined} onChange={onChange} />
+      {p.hint && <span className="sl-hint" id={assoc.hintId}>{p.hint}</span>}
+      {p.error && <span className="sl-error" id={assoc.errorId}>{p.error}</span>}
+      <span className={cx('sl-file-status', status.error && 'sl-file-status--error')} role="status">{status.text}</span>
+    </label>
   );
 }, {
   n: '02', group: 'Поля ввода', name: 'FileInput', allowed: 'none',
   props: {
     label: { type: 'string' }, hint: { type: 'string' }, error: { type: 'string' }, name: { type: 'string' },
     accept: { type: 'string' }, multiple: { type: 'boolean' }, required: { type: 'boolean' }, disabled: { type: 'boolean' },
-    onChange: { type: 'function' }, 'aria-label': { type: 'string' },
+    onChange: { type: 'function' }, onDrop: { type: 'function' }, 'aria-label': { type: 'string' },
   },
+});
+
+export interface FieldsetProps {
+  /** Видимое название группы (legend) — оно же доступное имя. */
+  legend?: string;
+  /** Отключает все вложенные поля, кнопки и выбор файла: они недоступны и не уходят с формой. */
+  disabled?: boolean;
+  /** Имя группы, если нет видимого названия. */
+  'aria-label'?: string;
+  children?: ReactNode;
+}
+
+/** Группа полей: настоящий fieldset. Отключение группы отключает всё внутри, без JS. */
+export const Fieldset = defineMeta(function Fieldset(p: FieldsetProps) {
+  if (!p.legend && !p['aria-label']) warnOnce('Fieldset', 'name', 'нужен legend или aria-label: без них у группы нет имени');
+  return (
+    <fieldset className="sl-fieldset" disabled={p.disabled} aria-label={p.legend ? undefined : p['aria-label']}>
+      {p.legend && <legend className="sl-fieldset__legend">{p.legend}</legend>}
+      {p.children}
+    </fieldset>
+  );
+}, {
+  n: '02', group: 'Поля ввода', name: 'Fieldset', allowed: 'any',
+  props: { legend: { type: 'string' }, disabled: { type: 'boolean' }, 'aria-label': { type: 'string' } },
 });
 
 export interface SearchProps {
@@ -168,9 +245,13 @@ export interface SelectOption {
 export interface SelectProps extends Chrome {
   options: SelectOption[];
   name?: string;
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string, event: ChangeEvent<HTMLSelectElement>) => void;
+  /** Выбранное значение; при multiple — список значений. */
+  value?: string | string[];
+  defaultValue?: string | string[];
+  /** Первое выбранное значение, событие и список всех выбранных (для multiple). */
+  onChange?: (value: string, event: ChangeEvent<HTMLSelectElement>, values: string[]) => void;
+  /** Несколько значений: открытый список, выбор с Ctrl/Shift и пробелом; каждое значение уходит с формой отдельно под одним name. */
+  multiple?: boolean;
   required?: boolean;
   disabled?: boolean;
   'aria-label'?: string;
@@ -179,8 +260,9 @@ export interface SelectProps extends Chrome {
 export const Select = defineMeta(function Select(p: SelectProps) {
   const assoc = useAssoc('Select', p, p['aria-label']);
   const control = (
-    <select className="sl-select" name={p.name} value={p.value} defaultValue={p.defaultValue} required={p.required}
-      disabled={p.disabled} {...assoc.aria} onChange={(e) => p.onChange?.(e.target.value, e)}>
+    <select className="sl-select" name={p.name} value={p.value} defaultValue={p.defaultValue} multiple={p.multiple} required={p.required}
+      disabled={p.disabled} {...assoc.aria}
+      onChange={(e) => p.onChange?.(e.target.value, e, Array.from(e.target.selectedOptions, (o) => o.value))}>
       {p.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
   );
@@ -190,8 +272,9 @@ export const Select = defineMeta(function Select(p: SelectProps) {
   n: '02', group: 'Поля ввода', name: 'Select', allowed: 'none',
   props: {
     options: { type: '{ value: string; label: string }[]', required: true }, label: { type: 'string' }, hint: { type: 'string' },
-    error: { type: 'string' }, name: { type: 'string' }, value: { type: 'string' }, defaultValue: { type: 'string' },
-    onChange: { type: 'function' }, required: { type: 'boolean' }, disabled: { type: 'boolean' }, 'aria-label': { type: 'string' },
+    error: { type: 'string' }, name: { type: 'string' }, value: { type: 'string | string[]' }, defaultValue: { type: 'string | string[]' },
+    onChange: { type: 'function' }, multiple: { type: 'boolean' }, required: { type: 'boolean' }, disabled: { type: 'boolean' },
+    'aria-label': { type: 'string' },
   },
 });
 
