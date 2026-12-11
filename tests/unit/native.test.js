@@ -352,3 +352,57 @@ describe('скрипты поведения: шапка', () => {
     expect(b.getAttribute('aria-expanded')).toBe('false');
   });
 });
+
+describe('скрипты поведения: поле файла', () => {
+  beforeAll(() => run('file-input.js'));
+  beforeEach(() => { document.body.innerHTML = ''; });
+  const drop = (el, type, files = []) => {
+    const e = new Event(type, { bubbles: true, cancelable: true });
+    e.dataTransfer = { files, types: ['Files'], dropEffect: 'none' };
+    el.dispatchEvent(e);
+    return e;
+  };
+  /** jsdom не даёт записать в input.files не-FileList: следим за записью сами. */
+  const spyFiles = (input) => {
+    let cur = [];
+    const set = vi.fn((v) => { cur = v; });
+    Object.defineProperty(input, 'files', { configurable: true, get: () => cur, set });
+    return set;
+  };
+
+  it('file-input.js: зона сброса, статус, событие sl-file-drop', () => {
+    mount(sample('file-input.html', 'Файл'));
+    const zone = document.querySelector('.sl-field');
+    const set = spyFiles(zone.querySelector('input'));
+    const events = [];
+    zone.addEventListener('sl-file-drop', (e) => events.push(e.detail));
+    expect(drop(zone, 'dragenter', [new File(['x'], 'a.pdf')]).defaultPrevented).toBe(true);
+    expect(zone.classList.contains('sl-field--drop')).toBe(true);
+    const f = new File(['x'], 'a.pdf');
+    drop(zone, 'drop', [f]);
+    expect(zone.classList.contains('sl-field--drop')).toBe(false);
+    expect(set).toHaveBeenCalledWith([f]);
+    expect(zone.querySelector('.sl-file-status').textContent).toBe('a.pdf');
+    expect(events).toEqual([{ files: [f], accepted: true }]);
+  });
+
+  it('file-input.js: два файла в одиночное поле — ошибка, выбор прежний; отключённое поле не принимает', () => {
+    mount(sample('file-input.html', 'Файл'));
+    const zone = document.querySelector('.sl-field');
+    const input = zone.querySelector('input');
+    const set = spyFiles(input);
+    drop(zone, 'drop', [new File(['x'], 'a.pdf'), new File(['x'], 'b.pdf')]);
+    expect(set).not.toHaveBeenCalled();
+    const status = zone.querySelector('.sl-file-status');
+    expect(status.getAttribute('role')).toBe('status');
+    expect(status.textContent).toBe('Можно выбрать только один файл');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    mount(sample('fieldset.html', 'Отключённая группа'));
+    const z2 = document.querySelector('.sl-fieldset .sl-field:has(input[type="file"])');
+    const set2 = spyFiles(z2.querySelector('input'));
+    drop(z2, 'dragenter', [new File(['x'], 'a.pdf')]);
+    expect(z2.classList.contains('sl-field--drop')).toBe(false);
+    drop(z2, 'drop', [new File(['x'], 'a.pdf')]);
+    expect(set2).not.toHaveBeenCalled();
+  });
+});

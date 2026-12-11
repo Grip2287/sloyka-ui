@@ -1,5 +1,5 @@
-<!-- Sloyka · Compose, Field, FileInput, HiddenField, Search, Select, Textarea. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
-<!-- Стили: <link rel="stylesheet" href="field.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css">. Поведение: <script src="./compose.js"></script> -->
+<!-- Sloyka · Compose, Field, Fieldset, FileInput, HiddenField, Search, Select, Textarea. Сгенерировано из React-компонентов этой папки (npm run build), не править руками. -->
+<!-- Стили: <link rel="stylesheet" href="field.css"> (сам подключает ../../index.css) или <link rel="stylesheet" href="…/sloyka/dist/styles.css">. Поведение: <script src="./compose.js"></script> <script src="./file-input.js"></script> -->
 
 <!-- Compose · Строка сообщения -->
 <div class="sl-compose">
@@ -25,14 +25,29 @@
 <!-- Field · Дата и время -->
 <label class="sl-field"><span class="sl-label" id="sl-id-1">Начало смены</span><input class="sl-input" type="datetime-local" aria-labelledby="sl-id-1" name="start"/></label>
 
+<!-- Fieldset · Группа полей -->
+<fieldset class="sl-fieldset">
+  <legend class="sl-fieldset__legend">Контакты</legend>
+  <label class="sl-field"><span class="sl-label" id="sl-id-1">Почта</span><input class="sl-input" type="email" aria-labelledby="sl-id-1" name="email"/></label>
+  <label class="sl-field"><span class="sl-label" id="sl-id-2">Телефон</span><input class="sl-input" type="tel" aria-labelledby="sl-id-2" name="phone"/></label>
+</fieldset>
+
+<!-- Fieldset · Отключённая группа -->
+<fieldset class="sl-fieldset" disabled="">
+  <legend class="sl-fieldset__legend">Предпросмотр</legend>
+  <label class="sl-field"><span class="sl-label" id="sl-id-1">Название</span><input class="sl-input" aria-labelledby="sl-id-1" name="title"/></label>
+  <label class="sl-field"><span class="sl-label" id="sl-id-2">Вложение</span><input type="file" aria-labelledby="sl-id-2" name="doc"/><span class="sl-file-status" role="status"></span></label>
+  <button class="sl-btn" type="button">Проверить</button>
+</fieldset>
+
 <!-- FileInput · Файл -->
-<label class="sl-field"><span class="sl-label" id="sl-id-1">Договор</span><input type="file" accept=".pdf,.docx" required="" aria-labelledby="sl-id-1" aria-describedby="sl-id-2" name="contract"/><span class="sl-hint" id="sl-id-2">PDF или DOCX, до 10 МБ</span></label>
+<label class="sl-field"><span class="sl-label" id="sl-id-1">Договор</span><input type="file" accept=".pdf,.docx" required="" aria-labelledby="sl-id-1" aria-describedby="sl-id-2" name="contract"/><span class="sl-hint" id="sl-id-2">PDF или DOCX, до 10 МБ</span><span class="sl-file-status" role="status"></span></label>
 
 <!-- FileInput · Несколько фото -->
-<label class="sl-field"><span class="sl-label" id="sl-id-1">Фото объекта</span><input type="file" accept="image/*" multiple="" aria-labelledby="sl-id-1" name="photos"/></label>
+<label class="sl-field"><span class="sl-label" id="sl-id-1">Фото объекта</span><input type="file" accept="image/*" multiple="" aria-labelledby="sl-id-1" name="photos"/><span class="sl-file-status" role="status"></span></label>
 
 <!-- FileInput · С ошибкой -->
-<label class="sl-field"><span class="sl-label" id="sl-id-1">Скан паспорта</span><input type="file" aria-labelledby="sl-id-1" aria-describedby="sl-id-3" aria-invalid="true" name="scan"/><span class="sl-error" id="sl-id-3">Файл больше 10 МБ</span></label>
+<label class="sl-field"><span class="sl-label" id="sl-id-1">Скан паспорта</span><input type="file" aria-labelledby="sl-id-1" aria-describedby="sl-id-3" aria-invalid="true" name="scan"/><span class="sl-error" id="sl-id-3">Файл больше 10 МБ</span><span class="sl-file-status" role="status"></span></label>
 
 <!-- HiddenField · Скрытое поле -->
 <input type="hidden" name="csrf" value="t0k3n"/>
@@ -46,6 +61,16 @@
   <select class="sl-select" name="kind" aria-labelledby="sl-id-1">
     <option value="video">Видео</option>
     <option value="door">Дверь</option>
+  </select>
+</label>
+
+<!-- Select · Несколько значений -->
+<label class="sl-field">
+  <span class="sl-label" id="sl-id-1">Метки</span>
+  <select class="sl-select" name="tags" multiple="" aria-labelledby="sl-id-1">
+    <option value="video" selected="">Видео</option>
+    <option value="door">Дверь</option>
+    <option value="alarm" selected="">Тревога</option>
   </select>
 </label>
 

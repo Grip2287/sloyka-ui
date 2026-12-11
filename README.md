@@ -6,7 +6,7 @@
 
 Сайт собирается **только из компонентов** Sloyka: свои теги, `className`, `style` и CSS для `.sl-*` запрещены, и это проверяется при сборке. Поэтому все сайты выглядят одинаково и обновляются одной версией пакета.
 
-📘 **Полная инструкция — [docs/GUIDE.md](docs/GUIDE.md).** Примеры запросов к Claude — [docs/PROMPTS.md](docs/PROMPTS.md).
+❓ **Что это, зачем и как начать — [docs/FAQ.md](docs/FAQ.md).** 📘 **Полная инструкция — [docs/GUIDE.md](docs/GUIDE.md).** Примеры запросов к Claude — [docs/PROMPTS.md](docs/PROMPTS.md).
 
 ## Быстрый старт
 

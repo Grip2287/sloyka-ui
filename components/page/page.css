@@ -14,4 +14,6 @@
     .sl-toolbar__end .sl-btn { flex: 1; }
   }
   .sl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--sl-3); }
+  /* Именованный раздел: сам не оформлен, только не даёт содержимому распереть сетку. */
+  .sl-section { display: block; min-width: 0; }
 }

@@ -96,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 |---|---|---|
 | 00 | Основа | `Text`, `Stack`, `Grid`, `Page`, `Link`, `Image`, `Form`, `Icon`, `ThemeProvider`, `ThemeScript`, `ThemeToggle` |
 | 01 | Кнопки | `Button`, `ButtonGroup` |
-| 02 | Поля ввода | `Field`, `Search`, `Select`, `Textarea`, `Compose` |
+| 02 | Поля ввода | `Field`, `FileInput`, `HiddenField`, `Search`, `Select`, `Textarea`, `Compose`, `Fieldset` |
 | 03 | Переключатели | `Segmented`, `Switch`, `Checkbox`, `Radio`, `RadioGroup` |
 | 04 | Теги и счётчики | `Tag`, `Count`, `Chip` |
 | 05 | Статусы | `Status`, `StatusPill` |
@@ -109,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | 12 | Раскрывающиеся разделы | `Disclosure` |
 | 13 | Таблица | `Table` |
 | 14 | Пустое состояние и загрузка файла | `Empty`, `Dropzone` |
-| 15 | Заголовок страницы и панель фильтров | `PageHeader`, `Toolbar`, `Toolbar.End` |
+| 15 | Заголовок страницы и панель фильтров | `PageHeader`, `Toolbar`, `Toolbar.End`, `Section` |
 | 16 | Верхняя панель | `Topbar` |
 | 17 | Строка состояния и плавающие кнопки | `StatusBar`, `DockButton` |
 | 18 | Меню аккаунта | `Menu`, `Menu.Item`, `Menu.Separator` |
@@ -271,6 +271,37 @@ toast.crit('Не удалось загрузить журнал');   // не и�
 - **Список файлов:** состояния `queued`, `uploading`, `done`, `error`. Кнопки «Отменить», «Повторить», «Удалить» появляются, если переданы обработчики.
 - **Лента событий:** новые сверху, по дням. Тон кружка: `crit`, `warn`, `ok`, без тона — действие человека или сведения; иконку можно задать сами (`icon`).
 
+### Формы: файлы, несколько значений, группы полей
+
+```tsx
+<Form action="/requests" method="post" encType="multipart/form-data">
+  <FileInput label="Вложение" name="doc" accept=".pdf,.docx" onDrop={(files, accepted) => log('file.drop', { accepted })} />
+  <Select label="Метки" name="tags" multiple defaultValue={['video', 'alarm']} options={tags} />
+  <Fieldset legend="Предпросмотр" disabled>
+    <Field label="Название" name="title" />
+    <FileInput label="Образец" name="sample" />
+  </Fieldset>
+</Form>
+```
+
+- **Файл:** всё поле — зона сброса. Во время перетаскивания у поля видна пунктирная рамка, сброшенные файлы уходят с формой, как выбранные вручную. Если в поле без `multiple` сбросить несколько файлов, под полем появится «Можно выбрать только один файл», а прежний выбор останется. Отключённое поле сброс игнорирует. `onDrop(files, accepted)` — для журнала событий; `onChange` вызывается и после выбора, и после сброса.
+- **Статус выбора** под полем называет выбранные файлы или ошибку сброса. Скринридер объявляет его сам, фокус не переходит.
+- **Несколько значений:** `Select` с `multiple` — открытый список, выбор с Ctrl/Shift и пробелом. `value` и `defaultValue` — список; каждое значение уходит с формой отдельно под одним `name`; `onChange(value, event, values)` — третий аргумент со всеми выбранными.
+- **Группа полей:** `Fieldset` с названием `legend` (или `aria-label`, если названия не видно). `disabled` отключает всё внутри — поля, кнопки, выбор и сброс файла, — и эти поля не уходят с формой.
+
+### Именованный раздел
+
+```tsx
+<Section id="funnel" label="Воронка заявок" measure="count"><Table … /></Section>
+<Section label="Этапы" ref={chartRef} onPointerMove={showTip} onPointerLeave={hideTip} onClick={pick}><BarChart … /></Section>
+<Section label="Обсуждение" role="log" focusable ref={logRef} onScroll={loadOlder}>{messages}</Section>
+```
+
+- `id` — якорь для ссылок `#funnel`; `label` (или `aria-labelledby` с id видимого заголовка) — имя раздела для скринридера.
+- `measure` ставит атрибут `data-measure`: по нему приложение понимает, в чём измерено содержимое.
+- `role="log"` — журнал, в который дописываются записи; `focusable` — раздел получает фокус с клавиатуры (например, чтобы прокручивать журнал стрелками).
+- Обработчики `onPointerDown`, `onPointerMove`, `onPointerUp`, `onPointerLeave`, `onClick`, `onScroll` и `ref` на элемент — для графиков и журналов, которым нужен доступ к разделу.
+
 ### Шапка, подвал и каркас страницы
 
 ```tsx
@@ -351,7 +382,7 @@ npm run storybook    # откроется http://localhost:6006
 | Фрагменты всех вариантов компонента | `native/<компонент>.html` (например `native/modal.html`, `native/button.html`) |
 | Справочник с разметкой по всем компонентам | `agents/native-components.md` |
 | То же для программ | `native/components.json` |
-| Скрипты поведения | `native/modal.js`, `menu.js`, `theme.js`, `theme-head.js`, `toast.js`, `group.js`, `tooltip.js`, `segmented.js`, `compose.js`, `shell.js`, `window.js`, `tabs.js`, `breadcrumbs.js`, `date-picker.js`, `confirm.js` (вместе с `modal.js`), `code.js`, `header.js`. Графикам, диаграммам, пагинации, загрузке, списку файлов и ленте событий скрипт не нужен |
+| Скрипты поведения | `native/modal.js`, `menu.js`, `theme.js`, `theme-head.js`, `toast.js`, `group.js`, `tooltip.js`, `segmented.js`, `compose.js`, `shell.js`, `window.js`, `tabs.js`, `breadcrumbs.js`, `date-picker.js`, `confirm.js` (вместе с `modal.js`), `code.js`, `header.js`, `file-input.js`. Графикам, диаграммам, пагинации, загрузке, списку файлов и ленте событий скрипт не нужен |
 | Стили и шрифты | `dist/styles.css`, `dist/fonts/` |
 
 **Когда выбирать.** Модули для системы «Предикат» и любые проекты, где нужен чистый HTML и CSS. ИИ-агент выбирает этот способ сам, если в запросе есть слово «Предикат» или просьба «только HTML и CSS» (раздел 9).

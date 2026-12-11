@@ -26,4 +26,15 @@
   .sl-field input[type="file"]:disabled { opacity: .45; cursor: not-allowed; }
   .sl-field input[type="file"]:disabled::file-selector-button { cursor: not-allowed; }
   .sl-field input[type="file"][aria-invalid="true"]::file-selector-button { border-color: var(--sl-crit); }
+  /* Зона сброса файлов: всё поле, рамка видна только во время перетаскивания. */
+  .sl-field--drop { outline: 2px dashed var(--sl-focus); outline-offset: 4px; border-radius: var(--sl-r-sm); background: color-mix(in srgb, var(--sl-focus) 6%, transparent); }
+  .sl-file-status { font-size: var(--sl-fs-small); color: var(--sl-text-2); overflow-wrap: anywhere; }
+  .sl-file-status--error { color: var(--sl-crit); }
+  /* Пустой статус не занимает места, но остаётся живой областью: скринридер прочтёт, когда появится текст. */
+  .sl-file-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sl-select[multiple] { height: auto; min-height: calc(var(--sl-h-md) * 2); padding: 4px; background-image: none; }
+  .sl-select[multiple] option { padding: 6px 8px; border-radius: var(--sl-r-sm); }
+  /* Группа полей: без рамки браузера; legend — как заголовок группы. */
+  .sl-fieldset { display: grid; gap: var(--sl-3); min-width: 0; margin: 0; padding: 0; border: 0; }
+  .sl-fieldset__legend { padding: 0; margin-bottom: var(--sl-3); font-size: var(--sl-fs-body); font-weight: 600; color: var(--sl-text); }
 }

@@ -89,6 +89,14 @@ describe('sloyka-check: fixtures', () => {
     for (const tag of ['button', 'a', 'input', 'textarea', 'select', 'table', 'h1', 'p', 'img', 'form', 'ul', 'dialog', 'div', 'span'])
       for (const m of nativeElementMessage(tag).matchAll(/([A-Z][A-Za-z.]+) \d\d/g)) expect(names.has(m[1]), `${tag} → ${m[1]}`).toBe(true);
   });
+
+  it('советует Fieldset, Section и FileInput вместо fieldset, section, output', () => {
+    expect(nativeElementMessage('fieldset')).toContain('Fieldset 02');
+    expect(nativeElementMessage('legend')).toContain('Fieldset 02');
+    expect(nativeElementMessage('section')).toContain('Section 15');
+    expect(nativeElementMessage('output')).toContain('FileInput 02');
+    expect(nativeElementMessage('input')).toContain('FileInput 02');
+  });
 });
 
 describe('sloyka-check: ESLint and Stylelint match the CLI', () => {

@@ -3,7 +3,7 @@
 // У каждого компонента из components.json должен быть хотя бы один пример (tests/unit/native.test.js).
 import type { ReactNode } from 'react';
 import {
-  Icon, Text, Stack, Grid, Page, Link, Image, Form, Button, ButtonGroup, Field, HiddenField, FileInput, Search, Select, Textarea, Compose,
+  Icon, Text, Stack, Grid, Page, Section, Link, Image, Form, Button, ButtonGroup, Field, HiddenField, FileInput, Fieldset, Search, Select, Textarea, Compose,
   Segmented, Switch, Checkbox, Radio, RadioGroup, Tag, Count, Chip, Status, StatusPill, Card, KeyValue, Metric,
   LinkCard, Steps, Banner, Stats, List, Row, Group, Disclosure, Table, Empty, Dropzone, PageHeader, Toolbar, Topbar,
   StatusBar, DockButton, Menu, Picker, Tile, Window, Modal, Tooltip, Login, Nav, Shell, ThemeProvider, ThemeToggle,
@@ -80,6 +80,7 @@ export const SCRIPTS: Record<string, NativeScript> = {
   Group: { file: 'group.js', about: 'Щелчок по заголовку группы сворачивает и разворачивает её. Событие `sl-toggle` (`detail.collapsed`) на `.sl-group`.' },
   Tooltip: { file: 'tooltip.js', about: 'Подсказка появляется при наведении и фокусе, Esc её скрывает.' },
   Segmented: { file: 'segmented.js', about: 'Выбор сегмента щелчком и стрелками. Событие `change` (`detail.value`) на `.sl-segmented`; значение — атрибут `value` кнопки.' },
+  FileInput: { file: 'file-input.js', about: 'Поле — зона сброса файлов: при перетаскивании у `.sl-field` класс `sl-field--drop`, сброшенные файлы попадают в поле и уходят с формой. В одиночное поле несколько файлов не принимаются: статус `.sl-file-status` показывает ошибку, прежний выбор остаётся. Отключённое поле (и поле в отключённом `fieldset`) сброс игнорирует. Статус называет выбранные файлы. Событие `sl-file-drop` (`detail.files`, `detail.accepted`) на `.sl-field`.' },
   Compose: { file: 'compose.js', about: 'Enter или кнопка отправляют текст: событие `sl-send` (`detail.value`) на `.sl-compose`, поле очищается. Пустой текст не отправляется.' },
   Shell: { file: 'shell.js', about: 'Меню на телефоне: кнопка в верхней панели открывает и закрывает его, Esc, затемнение и выбор пункта закрывают. Без скрипта меню открывается ссылкой `#sl-nav`.' },
   Tabs: { file: 'tabs.js', about: 'Щелчок и стрелки ← →, Home, End переключают вкладки и показывают нужную панель (у остальных `hidden`). Событие `change` (`detail.value`) на `.sl-tabs-box`; значение — атрибут `value` вкладки.' },
@@ -106,6 +107,10 @@ export const SAMPLES: Record<string, NativeSample[]> = {
   Icon: [{ title: 'Иконка', node: <Icon name="bell" /> }, { title: 'Иконка 20 px', node: <Icon name="bell" size="20" /> }],
   Image: [{ title: 'Картинка', node: <Image src="/photo.jpg" alt="Вид на КПП" width={320} height={180} radius="md" /> }],
   Link: [{ title: 'Ссылка', node: <Link href="/journal">Журнал</Link> }, { title: 'Внешняя ссылка', node: <Link href="https://example.com" external>Сайт</Link> }],
+  Section: [
+    { title: 'Раздел с якорем', node: <Section id="funnel" label="Воронка заявок" measure="count"><Text>Содержимое раздела</Text></Section> },
+    { title: 'Журнал', node: <Section label="Обсуждение" role="log" focusable><Text>Запись журнала</Text></Section> },
+  ],
   Page: [{ title: 'Страница', node: <Page width="narrow"><Text as="page">Настройки</Text></Page> }],
   Stack: [
     { title: 'Столбик', node: <Stack gap="2"><Text>Первая строка</Text><Text>Вторая строка</Text></Stack> },
@@ -151,7 +156,14 @@ export const SAMPLES: Record<string, NativeSample[]> = {
     { title: 'С ошибкой', node: <FileInput label="Скан паспорта" name="scan" error="Файл больше 10 МБ" /> },
   ],
   Search: [{ title: 'Поиск', node: <Search placeholder="Найти объект" /> }],
-  Select: [{ title: 'Список', node: <Select label="Класс" name="kind" options={[{ value: 'video', label: 'Видео' }, { value: 'door', label: 'Дверь' }]} /> }],
+  Fieldset: [
+    { title: 'Группа полей', node: <Fieldset legend="Контакты"><Field label="Почта" type="email" name="email" /><Field label="Телефон" type="tel" name="phone" /></Fieldset> },
+    { title: 'Отключённая группа', node: <Fieldset legend="Предпросмотр" disabled><Field label="Название" name="title" /><FileInput label="Вложение" name="doc" /><Button type="button">Проверить</Button></Fieldset> },
+  ],
+  Select: [
+    { title: 'Список', node: <Select label="Класс" name="kind" options={[{ value: 'video', label: 'Видео' }, { value: 'door', label: 'Дверь' }]} /> },
+    { title: 'Несколько значений', node: <Select label="Метки" name="tags" multiple defaultValue={['video', 'alarm']} options={[{ value: 'video', label: 'Видео' }, { value: 'door', label: 'Дверь' }, { value: 'alarm', label: 'Тревога' }]} /> },
+  ],
   Textarea: [{ title: 'Многострочное поле', node: <Textarea label="Комментарий" name="note" /> }],
 
   // 03 · Переключатели
