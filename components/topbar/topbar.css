@@ -8,6 +8,6 @@
   .sl-brand__mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--sl-inverse); color: var(--sl-on-inverse); font-size: 13px; }
   @media (max-width: 767px) {
     .sl-topbar { padding: 0 10px; gap: 8px; }
-    .sl-topbar__title, .sl-hide-sm, .sl-brand__text { display: none; }
+    .sl-topbar__title, .sl-topbar__sep, .sl-hide-sm, .sl-brand__text { display: none; }
   }
 }

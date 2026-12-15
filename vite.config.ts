@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import preserveDirectives from 'rollup-preserve-directives';
+import { esbuildTargets } from './src/browsers.js';
 
 export default defineConfig(({ command }) => {
   // Пакет всегда собирается как production: иначе JSX компилируется в jsxDEV
@@ -15,6 +16,8 @@ const config = {
   // не различается, поэтому импорт без расширения сначала ищет .tsx/.ts.
   resolve: { extensions: ['.tsx', '.ts', '.mjs', '.js', '.jsx', '.json'] },
   build: {
+    // старые браузеры (src/browsers.js): синтаксис новее них переписывается
+    target: esbuildTargets(),
     emptyOutDir: false,
     lib: { entry: 'index.ts', formats: ['es'] },
     rollupOptions: {

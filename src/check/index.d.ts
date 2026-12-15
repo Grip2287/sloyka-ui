@@ -32,3 +32,12 @@ export interface CheckOptions {
 
 export const RULE_IDS: RuleId[];
 export function checkProject(dir: string, options?: CheckOptions): CheckResult;
+
+/** Имя отчёта для разработчика Sloyka: sloyka-report.md. */
+export const REPORT_FILE_NAME: string;
+/** Метка в начале отчёта, по которой sloyka-check узнаёт свой файл. */
+export const REPORT_MARK: string;
+/** Текст отчёта для разработчика Sloyka (Markdown) по результату checkProject. */
+export function buildReport(result: CheckResult, info: { project: string; sloyka: string; date: string }): string;
+/** Пишет отчёт, если есть нарушения, исключения, ошибки или предупреждения; иначе удаляет свой прежний. Возвращает путь или null. */
+export function writeReport(file: string, result: CheckResult, root: string): string | null;

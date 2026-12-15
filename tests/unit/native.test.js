@@ -78,6 +78,19 @@ describe('скрипты поведения', () => {
     expect(d.open).toBe(false);
   });
 
+  it('modal.js: в браузере без <dialog> (Safari до 15.4) окно открывается поверх страницы и закрывается', () => {
+    mount(sample('modal.html', 'Модальное окно (кнопка + окно)'));
+    const d = document.getElementById('user-modal');
+    // старый браузер: у <dialog> нет showModal, close и свойства open
+    for (const k of ['showModal', 'close', 'open']) Object.defineProperty(d, k, { value: undefined, configurable: true });
+    document.querySelector('[data-sl-open]').click();
+    expect(d.hasAttribute('open')).toBe(true);
+    expect(d.hasAttribute('data-fallback')).toBe(true);
+    key(d.querySelector('.sl-modal__body input'), 'Escape');
+    expect(d.hasAttribute('open')).toBe(false);
+    expect(d.hasAttribute('data-fallback')).toBe(false);
+  });
+
   it('menu.js: кнопка открывает меню, Esc и щелчок снаружи закрывают', () => {
     mount(`<p id="out">снаружи</p>${sample('menu.html', 'Меню с кнопкой')}`);
     const btn = document.querySelector('.sl-menu__trigger');

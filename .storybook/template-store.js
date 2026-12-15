@@ -92,11 +92,10 @@ export function componentCSS(key, { scale = 100, radius = -1 } = {}, scope = '')
 export function templateCSS(draft, name = 'Шаблон') {
   const comps = Object.entries(draft.components || {}).map(([k, v]) => componentCSS(k, v)).filter(Boolean);
   const body = [draft.theme ? themeCSS(draft.theme) : '', ...comps].filter(Boolean).join('\n');
+  // Без @layer: старый браузер выбросил бы слой целиком. Шаблон подключается после библиотеки и побеждает её
+  // порядком — селекторы у него те же, что у токенов и компонентов.
   return `/* Sloyka · ${name}. Подключайте после стилей библиотеки. */
-@layer sl.reset, sl.tokens, sl.base, sl.components, sl.template;
-@layer sl.template {
-${body.split('\n').map(l => '  ' + l).join('\n')}
-}
+${body}
 `;
 }
 

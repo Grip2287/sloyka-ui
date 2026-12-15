@@ -24,3 +24,34 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: failure()
         with: { name: playwright-report, path: playwright-report, retention-days: 14 }
+
+  # Готовый пакет в старых и новых браузерах (Факел-12): npm pack → тестовое приложение → Chromium 92, Firefox 91,
+  # новые Chrome, Edge, Firefox; обе темы; ширины 320–1440. Провал этой задачи проваливает CI — выпуск не запускается.
+  compat:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm run build
+      - name: Браузеры
+        run: |
+          apt-get update -qq && apt-get install -y -qq unzip bzip2 libdbus-glib-1-2 >/dev/null
+          npx playwright install chrome msedge firefox
+          mkdir -p /opt/old && cd /opt/old
+          curl -sSLo chrome92.zip https://storage.googleapis.com/chromium-browser-snapshots/Linux_x64/885282/chrome-linux.zip
+          unzip -q chrome92.zip && mv chrome-linux chromium92
+          curl -sSL https://archive.mozilla.org/pub/firefox/releases/91.0esr/linux-x86_64/en-US/firefox-91.0esr.tar.bz2 | tar -xj && mv firefox firefox91
+          FF=$(ls -d /ms-playwright/firefox-*/firefox/firefox | head -1)
+          echo "SLOYKA_COMPAT_BROWSERS=chrome92=/opt/old/chromium92/chrome;firefox91=/opt/old/firefox91/firefox;firefox=$FF" >> "$GITHUB_ENV"
+      - run: npm run test:compat
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: compat-results
+          retention-days: 30
+          path: |
+            compat-results/*.md
+            compat-results/shots

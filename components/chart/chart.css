@@ -141,4 +141,21 @@
   @media (hover: none) {
     .sl-plot__hit, .sl-bars__col, .sl-donut__seg, .sl-share__seg { cursor: pointer; }
   }
+  /* Браузеры без @container (Chrome до 105, Firefox до 110): ширину карточки графика угадываем по сетке.
+     Узкая карточка — в Grid из 2 колонок на экране 768–1023 и в Grid из 3–4 колонок шире телефона.
+     Иначе подписи легенды рядом с кругом рвались посреди слова. Новые браузеры это правило не видят. */
+  @supports not (container-type: inline-size) {
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .sl-grid--cols-2 .sl-donut-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; }
+      .sl-grid--cols-2 .sl-donut-wrap .sl-chart__legend { width: 100%; }
+      .sl-grid--cols-2 .sl-plot { height: 170px; }
+      .sl-grid--cols-2 .sl-plot__x--minor { display: none; }
+    }
+    @media (min-width: 768px) {
+      .sl-grid--cols-3 .sl-donut-wrap, .sl-grid--cols-4 .sl-donut-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; }
+      .sl-grid--cols-3 .sl-donut-wrap .sl-chart__legend, .sl-grid--cols-4 .sl-donut-wrap .sl-chart__legend { width: 100%; }
+      .sl-grid--cols-3 .sl-plot, .sl-grid--cols-4 .sl-plot { height: 170px; }
+      .sl-grid--cols-3 .sl-plot__x--minor, .sl-grid--cols-4 .sl-plot__x--minor { display: none; }
+    }
+  }
 }

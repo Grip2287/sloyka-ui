@@ -8,11 +8,14 @@
   var openers = new WeakMap();
   var downOnBackdrop = false;
   function find(d) { return typeof d === 'string' ? document.getElementById(d) : d; }
+  // Safari до 15.4 не знает <dialog>: нет showModal, close и свойства open. Тогда окно открывается атрибутом open
+  // с пометкой data-fallback, а CSS кладёт его поверх страницы с затемнением.
+  function isOpen(d) { return d.hasAttribute('open'); }
   function open(id, opener) {
     var d = find(id);
-    if (!d || d.open) return;
+    if (!d || isOpen(d)) return;
     openers.set(d, opener || (document.activeElement instanceof HTMLElement ? document.activeElement : null));
-    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+    if (typeof d.showModal === 'function') d.showModal(); else { d.setAttribute('data-fallback', ''); d.setAttribute('open', ''); }
     var body = d.querySelector('.sl-modal__body');
     var foot = d.querySelector('.sl-modal__foot');
     var target = d.querySelector('[autofocus]')
@@ -24,8 +27,8 @@
   }
   function close(id) {
     var d = find(id);
-    if (!d || !d.open) return;
-    if (typeof d.close === 'function') d.close(); else d.removeAttribute('open');
+    if (!d || !isOpen(d)) return;
+    if (typeof d.close === 'function') d.close(); else { d.removeAttribute('open'); d.removeAttribute('data-fallback'); }
     var back = openers.get(d);
     openers.delete(d);
     if (back && back.isConnected) back.focus();

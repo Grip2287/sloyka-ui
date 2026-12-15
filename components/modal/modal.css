@@ -6,6 +6,12 @@
   .sl-modal__title { font-size: var(--sl-fs-title); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
   .sl-modal__body { display: grid; gap: 14px; padding: 16px 20px; }
   .sl-modal__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--sl-border-soft); background: var(--sl-surface-2); }
-  dialog.sl-modal { padding: 0; border: 0; color: var(--sl-text); max-height: calc(100dvh - 32px); }
+  dialog.sl-modal { padding: 0; border: 0; color: var(--sl-text); max-height: calc(100vh - 32px); }
   dialog.sl-modal::backdrop { background: var(--sl-backdrop); }
+  /* Браузер без <dialog> (Safari до 15.4): закрытое окно прячем сами, открытое скрипт помечает data-fallback —
+     кладём его поверх страницы по центру, затемнение — широкой тенью. Где <dialog> есть, эти правила ничего не меняют. */
+  dialog.sl-modal:not([open]) { display: none; }
+  dialog.sl-modal[data-fallback] { position: fixed; z-index: 100; top: 50%; left: 50%; margin: 0; max-width: calc(100vw - 32px); transform: translate(-50%, -50%); box-shadow: 0 0 0 100vmax var(--sl-backdrop), var(--sl-shadow-2); }
+  /* dvh — в @supports: минификатор сайта, настроенный на новые браузеры, не выбросит запасной vh */
+  @supports (height: 100dvh) { dialog.sl-modal { max-height: calc(100dvh - 32px); } }
 }

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { readFileSync, readdirSync, mkdtempSync, mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, relative, sep } from 'node:path';
@@ -39,6 +39,9 @@ const byFile = list => {
 };
 
 let bad, good;
+// CLI в тестах ниже пишет отчёт для разработчика в проверяемую папку фикстур — убираем его.
+const REPORTS = ['bad', 'good'].map((d) => join(FIX, d, 'sloyka-report.md'));
+afterAll(() => { for (const f of REPORTS) rmSync(f, { force: true }); });
 beforeAll(() => {
   bad = checkProject(join(FIX, 'bad'), { allowFile: false });
   good = checkProject(join(FIX, 'good'), { allowFile: false });
@@ -46,7 +49,7 @@ beforeAll(() => {
 
 describe('sloyka-check: fixtures', () => {
   it('each bad file gives exactly the expected violations', () => {
-    const files = walk(join(FIX, 'bad'));
+    const files = walk(join(FIX, 'bad')).filter((f) => !f.endsWith('sloyka-report.md'));
     expect(files.length).toBeGreaterThanOrEqual(6);
     const got = byFile(bad.violations);
     for (const f of files) {

@@ -26,9 +26,12 @@ export function useDialog(open: boolean | undefined, defaultOpen: boolean | unde
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (isOpen && !d.open) {
+    // Safari до 15.4 не знает <dialog>: нет showModal, close и свойства open — смотрим на атрибут, открываем
+    // атрибутом open с пометкой data-fallback (CSS кладёт такое окно поверх страницы с затемнением).
+    const shown = d.hasAttribute('open');
+    if (isOpen && !shown) {
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+      if (typeof d.showModal === 'function') d.showModal(); else { d.setAttribute('data-fallback', ''); d.setAttribute('open', ''); }
       // Фокус внутрь: первое поле тела, иначе первый фокусируемый элемент окна, иначе само окно.
       const target = d.querySelector<HTMLElement>('[autofocus]')
         ?? d.querySelector('.sl-modal__body')?.querySelector<HTMLElement>(FOCUSABLE)
@@ -36,8 +39,8 @@ export function useDialog(open: boolean | undefined, defaultOpen: boolean | unde
         ?? d.querySelector<HTMLElement>(FOCUSABLE);
       if (target) target.focus();
       else { d.tabIndex = -1; d.focus(); }
-    } else if (!isOpen && d.open) {
-      if (typeof d.close === 'function') d.close(); else d.removeAttribute('open');
+    } else if (!isOpen && shown) {
+      if (typeof d.close === 'function') d.close(); else { d.removeAttribute('open'); d.removeAttribute('data-fallback'); }
       const back = opener.current;
       opener.current = null;
       if (back?.isConnected) back.focus();
