@@ -64,12 +64,16 @@ jobs:
       - name: Браузеры
         if: steps.changes.outputs.run == 'true'
         run: |
+          set -eu
           apt-get update -qq && apt-get install -y -qq unzip bzip2 libdbus-glib-1-2 >/dev/null
           npx playwright install chrome msedge firefox
           mkdir -p /opt/old && cd /opt/old
-          curl -sSLo chrome92.zip https://storage.googleapis.com/chromium-browser-snapshots/Linux_x64/885282/chrome-linux.zip
+          # Chromium 92.0.4515.0 (снимок 885264)
+          curl -fsSLo chrome92.zip https://storage.googleapis.com/chromium-browser-snapshots/Linux_x64/885264/chrome-linux.zip
           unzip -q chrome92.zip && mv chrome-linux chromium92
-          curl -sSL https://archive.mozilla.org/pub/firefox/releases/91.0esr/linux-x86_64/en-US/firefox-91.0esr.tar.bz2 | tar -xj && mv firefox firefox91
+          curl -fsSL https://archive.mozilla.org/pub/firefox/releases/91.0esr/linux-x86_64/en-US/firefox-91.0esr.tar.bz2 | tar -xj && mv firefox firefox91
+          /opt/old/chromium92/chrome --version
+          /opt/old/firefox91/firefox --version || true
           FF=$(ls -d /ms-playwright/firefox-*/firefox/firefox | head -1)
           echo "SLOYKA_COMPAT_BROWSERS=chrome92=/opt/old/chromium92/chrome;firefox91=/opt/old/firefox91/firefox;firefox=$FF" >> "$GITHUB_ENV"
       - name: Проверка в браузерах

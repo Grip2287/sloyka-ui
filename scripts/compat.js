@@ -114,7 +114,10 @@ function findBrowsers() {
   const add = (name, path) => { if (path && existsSync(path) && !list.some((b) => b.path === path)) list.push({ name, path, engine: /firefox/i.test(name + path) ? 'firefox' : 'chromium' }); };
   for (const part of (process.env.SLOYKA_COMPAT_BROWSERS || '').split(';').filter(Boolean)) {
     const i = part.indexOf('=');
-    add(part.slice(0, i).trim(), part.slice(i + 1).trim());
+    const name = part.slice(0, i).trim(), path = part.slice(i + 1).trim();
+    // Браузер, заданный явно, но не найденный, — ошибка: иначе проверка молча прошла бы без него
+    if (!existsSync(path)) stages.push({ name: `Браузер ${name} найден`, ok: false, detail: `нет файла ${path} (SLOYKA_COMPAT_BROWSERS)` });
+    add(name, path);
   }
   const pf = process.env.ProgramFiles || 'C:/Program Files', pf86 = process.env['ProgramFiles(x86)'] || 'C:/Program Files (x86)';
   const which = (n) => { try { return execFileSync(isWin ? 'where' : 'which', [n], { encoding: 'utf8' }).split(/\r?\n/)[0].trim(); } catch { return null; } };
