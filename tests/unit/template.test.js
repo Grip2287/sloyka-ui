@@ -25,11 +25,11 @@ describe('template store', () => {
     expect(componentCSS('card', { scale: 100, radius: 12 })).toContain('--sl-r-sm: 12px; --sl-r-md: 15px; --sl-r-lg: 19px;');
   });
 
-  it('template CSS lives in its own layer after the library', () => {
+  it('template CSS has no @layer (old browsers drop layers) and is plain rules after the library', () => {
     addTheme({ accentLight: '#2563eb', radius: 9 });
     addComponent('button', 110, -1);
     const css = templateCSS(loadDraft(), 'Шаблон 1');
-    expect(css).toContain('@layer sl.reset, sl.tokens, sl.base, sl.components, sl.template;');
+    expect(css).not.toMatch(/@layer/);
     expect(css).toContain('--sl-inverse: #2563eb; --sl-on-inverse: #ffffff;');
     expect(css).toContain('--sl-r-sm: 9px;');
     expect(css).toContain('.sl-btn, .sl-btn-group { zoom: 1.1; }');

@@ -2,12 +2,15 @@
    ≥1200 — полное меню, 768–1199 — рейл (иконка + подпись), <768 — меню выезжает по кнопке. */
 @import "../../index.css";
 @layer sl.components {
-  .sl-shell { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; min-height: 100dvh; background: var(--sl-bg); }
+  .sl-shell { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; background: var(--sl-bg); }
   .sl-shell > .sl-topbar { grid-column: 1 / -1; position: sticky; top: 0; z-index: 5; }
-  .sl-shell__nav { position: sticky; top: 56px; height: calc(100dvh - 56px); overflow-y: auto; border-right: 1px solid var(--sl-border-soft); }
+  .sl-shell__nav { position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto; border-right: 1px solid var(--sl-border-soft); }
   .sl-shell__main { min-width: 0; padding: var(--sl-6); display: grid; gap: 18px; align-content: start; }
   .sl-shell__toggle, .sl-shell__backdrop { display: none; }
   /* Подвал (необязательный): под рабочей областью, справа от меню; третий ряд прижимает его к низу окна. */
+  /* data-footer ставит Shell (React) — для браузеров без :has(); :has() — для нативной разметки без атрибута */
+  .sl-shell[data-footer] { grid-template-rows: 56px 1fr auto; }
+  .sl-shell[data-footer] > .sl-shell__nav { grid-row: 2 / 4; }
   .sl-shell:has(> .sl-footer) { grid-template-rows: 56px 1fr auto; }
   .sl-shell:has(> .sl-footer) > .sl-shell__nav { grid-row: 2 / 4; }
   .sl-shell > .sl-footer { grid-column: -2; }
@@ -34,11 +37,18 @@
   @media (max-width: 767px) {
     .sl-shell { grid-template-columns: 1fr; }
     .sl-shell__toggle { display: inline-flex; }
-    .sl-shell__nav { position: fixed; top: 0; left: 0; z-index: 20; height: 100dvh; width: min(300px, 86vw); padding-top: 16px; translate: -100% 0; transition: translate .22s var(--sl-ease); border-radius: 0 var(--sl-r-lg) var(--sl-r-lg) 0; box-shadow: var(--sl-shadow-2); }
-    .sl-shell[data-nav-open] .sl-shell__nav, .sl-shell__nav:target { translate: 0 0; }
+    .sl-shell__nav { position: fixed; top: 0; left: 0; z-index: 20; height: 100vh; width: min(300px, 86vw); padding-top: 16px; transform: translateX(-100%); transition: transform .22s var(--sl-ease); border-radius: 0 var(--sl-r-lg) var(--sl-r-lg) 0; box-shadow: var(--sl-shadow-2); }
+    .sl-shell[data-nav-open] .sl-shell__nav, .sl-shell__nav:target { transform: none; }
     .sl-shell[data-nav-open] .sl-shell__backdrop { display: block; position: fixed; inset: 0; z-index: 15; background: var(--sl-backdrop); }
     .sl-shell__main { padding: var(--sl-4); }
     .sl-shell .sl-topbar { padding: 0 10px; gap: 8px; }
     .sl-shell .sl-topbar__title, .sl-hide-sm, .sl-shell .sl-brand__text { display: none; }
+  }
+  /* Высота окна без панелей браузера телефона (dvh) — только где она есть; иначе остаётся vh.
+     В @supports, чтобы минификатор сайта, настроенный на новые браузеры, не выбросил запасной vh. */
+  @supports (height: 100dvh) {
+    .sl-shell { min-height: 100dvh; }
+    .sl-shell__nav { height: calc(100dvh - 56px); }
+    @media (max-width: 767px) { .sl-shell__nav { height: 100dvh; } }
   }
 }

@@ -19,9 +19,10 @@ describe('build', () => {
     expect(css).toEqual([]);
   });
 
-  it('bundle starts with layer order', () => {
+  it('bundle is flat (no @layer) and starts with the reset', () => {
     const css = readFileSync('dist/styles.css', 'utf8').trimStart();
-    expect(css.startsWith('@layer sl.reset, sl.tokens, sl.base, sl.components;')).toBe(true);
+    expect(css).not.toMatch(/@layer/);
+    expect(css.startsWith('*, :before, :after')).toBe(true);
   });
 
   it('has only the CLI parser as dependency and react as peer', () => {

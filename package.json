@@ -44,6 +44,10 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./browsers": {
+      "types": "./dist/browsers.d.ts",
+      "import": "./dist/browsers.js"
+    },
     "./index.css": "./index.css",
     "./components/*": "./components/*",
     "./templates/*": "./templates/*",
@@ -69,6 +73,7 @@
     "build-storybook": "storybook build -o storybook-static --quiet",
     "test:e2e": "playwright test",
     "test:all": "npm run build && npm test && npm run build-storybook && playwright test",
+    "test:compat": "node scripts/compat.js",
     "gen:docs": "node scripts/gen-components-md.js",
     "version:release": "changeset version && node scripts/release-notes.js --changelog --prev /tmp/prev/package/components.json"
   },

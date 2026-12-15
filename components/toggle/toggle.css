@@ -10,6 +10,6 @@
   .sl-check input { appearance: none; width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--sl-border-strong); border-radius: 5px; background: var(--sl-surface); display: grid; place-content: center; cursor: pointer; }
   .sl-check input[type="radio"] { border-radius: 50%; }
   .sl-check input:checked { background: var(--sl-inverse); border-color: var(--sl-inverse); }
-  .sl-check input[type="checkbox"]:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--sl-on-inverse); border-top: 0; border-right: 0; rotate: -45deg; translate: 0 -1px; }
+  .sl-check input[type="checkbox"]:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--sl-on-inverse); border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg); }
   .sl-check input[type="radio"]:checked::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sl-on-inverse); }
 }

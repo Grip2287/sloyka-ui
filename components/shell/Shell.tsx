@@ -72,7 +72,7 @@ function ShellImpl({ topbar, nav, footer, navOpen, defaultNavOpen, onNavOpenChan
   const ctx = useMemo(() => ({ open, navId, toggleRef, toggle, close }), [open, navId, toggle, close]);
   return (
     <ShellContext.Provider value={ctx}>
-      <div className="sl-shell" ref={rootRef} data-nav-open={open ? '' : undefined}>
+      <div className="sl-shell" ref={rootRef} data-nav-open={open ? '' : undefined} data-footer={footer !== undefined ? '' : undefined}>
         {topbar}
         {nav}
         <div className="sl-shell__backdrop" aria-hidden="true" onClick={close} />

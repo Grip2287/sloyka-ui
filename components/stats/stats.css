@@ -1,8 +1,16 @@
 /* Sloyka · stats */
 @import "../../index.css";
 @layer sl.components {
-  .sl-stats { display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 4px; border-radius: var(--sl-r-md); background: var(--sl-surface-2); }
-  .sl-stat { display: grid; justify-items: center; gap: 2px; }
-  .sl-stat__value { display: flex; align-items: center; gap: 6px; font-size: var(--sl-fs-strong); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .sl-stat__value::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--sl-off)); }
+  .sl-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 4px; border-radius: var(--sl-r-md); background: var(--sl-surface-2); }
+  .sl-stat { display: grid; justify-items: center; gap: 2px; min-width: 0; text-align: center; }
+  .sl-stat__value { display: flex; align-items: center; gap: 6px; font-size: var(--sl-fs-strong); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sl-stat__value::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--sl-off)); }
+  /* На телефоне текст уменьшается вместе с шириной экрана: сумма — в одну строку, подписи — в своей ячейке */
+  @media (max-width: 767px) {
+    .sl-stats { padding: 10px 2px; }
+    .sl-stat { padding: 0 2px; }
+    .sl-stat__value { gap: 4px; font-size: clamp(10px, 3.3vw, var(--sl-fs-strong)); }
+    .sl-stat__value::before { width: 5px; height: 5px; }
+    .sl-stat > .sl-caps { font-size: clamp(8px, 2.6vw, var(--sl-fs-caption)); letter-spacing: .04em; line-height: 1.25; }
+  }
 }

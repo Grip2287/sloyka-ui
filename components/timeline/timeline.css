@@ -6,7 +6,8 @@
   .sl-timeline__day:first-child { padding-top: 0; }
   .sl-timeline__event { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px 12px; padding-bottom: 14px; }
   .sl-timeline__event::before { content: ""; position: absolute; top: 28px; bottom: 0; left: 13.5px; width: 1px; background: var(--sl-border); }
-  .sl-timeline__event:last-child::before, .sl-timeline__event:has(+ .sl-timeline__day)::before { display: none; }
+  .sl-timeline__event:last-child::before { display: none; }
+  .sl-timeline__event:has(+ .sl-timeline__day)::before { display: none; }
   .sl-timeline__dot { display: grid; grid-row: span 2; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sl-surface-hover); color: var(--sl-text-2); box-shadow: 0 0 0 3px var(--sl-surface); }
   .sl-timeline__dot .sl-ic { width: 14px; height: 14px; }
   .sl-timeline__event--ok .sl-timeline__dot { background: var(--sl-ok-bg); color: var(--sl-ok); }

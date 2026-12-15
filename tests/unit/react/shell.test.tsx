@@ -7,6 +7,7 @@ import {
   PageHeader, Toolbar, Topbar, StatusBar, DockButton, Menu, Picker, Tile, Window, Modal,
   ToastProvider, useToast, Tooltip, Login, Nav, Shell, Page, ThemeProvider, ThemeToggle, ThemeScript, useTheme,
 } from '../../../index';
+import { Footer } from '../../../index';
 import { resetWarnings } from '../../../src/core';
 
 let warn: ReturnType<typeof vi.spyOn>;
@@ -779,4 +780,15 @@ describe('метки и ограничения', () => {
     expect(warn).not.toHaveBeenCalled();
     void Count; void Status;
   });
+
+describe('Shell: подвал без :has()', () => {
+  it('с footer каркас помечен data-footer — старые браузеры раскладывают подвал по нему', () => {
+    const html = (footer?: boolean) => renderToStaticMarkup(createElement(Shell, {
+      topbar: createElement(Topbar, { title: 'Пульт' }), nav: createElement(Nav, null, createElement(Nav.Item, { label: 'Главная', href: '#' })),
+      footer: footer ? createElement(Footer, { text: '© 2026' }) : undefined,
+    } as never, createElement(Text, null, 'Тело')));
+    expect(html(true)).toMatch(/class="sl-shell"[^>]*data-footer=""/);
+    expect(html(false)).not.toContain('data-footer');
+  });
+});
 });

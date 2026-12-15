@@ -136,3 +136,5 @@ export function checkProject(dir, { allowFile } = {}) {
   }
   return { violations, allowed, warnings, errors, files: scanned, allowFile: allowPath };
 }
+
+export { buildReport, writeReport, REPORT_FILE_NAME, REPORT_MARK } from './report.js';
