@@ -29,6 +29,7 @@ jobs:
   # новые Chrome, Edge, Firefox; обе темы; ширины 320–1440. Провал этой задачи проваливает CI — выпуск не запускается.
   compat:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     container: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
       - uses: actions/checkout@v5

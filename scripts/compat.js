@@ -141,7 +141,7 @@ function browserVersion(b) {
       const out = execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Item '${b.path}').VersionInfo.ProductVersion`], { encoding: 'utf8' }).trim();
       if (out) return out;
     }
-    return execFileSync(b.path, ['--version'], { encoding: 'utf8', timeout: 20_000 }).trim();
+    return execFileSync(b.path, ['--version'], { encoding: 'utf8', timeout: 20_000, env: baseEnv() }).trim();
   } catch { return '?'; }
 }
 
@@ -215,7 +215,13 @@ const useFrame = (b, width) => b.engine === 'firefox' || b.major >= 112;
 const target = (b, base, url, width) => (useFrame(b, width) ? framed(base, url, width) : url);
 const framed = (base, url, width) => `${base}/__frame?w=${width}&h=${HEIGHT}&src=${encodeURIComponent(url)}`;
 // Firefox в безголовом режиме берёт размер окна из этих переменных
-const browserEnv = (width) => ({ ...process.env, MOZ_HEADLESS_WIDTH: String(width), MOZ_HEADLESS_HEIGHT: String(HEIGHT) });
+// Firefox не запускается от root, если $HOME принадлежит другому пользователю (так в контейнере Playwright в CI):
+// даём ему свою домашнюю папку.
+const isRoot = typeof process.getuid === 'function' && process.getuid() === 0;
+const HOME = isRoot ? join(os.tmpdir(), 'sloyka-compat-home') : null;
+if (HOME) mkdirSync(HOME, { recursive: true });
+const baseEnv = () => (HOME ? { ...process.env, HOME } : process.env);
+const browserEnv = (width) => ({ ...baseEnv(), MOZ_HEADLESS_WIDTH: String(width), MOZ_HEADLESS_HEIGHT: String(HEIGHT) });
 
 let seq = 0;
 async function runOne(b, base, theme, width, page) {
@@ -223,12 +229,16 @@ async function runOne(b, base, theme, width, page) {
   const url = `${base}/?run=${run}&theme=${theme}${page === 'extras' ? '&page=extras' : ''}`;
   const got = new Promise((ok) => { waiting.set(run, ok); setTimeout(() => ok(null), TIMEOUT); });
   const prof = profileDir(b);
-  const child = spawn(b.path, launchArgs(b, target(b, base, url, width), width, null, prof), { stdio: 'ignore', env: browserEnv(width) });
+  const child = spawn(b.path, launchArgs(b, target(b, base, url, width), width, null, prof), { stdio: ['ignore', 'ignore', 'pipe'], env: browserEnv(width) });
+  let stderr = '';
+  child.stderr.on('data', (d) => { stderr = (stderr + d).slice(-4000); });
   const r = await got;
   waiting.delete(run);
   kill(child, prof);
   await exited(child, 10_000);
-  return r || { checks: [{ name: 'Самопроверка прислала результат', ok: false, detail: `нет ответа за ${TIMEOUT / 1000} с — браузер не открыл страницу или скрипт не запустился` }], errors: [] };
+  if (r) return r;
+  const said = stderr.split('\n').map((l) => l.trim()).filter(Boolean).slice(-6).join('\n');
+  return { noAnswer: true, checks: [{ name: 'Самопроверка прислала результат', ok: false, detail: `нет ответа за ${TIMEOUT / 1000} с — браузер не открыл страницу или скрипт не запустился${said ? `\nБраузер написал:\n${said}` : ''}` }], errors: [] };
 }
 
 async function shoot(b, base, theme, width, page) {
@@ -326,7 +336,9 @@ for (const b of browsers) {
   const version = browserVersion(b);
   b.major = parseInt(String(version).replace(/^[^\d]*/, ''), 10) || 0;
   console.log(`\n${b.name} ${version}`);
+  let silent = 0, answered = false, gaveUp = false;
   for (const theme of THEMES) for (const width of WIDTHS) for (const page of PAGES) {
+    if (gaveUp) continue;
     const t0 = Date.now();
     const r = await runOne(b, base, theme, width, page);
     r.ms = Date.now() - t0;
@@ -338,6 +350,15 @@ for (const b of browsers) {
     console.log(`  ${bad.length ? '❌' : '✅'} ${theme} ${width}${real} ${page}: ${r.checks.length - bad.length - skipped.length}/${r.checks.length}${skipped.length ? `, не проверено ${skipped.length}` : ''} · ${(r.ms / 1000).toFixed(1)} с`);
     for (const c of skipped) console.log(`     – ${c.name}: ${c.detail}`);
     for (const c of bad) console.log(`     ✗ ${c.name}: ${String(c.detail || '').split('\n')[0].slice(0, 200)}`);
+    // Браузер не ответил ни разу на первых двух запусках — он не запускается; остальные запуски не ждём
+    if (r.noAnswer && !answered) silent++; else answered = true;
+    if (silent >= 2) {
+      gaveUp = true;
+      const left = THEMES.length * WIDTHS.length * PAGES.length - 2;
+      results.push({ browser: b.name, version, theme: '—', width: 0, page: '—', errors: [], checks: [{ name: 'Браузер запускается', ok: false, detail: `${b.name} (${b.path}) не ответил ни на одном из первых запусков — остальные ${left} пропущены. Причина обычно в выводе браузера выше.` }] });
+      console.log(`  ⏭  ${b.name} не запускается — остальные ${left} запусков пропущены`);
+      continue;
+    }
     if (!QUICK && !args.has('--no-shots') && (page === 'app' || width === 390)) await shoot(b, base, theme, width, page);
   }
 }
